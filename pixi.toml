@@ -1,6 +1,6 @@
 [project]
 name = "wailord"
-version = "0.1.0"
+version = "0.2.0"
 description = "An ORCA helper"
 authors = ["Rohit Goswami <rog32@hi.is>"]
 channels = ["conda-forge"]

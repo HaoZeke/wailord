@@ -1,4 +1,6 @@
 name: Release to PyPI
+permissions:
+  contents: read
 on:
   push:
     tags: ["v*"]
@@ -10,24 +12,38 @@ jobs:
       matrix:
         python: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
         with:
           python-version: ${{ matrix.python }}
-      - run: uv sync --extra test
-      - run: uv run pytest -v
+      - run: uv sync --locked --extra test
+      - run: uv run --no-sync pytest -v
 
   build:
     needs: [test]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@v6
-      - run: uv build
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          python-version: "3.12"
+      - name: Assert release version matches tag and pixi.toml
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          uv run --no-sync python - <<'PY'
+          import os, tomllib
+          from pathlib import Path
+          py_ver = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+          px_ver = tomllib.loads(Path("pixi.toml").read_text())["project"]["version"]
+          tag_ver = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          assert py_ver == px_ver == tag_ver, f"version mismatch: pyproject={py_ver} pixi={px_ver} tag={tag_ver}"
+          PY
+      - run: uv build --locked
       - name: Assert clean dist
         run: |
           set -euo pipefail
@@ -38,7 +54,7 @@ jobs:
               exit 1
             fi
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: dist
           path: dist/
@@ -51,12 +67,12 @@ jobs:
       id-token: write
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: dist
           path: dist/
       # Token auth: PyPI trusted publisher not configured for this repo yet.
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
           skip-existing: true
@@ -72,4 +88,3 @@ jobs:
               --title "${{ github.ref_name }}" \
               --generate-notes
           fi
-
