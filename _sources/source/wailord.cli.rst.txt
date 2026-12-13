@@ -3,5 +3,5 @@ wailord.cli module
 
 .. automodule:: wailord.cli
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:

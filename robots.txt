@@ -1,0 +1,6 @@
+# Allow crawling, search indexing, and AI input/training.
+User-agent: *
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+Sitemap: https://wailord.xyz/sitemap.xml

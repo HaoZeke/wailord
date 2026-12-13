@@ -1,0 +1,20 @@
+# Wailord
+
+> Python library and CLI for interacting with ORCA quantum chemistry workflows: input templating, output parsing, and post-processing.
+
+Docs: https://wailord.xyz/
+Repo: https://github.com/HaoZeke/wailord
+PyPI: wailord
+
+## Documentation
+
+- [Installation](https://wailord.xyz/installation.html)
+- [Usage](https://wailord.xyz/usage.html)
+- [API Reference](https://wailord.xyz/source/wailord.html)
+- [Full Reference](https://wailord.xyz/llms-full.txt)
+
+## Ecosystem Siblings
+
+- [pychum](https://pychum.rgoswami.me/): modern TOML-to-ORCA/eOn input generation (`wailord[pychum]`)
+- [chemparseplot](https://chemparseplot.rgoswami.me/): computational chemistry parsing and plotting (`wailord[grammar]`)
+- [rgpycrumbs](https://rgpycrumbs.rgoswami.me/): CLI dispatch and shared helpers

@@ -17,13 +17,12 @@ Submodules
    :maxdepth: 4
 
    wailord.cli
-   wailord.utils
-   wailord.wailord
+   wailord.suite
 
 Module contents
 ---------------
 
 .. automodule:: wailord
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:

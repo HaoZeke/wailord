@@ -1,0 +1,19 @@
+{
+    "authors": 0.018,
+    "contributing": 0.014,
+    "history": 0.012,
+    "index": 0.016,
+    "installation": 0.004,
+    "readme": 0.013,
+    "source/modules": 0.002,
+    "source/wailord": 0.007,
+    "source/wailord.cli": 0.19,
+    "source/wailord.exp": 0.004,
+    "source/wailord.exp.cookies": 0.11,
+    "source/wailord.io": 1.448,
+    "source/wailord.io.inp": 0.182,
+    "source/wailord.io.orca": 0.25,
+    "source/wailord.io.xyz": 0.096,
+    "source/wailord.suite": 0.016,
+    "usage": 0.001
+}

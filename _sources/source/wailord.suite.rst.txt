@@ -1,0 +1,7 @@
+wailord.suite module
+====================
+
+.. automodule:: wailord.suite
+   :members:
+   :show-inheritance:
+   :undoc-members:
