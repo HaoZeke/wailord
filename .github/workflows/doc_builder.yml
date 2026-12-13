@@ -1,6 +1,6 @@
 name: Build Documentation
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
@@ -20,3 +20,11 @@ jobs:
         run: uv sync --locked --extra test --extra docs
       - name: Build HTML docs
         run: uv run --no-sync sphinx-build -b html docs genDocs
+      - name: Deploy Documentation
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'HaoZeke/wailord'
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./genDocs
+          publish_branch: pages
+
