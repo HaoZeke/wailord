@@ -1,0 +1,26 @@
+{
+  "projectTitle": "wailord",
+  "description": "Python library and CLI for reproducible computational chemistry input generation, ORCA/NWChem workflows, and output parsing.",
+  "folders": [
+    "docs",
+    "wailord",
+    "src",
+    "examples"
+  ],
+  "excludeFolders": [
+    ".git",
+    ".pixi",
+    "build",
+    "dist",
+    "tests",
+    "__pycache__"
+  ],
+  "excludeFiles": [
+    "pixi.lock",
+    "uv.lock"
+  ],
+  "rules": [
+    "Use documented public wailord modules and CLI commands for quantum chemistry input/output handling.",
+    "Keep unit conversions and basis-set/functional specifications explicit."
+  ]
+}
