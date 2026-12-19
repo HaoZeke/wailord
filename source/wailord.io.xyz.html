@@ -189,7 +189,8 @@ generation (coordinate blocks for <code class="docutils literal notranslate"><sp
 <span class="sig-prename descclassname"><span class="pre">wailord.io.xyz.</span></span><span class="sig-name descname"><span class="pre">coord_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/wailord/io/xyz.html#coord_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wailord.io.xyz.coord_block" title="Link to this definition">¶</a></dt>
 <dd><p>Atom lines only (no natoms/comment), spaced for ORCA <code class="docutils literal notranslate"><span class="pre">*</span> <span class="pre">xyz</span></code> blocks.</p>
 <p>Reads the file textually so harness generation does not require the grammar
-extra; symbols/coords are taken from lines after the two-line XYZ header.</p>
+extra; symbols/coords are taken from lines after the two-line XYZ header.
+Each atom line must be an element symbol and three finite coordinates.</p>
 </dd></dl>
 
 <dl class="py function">
