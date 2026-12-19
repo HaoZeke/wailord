@@ -38,6 +38,7 @@ import numpy as np
 import pandas as pd
 import itertools as itertt
 
+import math
 import re
 import os
 import textwrap
@@ -82,7 +83,10 @@ ORDERED_BASIS = [
 
 OUT_REGEX = {
     "cartesian_coord": re.compile(r"CARTESIAN\s*COORDINATES\s*\(ANGSTROEM\)\s*"),
-    "final_single_point_e": re.compile(r"(?<=FINAL SINGLE POINT ENERGY)\s*-\d*.?\d*"),
+    "final_single_point_e": re.compile(
+        r"(?m)^[^\n]*FINAL SINGLE POINT ENERGY[ \t]+"
+        r"([+-]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?)[ \t]*$"
+    ),
     "basis_set": re.compile(r"Orbital\s*basis\s*set\s*information"),
     "MDCI": re.compile(r"The\s*Calculated\s*Surface\s*using\s*the\s*MDCI\s*energy\n"),
     "MDCI w/o Triples": re.compile(
@@ -97,6 +101,68 @@ OUT_REGEX = {
     "vpt2trans": re.compile(r"Fundamental transition"),
     "Vibrational Frequency": re.compile(r"VIBRATIONAL FREQUENCIES"),
 }
+
+# Anchored so a later integer on the same line cannot replace the atom count.
+_NATOMS_RE = re.compile(
+    r"(?m)^[ \t]*Number of atoms[ \t]+(?:\.{2,}[ \t]*)?(\d+)[ \t]*$"
+)
+
+
+def _finite_float(value, what: str) -> float:
+    """Parse ``value`` and reject NaN, infinities, and non-numeric tokens."""
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{what} is not a number") from exc
+    if not math.isfinite(number):
+        raise ValueError(f"{what} is not finite")
+    return number
+
+
+def _final_energies(text: str) -> list[float]:
+    """Every full-line final single-point energy, in document order."""
+    found = []
+    for raw in OUT_REGEX["final_single_point_e"].findall(text):
+        found.append(_finite_float(raw, "final single point energy"))
+    return found
+
+
+def _resolved_final_energy(text: str) -> float:
+    """Last final energy, preferring the grammar track and rejecting non-finite values."""
+    suite_e = _final_energy_via_chemparseplot(text)
+    if suite_e is not None:
+        return _finite_float(suite_e, "final single point energy")
+    found = _final_energies(text)
+    if not found:
+        raise ValueError("final single point energy not found")
+    return found[-1]
+
+
+def _n_atoms(text: str) -> int:
+    """Atom count from the first well-formed ``Number of atoms`` line."""
+    found = _NATOMS_RE.findall(text)
+    if not found:
+        raise ValueError("Number of atoms block not found")
+    count = int(found[0])
+    if count <= 0:
+        raise ValueError("Number of atoms must be positive")
+    return count
+
+
+def _align_population_frame(frame, poptype: str):
+    """Put a single-block population table in the legacy column order."""
+    out = frame.copy()
+    if "population" not in out.columns:
+        out["population"] = poptype
+    if "step" not in out.columns:
+        out.insert(out.columns.get_loc("population"), "step", 1)
+    preferred = ["anum", "atype", "pcharge"]
+    if "pspin" in out.columns:
+        preferred.append("pspin")
+    preferred.extend(["step", "population"])
+    rest = [col for col in out.columns if col not in preferred]
+    return out.loc[:, preferred + rest]
+
 
 # ------------ Refactor
 
@@ -116,40 +182,38 @@ def _parse_out(filename, plotter=False):
     Application single-file parse: ``chemparseplot.api.parse_orca_final_energy``
     / grammar track. Experiment multi-file assembly: ``orcaExp``.
     """
-    intcreg, fsp_ereg, get_basis = itemgetter(
-        "cartesian_coord", "final_single_point_e", "basis_set"
-    )(OUT_REGEX)
-    get_spec = re.compile(r"Number\s*of\s*atoms\s*.*\s*\d*")
-    with open(filename) as f:
-        fInp = f.read()
-        suite_e = _final_energy_via_chemparseplot(fInp)
-        if suite_e is not None:
-            fin_energ = float(suite_e) * ureg.hartree
-            if plotter == True:
-                # full series still from regex until grammar exposes all lines publicly
-                energ = [float(x.split()[-1]) for x in fsp_ereg.findall(fInp)]
-        else:
-            fin_energ = float(fsp_ereg.findall(fInp)[-1].split()[-1]) * ureg.hartree
-            if plotter == True:
-                energ = [float(x.split()[-1]) for x in fsp_ereg.findall(fInp)]
-        num_species = int(get_spec.search(fInp).group(0).split()[-1])
-    with open(filename) as f:
-        flines = f.readlines()
-        allAtoms = []
-        for linum, line in enumerate(flines):
-            if get_basis.search(line):
-                basis = flines[linum + 1].split()[-1]
-            if intcreg.search(line):
-                offset = linum + 2
-                for i in range(num_species):
-                    p = flines[offset + i].split()
-                    myAtom = inpcart(
-                        atype=p[0],
-                        x=float(p[1]) * ureg.angstrom,
-                        y=float(p[2]) * ureg.angstrom,
-                        z=float(p[3]) * ureg.angstrom,
-                    )
-                    allAtoms.append(myAtom)
+    intcreg, get_basis = itemgetter("cartesian_coord", "basis_set")(OUT_REGEX)
+    text = Path(filename).read_text(encoding="utf-8", errors="replace")
+    fin_energ = _resolved_final_energy(text) * ureg.hartree
+    energ = _final_energies(text) if plotter is True else None
+    num_species = _n_atoms(text)
+    flines = text.splitlines(keepends=True)
+    allAtoms = []
+    basis = None
+    for linum, line in enumerate(flines):
+        if get_basis.search(line):
+            if linum + 1 >= len(flines):
+                raise ValueError(f"basis set block is truncated in {filename}")
+            basis = flines[linum + 1].split()[-1]
+        if intcreg.search(line):
+            offset = linum + 2
+            if offset + num_species > len(flines):
+                raise ValueError(f"cartesian coordinate block is truncated in {filename}")
+            for i in range(num_species):
+                p = flines[offset + i].split()
+                if len(p) < 4:
+                    raise ValueError("malformed cartesian coordinate line")
+                myAtom = inpcart(
+                    atype=p[0],
+                    x=_finite_float(p[1], "coordinate") * ureg.angstrom,
+                    y=_finite_float(p[2], "coordinate") * ureg.angstrom,
+                    z=_finite_float(p[3], "coordinate") * ureg.angstrom,
+                )
+                allAtoms.append(myAtom)
+    if basis is None:
+        raise ValueError(f"basis set not found in {filename}")
+    if len(allAtoms) < num_species:
+        raise ValueError(f"cartesian coordinates not found in {filename}")
     runinfo = getRunInfo(Path(filename).parent)
     if runinfo["spin"] == "spin_01":
         spin = "singlet"
@@ -304,6 +368,11 @@ def getRunInfo(runf):
         {"basis": None, "calc": None, "spin": None, "theory": None, "slug": None}
     )
     rfparts = runf.parts
+    if len(rfparts) < len(runinf):
+        raise ValueError(
+            f"cannot read run metadata from {runf}; "
+            "expected slug/theory/spin/calc/basis directories"
+        )
     for num, od in enumerate(runinf, start=1):
         runinf[od] = rfparts[-num]
     runinf["basis"] = runinf["basis"].replace("PP", "++").replace("8", "*")
@@ -344,12 +413,19 @@ def calc_htst(product, reactant, transition_state, temperature):
     product = _run(product)
     reactant = _run(reactant)
     transition_state = _run(transition_state)
+    if not math.isfinite(float(temperature)) or float(temperature) <= 0.0:
+        raise ValueError("temperature must be positive and finite")
     prod = product.vib_freq()
     react = reactant.vib_freq()
     ts = transition_state.vib_freq()
     ppnum = prod.freq.loc[~(prod.freq <= 0)].to_numpy()
     reactnum = react.freq.loc[~(react.freq <= 0)].to_numpy()
     tsdenom = ts.freq.loc[~(ts.freq <= 0)].to_numpy()
+    if ppnum.size == 0 or reactnum.size == 0 or tsdenom.size == 0:
+        raise ValueError(
+            "HTST requires positive vibrational frequencies for the "
+            "reactant, product, and transition state"
+        )
     temp = Q_(temperature, "K")
     # FIXME: Should this be the ureg.speed_of_light instead?
     conv = Q_(1, "m/s")
@@ -610,7 +686,7 @@ def _vib_via_chemparseplot(path):
     ]
     vdat = pd.DataFrame(rows)
     try:
-        vdat["freq"] = vdat["freq"].astype("pint[1/cm]")
+        vdat["freq"] = vdat["freq"].astype("pint[cm_1]")
     except Exception:
         pass
     return vdat
@@ -639,7 +715,7 @@ def _vpt2_via_chemparseplot(path):
     )
     for col in ("harmonic_freq", "vpt2_freq", "freq_diff"):
         try:
-            vdat[col] = vdat[col].astype("pint[1/cm]")
+            vdat[col] = vdat[col].astype("pint[cm_1]")
         except Exception:
             pass
     return vdat
@@ -668,7 +744,7 @@ def _ir_via_chemparseplot(path):
         ]
     )
     try:
-        vdat["freq"] = vdat["freq"].astype("pint[1/cm]")
+        vdat["freq"] = vdat["freq"].astype("pint[cm_1]")
         vdat["T2"] = vdat["T2"].astype("pint[km/mol]")
     except Exception:
         pass
@@ -730,25 +806,11 @@ class _OrcaRun:
         return
 
     def get_final_e(self, dat=False):
-        with open(self.ofile) as of:
-            fInp = of.read()
-            try:
-                suite_e = _final_energy_via_chemparseplot(fInp)
-                if suite_e is not None:
-                    self.fin_sp_e = float(suite_e) * ureg.hartree
-                else:
-                    self.fin_sp_e = (
-                        float(
-                            OUT_REGEX["final_single_point_e"]
-                            .findall(fInp)[-1]
-                            .split()[-1]
-                        )
-                        * ureg.hartree
-                    )
-            except Exception as exc:
-                raise ValueError(
-                    f"Final single point energy not found for {self.ofile}"
-                ) from exc
+        text = Path(self.ofile).read_text(encoding="utf-8", errors="replace")
+        try:
+            self.fin_sp_e = _resolved_final_energy(text) * ureg.hartree
+        except ValueError as exc:
+            raise ValueError(f"{exc} for {self.ofile}") from exc
 
     def final_sp_e(self):
         erow = self.runinfo
@@ -830,11 +892,15 @@ class _OrcaRun:
                         f"requested npoints={npoints} but {etype} surface has {n}"
                     )
                 if hasattr(dist, "m_as"):
-                    xvals = dist.m_as("bohr")
-                    yvals = energy.m_as("hartree")
+                    xvals = np.asarray(dist.m_as("bohr"), dtype=float)
+                    yvals = np.asarray(energy.m_as("hartree"), dtype=float)
                 else:
-                    xvals = dist.magnitude
-                    yvals = energy.magnitude
+                    xvals = np.asarray(dist.magnitude, dtype=float)
+                    yvals = np.asarray(energy.magnitude, dtype=float)
+                if not (
+                    np.isfinite(xvals).all() and np.isfinite(yvals).all()
+                ):
+                    raise ValueError(f"{etype} surface has a non-finite value")
                 edat = pd.DataFrame({"bond_length": xvals, etype: yvals})
                 if not edat.empty:
                     return edat
@@ -846,6 +912,10 @@ class _OrcaRun:
         if etype not in OUT_REGEX:
             raise (NotImplementedError(f"{etype} has not been implemented yet"))
         if npoints is None:
+            if self.eeval is None:
+                raise ValueError(
+                    f"{etype} surface not found for {self.runinfo['theory']}"
+                )
             npoints = self.eeval
         xaxis = []
         yaxis = []
@@ -868,6 +938,8 @@ class _OrcaRun:
         edat = pd.DataFrame(
             data=zip(xaxis, yaxis), columns=["bond_length", etype], dtype="float64"
         )
+        if not edat.empty and not np.isfinite(edat.to_numpy(dtype=float)).all():
+            raise ValueError(f"{etype} surface has a non-finite value")
         if edat.empty:
             raise (
                 ValueError(f"{etype} surface not found for {self.runinfo['theory']}")
@@ -887,24 +959,50 @@ class _OrcaRun:
             flines = of.readlines()
             for lnum, line in enumerate(flines):
                 if sregexp.search(line):
-                    offset = lnum + 5
-                    i = 0
-                    while flines[offset + i] != "\n":
-                        raw = flines[offset + i].split()
+                    idx = lnum + 1
+                    while idx < len(flines):
+                        stripped = flines[idx].strip()
+                        if (
+                            not stripped
+                            or set(stripped) == {"-"}
+                            or stripped.startswith("Scaling factor for frequencies")
+                        ):
+                            idx += 1
+                            continue
+                        break
+                    if idx >= len(flines):
+                        raise ValueError(
+                            "truncated vibrational frequency block for "
+                            f"{self.runinfo['theory']}"
+                        )
+                    while True:
+                        if idx >= len(flines):
+                            raise ValueError(
+                                "truncated vibrational frequency block for "
+                                f"{self.runinfo['theory']}"
+                            )
+                        if flines[idx].strip() == "":
+                            break
+                        raw = flines[idx].split()
                         if len(raw) == 3:
-                            v = vline(
-                                Mode=int(raw[0].replace(":", "")),
-                                freq=float(raw[1]),
-                                imaginary=False,
-                            )
+                            imag = False
+                            freq = _finite_float(raw[1], "vibrational frequency")
                         elif len(raw) == 5:
-                            v = vline(
-                                Mode=int(raw[0].replace(":", "")),
-                                freq=float(raw[1]),
-                                imaginary=True,
+                            imag = True
+                            freq = _finite_float(raw[1], "vibrational frequency")
+                        else:
+                            raise ValueError(
+                                "malformed vibrational frequency line: "
+                                f"{flines[idx]!r}"
                             )
-                        accumulate.append(v)
-                        i = i + 1
+                        accumulate.append(
+                            vline(
+                                Mode=int(raw[0].replace(":", "")),
+                                freq=freq,
+                                imaginary=imag,
+                            )
+                        )
+                        idx += 1
         vdat = pd.DataFrame(accumulate)
         vdat["freq"] = vdat["freq"].astype("pint[cm_1]")
         # TODO: Add experiment layer
@@ -945,17 +1043,32 @@ class _OrcaRun:
                 if sregexp.search(line):
                     offset = lnum + 4
                     i = 0
-                    while "---" not in flines[offset + i]:
+                    while True:
+                        if offset + i >= len(flines):
+                            raise ValueError(
+                                "truncated VPT2 block for "
+                                f"{self.runinfo['theory']}"
+                            )
+                        if "---" in flines[offset + i]:
+                            break
                         raw = flines[offset + i].split()
+                        if len(raw) < 4:
+                            raise ValueError(
+                                f"malformed VPT2 line: {flines[offset + i]!r}"
+                            )
                         v = vline(
                             Mode=int(raw[0]),
-                            harmonic_freq=float(raw[1]),
-                            vpt2_freq=float(raw[2]),
-                            freq_diff=float(raw[3]),
+                            harmonic_freq=_finite_float(raw[1], "VPT2 frequency"),
+                            vpt2_freq=_finite_float(raw[2], "VPT2 frequency"),
+                            freq_diff=_finite_float(raw[3], "VPT2 frequency"),
                         )
                         accumulate.append(v)
                         i = i + 1
         vdat = pd.DataFrame(accumulate)
+        if vdat.empty:
+            raise ValueError(
+                f"Data not found for {self.runinfo['theory']}, did you run VPT2?"
+            )
         vdat["harmonic_freq"] = vdat["harmonic_freq"].astype("pint[cm_1]")
         vdat["vpt2_freq"] = vdat["vpt2_freq"].astype("pint[cm_1]")
         vdat["freq_diff"] = vdat["freq_diff"].astype("pint[cm_1]")
@@ -987,20 +1100,35 @@ class _OrcaRun:
                 if sregexp.search(line):
                     offset = lnum + 5
                     i = 0
-                    while flines[offset + i] != "\n":
+                    while True:
+                        if offset + i >= len(flines):
+                            raise ValueError(
+                                "truncated IR block for "
+                                f"{self.runinfo['theory']}"
+                            )
+                        if flines[offset + i] == "\n":
+                            break
                         raw = flines[offset + i].split()
-                        raw = [i for i in raw if i != ":" if i != "(" if i != ")"]
+                        raw = [tok for tok in raw if tok not in {":", "(", ")"}]
+                        if len(raw) < 6:
+                            raise ValueError(
+                                f"malformed IR line: {flines[offset + i]!r}"
+                            )
                         v = vline(
                             Mode=int(raw[0].replace(":", "")),
-                            freq=float(raw[1]),
-                            T2=float(raw[2]),
-                            TX=float(raw[3].replace("(", "")),
-                            TY=float(raw[4]),
-                            TZ=float(raw[5].replace(")", "")),
+                            freq=_finite_float(raw[1], "IR frequency"),
+                            T2=_finite_float(raw[2], "IR intensity"),
+                            TX=_finite_float(raw[3].replace("(", ""), "IR dipole"),
+                            TY=_finite_float(raw[4], "IR dipole"),
+                            TZ=_finite_float(raw[5].replace(")", ""), "IR dipole"),
                         )
                         accumulate.append(v)
                         i = i + 1
         vdat = pd.DataFrame(accumulate)
+        if vdat.empty:
+            raise ValueError(
+                f"Spectra not found for {self.runinfo['theory']}, did you run FREQ?"
+            )
         vdat["T2"] = vdat["T2"].astype("pint[km/mol]")
         vdat["freq"] = vdat["freq"].astype("pint[cm_1]")
         if vdat.empty:
@@ -1025,41 +1153,62 @@ class _OrcaRun:
             pd.DataFrame: Returns a data frame of the population analysis
 
         """
-        suite = _pop_via_chemparseplot(self.ofile, poptype)
-        if suite is not None and not suite.empty:
-            return suite
         if poptype not in OUT_REGEX:
             raise (NotImplementedError(f"{poptype} has not been implemented yet"))
+        text = Path(self.ofile).read_text(encoding="utf-8", errors="replace")
+        n_headers = len(OUT_REGEX[poptype].findall(text))
+        suite = _pop_via_chemparseplot(self.ofile, poptype)
+        if (
+            suite is not None
+            and not suite.empty
+            and n_headers <= 1
+            and {"anum", "atype", "pcharge"}.issubset(suite.columns)
+        ):
+            return _align_population_frame(suite, poptype)
         sregexp = OUT_REGEX[poptype]
         chargeline = namedtuple("chargeline", "anum atype pcharge")
         fulline = namedtuple("fulline", "anum atype pcharge pspin")
         accumulate = []
-        with open(self.ofile) as of:
-            flines = of.readlines()
-            for lnum, line in enumerate(flines):
-                if sregexp.search(line):
-                    offset = lnum + 2
-                    i = 0
-                    while (
-                        "Sum" not in flines[offset + i]
-                        and "--" not in flines[offset + i + 1]
-                    ):
-                        raw = flines[offset + i].split()
-                        if "SPIN" in line:
-                            c = fulline(
-                                anum=raw[0],
-                                atype=raw[1],
-                                pcharge=float(raw[-2]),
-                                pspin=float(raw[-1]),
-                            )
-                        else:
-                            c = chargeline(
-                                anum=raw[0],
-                                atype=raw[1],
-                                pcharge=float(raw[-1]),
-                            )
-                        accumulate.append(c)
-                        i = i + 1
+        flines = text.splitlines(keepends=True)
+        for lnum, line in enumerate(flines):
+            if not sregexp.search(line):
+                continue
+            offset = lnum + 2
+            i = 0
+            while True:
+                if offset + i >= len(flines):
+                    raise ValueError(
+                        f"truncated {poptype} block for {self.runinfo['theory']}"
+                    )
+                current = flines[offset + i]
+                if "Sum" in current:
+                    break
+                if offset + i + 1 >= len(flines):
+                    raise ValueError(
+                        f"truncated {poptype} block for {self.runinfo['theory']}"
+                    )
+                if "--" in flines[offset + i + 1]:
+                    break
+                raw = current.split()
+                if len(raw) < 3:
+                    raise ValueError(f"malformed {poptype} line: {current!r}")
+                if "SPIN" in line:
+                    c = fulline(
+                        anum=raw[0],
+                        atype=raw[1],
+                        pcharge=_finite_float(raw[-2], f"{poptype} charge"),
+                        pspin=_finite_float(raw[-1], f"{poptype} spin"),
+                    )
+                else:
+                    c = chargeline(
+                        anum=raw[0],
+                        atype=raw[1],
+                        pcharge=_finite_float(raw[-1], f"{poptype} charge"),
+                    )
+                accumulate.append(c)
+                i = i + 1
+        if not accumulate:
+            raise ValueError(f"{poptype} not found for {self.runinfo['theory']}")
         popdat = pd.DataFrame(accumulate)
         step = popdat.anum.count() / popdat.anum.nunique()
         popdat["step"] = np.asarray(
@@ -1086,7 +1235,7 @@ class _OrcaRun:
         if isinstance(poptype, str) or len(poptype) == 1:
             if isinstance(poptype, list):
                 poptype = poptype[0]
-            single = self.single_population_surface(poptype)
+            single = self.single_population_analysis(poptype)
             for key in self.runinfo.keys():
                 single[key] = self.runinfo[key]
             return single

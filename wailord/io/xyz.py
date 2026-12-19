@@ -8,9 +8,15 @@ generation (coordinate blocks for ``.inp`` embedding).
 
 from __future__ import annotations
 
+import math
+import re
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
+import wailord._utils as wau
+
+_SYMBOL_RE = re.compile(r"^[A-Za-z][A-Za-z0-9]{0,2}$")
 
 
 def parse_xyz(path_or_text: str | Path) -> Any:
@@ -25,19 +31,37 @@ def parse_xyz(path_or_text: str | Path) -> Any:
     return _parse(path_or_text)
 
 
+def _finite_token(token: str, what: str) -> None:
+    try:
+        number = float(token)
+    except ValueError as exc:
+        raise ValueError(f"malformed XYZ {what}: {token!r}") from exc
+    if not math.isfinite(number):
+        raise ValueError(f"non-finite XYZ {what}: {token!r}")
+
+
 def coord_block(path: str | Path) -> str:
     """Atom lines only (no natoms/comment), spaced for ORCA ``* xyz`` blocks.
 
     Reads the file textually so harness generation does not require the grammar
     extra; symbols/coords are taken from lines after the two-line XYZ header.
+    Each atom line must be an element symbol and three finite coordinates.
     """
     lines = Path(path).read_text().splitlines()
     body = lines[2:] if len(lines) > 2 else []
     out: list[str] = []
     for aline in body:
+        if not aline.strip():
+            continue
         each = aline.split()
-        if each:
-            out.append("    ".join(each))
+        if len(each) != 4 or _SYMBOL_RE.fullmatch(each[0]) is None:
+            raise ValueError(f"malformed XYZ atom line: {aline!r}")
+        _finite_token(each[1], "x")
+        _finite_token(each[2], "y")
+        _finite_token(each[3], "z")
+        out.append("    ".join(each))
+    if not out:
+        raise ValueError(f"XYZ file {path} has no atoms")
     return "\n".join(out)
 
 
@@ -75,9 +99,9 @@ def write_xyz(
     lines = [str(len(symbols)), comment]
     for sym, (x, y, z) in zip(symbols, coordinates, strict=True):
         lines.append(f"{sym} {x} {y} {z}")
-    Path(path).write_text("\n".join(lines) + "\n")
+    wau.write_text_nofollow(Path(path), "\n".join(lines) + "\n")
 
 
 def rewrite_xyz(src: str | Path, dest: str | Path) -> None:
     """Byte-preserving copy helper for harness staging."""
-    Path(dest).write_bytes(Path(src).read_bytes())
+    wau.write_bytes_nofollow(Path(dest), Path(src).read_bytes())

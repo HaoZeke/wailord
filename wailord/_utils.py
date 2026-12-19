@@ -1,4 +1,15 @@
+import errno
+import os
+import re
 from pathlib import Path
+
+# One path component written from experiment YAML, XYZ labels, or basis names.
+# Slashes, control characters, and shell metacharacters are rejected.
+_SEGMENT_RE = re.compile(r"^[A-Za-z0-9._+\-(),* ]+$")
+
+
+class MissingVariableError(KeyError):
+    """Raised when a DotDict key or attribute is missing."""
 
 
 def get_project_root() -> Path:
@@ -7,6 +18,116 @@ def get_project_root() -> Path:
     From here: https://stackoverflow.com/a/53465812/1895378
     """
     return Path(__file__).parent.parent
+
+
+def safe_segment(value: str, field: str) -> str:
+    """Return ``value`` when it is a single safe path / token component."""
+    if (
+        not isinstance(value, str)
+        or _SEGMENT_RE.fullmatch(value) is None
+        or value.strip() in {".", ".."}
+    ):
+        raise ValueError(f"unsafe {field}: {value!r}")
+    return value
+
+
+def safe_relative(value: str, field: str) -> Path:
+    """Return a relative path whose every component is a safe segment."""
+    if not isinstance(value, str) or not value or "\\" in value or "\x00" in value:
+        raise ValueError(f"unsafe {field}: {value!r}")
+    path = Path(value)
+    if path.is_absolute() or not path.parts:
+        raise ValueError(f"unsafe {field}: {value!r}")
+    for part in path.parts:
+        safe_segment(part, field)
+    return Path(*path.parts)
+
+
+def ensure_output_dir(root: Path, relative: Path) -> Path:
+    """Create ``relative`` under ``root`` and refuse escape or symlink hops."""
+    root = root.resolve()
+    relative = Path(relative)
+    if relative.is_absolute() or not relative.parts:
+        raise ValueError(f"unsafe output directory: {relative}")
+    cur = root
+    for part in relative.parts:
+        safe_segment(part, "output path")
+        cur = cur / part
+        if cur.is_symlink():
+            raise ValueError(f"refusing to write through symlink {cur}")
+        if not cur.exists():
+            try:
+                os.mkdir(cur)
+            except FileExistsError:
+                if cur.is_symlink() or not cur.is_dir():
+                    raise ValueError(f"refusing to write through {cur}") from None
+        elif not cur.is_dir():
+            raise ValueError(f"output path is not a directory: {cur}")
+    resolved = cur.resolve()
+    if not resolved.is_relative_to(root):
+        raise ValueError(f"output path escapes {root}: {relative}")
+    return cur
+
+
+def ensure_output_file(root: Path, relative: Path) -> Path:
+    """Return a file path under ``root``, creating parents and refusing symlinks."""
+    root = root.resolve()
+    relative = Path(os.path.normpath(relative))
+    if (
+        relative.is_absolute()
+        or not relative.parts
+        or any(part in {".", ".."} for part in relative.parts)
+    ):
+        raise ValueError(f"unsafe output file: {relative}")
+    parent = relative.parent
+    if parent.parts:
+        parent_dir = ensure_output_dir(root, parent)
+    else:
+        parent_dir = root
+    safe_segment(relative.name, "output file")
+    dest = parent_dir / relative.name
+    if dest.is_symlink():
+        raise ValueError(f"refusing to write through symlink {dest}")
+    if dest.exists() and not dest.is_file():
+        raise ValueError(f"output path is not a file: {dest}")
+    resolved = dest.parent.resolve() / dest.name
+    if not resolved.is_relative_to(root):
+        raise ValueError(f"output path escapes {root}: {relative}")
+    return dest
+
+
+def _open_nofollow(path: Path, *, append: bool = False):
+    flags = os.O_WRONLY | os.O_NOFOLLOW
+    if append:
+        flags |= os.O_APPEND
+    else:
+        flags |= os.O_CREAT | os.O_TRUNC
+    try:
+        return os.open(path, flags, 0o644)
+    except OSError as exc:
+        if exc.errno == errno.ELOOP:
+            raise ValueError(f"refusing to write through symlink {path}") from exc
+        raise
+
+
+def write_bytes_nofollow(path: Path, data: bytes) -> None:
+    """Write ``data`` to ``path`` without following a final symlink."""
+    fd = _open_nofollow(Path(path), append=False)
+    with os.fdopen(fd, "wb") as handle:
+        handle.write(data)
+
+
+def write_text_nofollow(path: Path, text: str) -> None:
+    """Write text to ``path`` without following a final symlink."""
+    write_bytes_nofollow(Path(path), text.encode("utf-8"))
+
+
+def open_text_nofollow(path: Path, mode: str = "w"):
+    """Open ``path`` for text write/append without following a final symlink."""
+    if mode not in {"w", "a"}:
+        raise ValueError(f"unsupported write mode {mode!r}")
+    fd = _open_nofollow(Path(path), append=mode == "a")
+    return os.fdopen(fd, mode, encoding="utf-8", newline="\n")
 
 
 def repkey(fname, repobj):
@@ -19,10 +140,11 @@ def repkey(fname, repobj):
     ), "The replacement dictionary must contain as many targets as values"
     with open(fname, "r") as f:
         fInp = f.read()
-    for p, t in zip(repobj["prev"], repobj["to"]):
-        fInp = fInp.replace(p, t)
-    with open(fname, "w") as o:
-        o.write(fInp)
+    for prev, nxt in zip(repobj["prev"], repobj["to"]):
+        if not isinstance(nxt, str) or "\n" in nxt or "\r" in nxt or "\x00" in nxt:
+            raise ValueError("replacement text must be a single line")
+        fInp = fInp.replace(prev, nxt)
+    write_text_nofollow(Path(fname), fInp)
 
 
 class DotDict(dict):

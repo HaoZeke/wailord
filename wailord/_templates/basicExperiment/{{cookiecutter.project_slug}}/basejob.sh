@@ -7,7 +7,7 @@
 #THIS JOB SCRIPT DOES NOT SUPPORT PARALLEL COMPUTATIONS USING ORCA
 
 export job=$SLURM_JOB_NAME
-export orcadir="{{cookiecutter.orca_root}}"
+export orcadir=__WAILORD_ORCA_ROOT__
 export cur_dir=$(realpath $0)
 
 if [ ! -d "/scratch" ]; then

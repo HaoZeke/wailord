@@ -15,7 +15,7 @@ import wailord.io as waio
 import wailord._utils as wau
 
 import os
-import shutil
+import shlex
 import textwrap
 import warnings
 import itertools as itertt
@@ -54,6 +54,7 @@ class inpGenerator:
         self.blocks = None
         self.config = None
         self.scripts = []
+        self.output_root = None
 
         fpath = Path(filename)
         with fpath.open(mode="r") as ymlfile:
@@ -61,6 +62,11 @@ class inpGenerator:
 
     def __repr__(self):
         return f"{self.config}"
+
+    def _root(self) -> Path:
+        if self.output_root is None:
+            self.output_root = Path.cwd().resolve()
+        return self.output_root
 
     def read_yml(self):
         """Returns the overall output."""
@@ -259,6 +265,7 @@ class inpGenerator:
 
     def parse_yml(self):
         """Handle the various options"""
+        self.output_root = Path.cwd().resolve()
         if self.spin is None:
             # Deal with parsing the basic structure
             self.read_yml()
@@ -349,7 +356,9 @@ class inpGenerator:
         Returns:
             Nothing: This generates a file, and nothing else
         """
-        with open(f"{basename.parent.parent}/harness.sh", "w") as op:
+        harness_rel = Path(os.path.normpath(Path(basename).parent.parent / "harness.sh"))
+        dest = wau.ensure_output_file(self._root(), harness_rel)
+        with wau.open_text_nofollow(dest, "w") as op:
             op.write("#!/usr/bin/env bash\n")
             op.write("export cur_file=$(realpath $0) \n")
             op.write('export cur_dir=$(dirname "${cur_file}")\n')
@@ -363,8 +372,11 @@ class inpGenerator:
             op.write("fi\n")
             op.write("\n")
             for num, script in enumerate(self.scripts, start=1):
-                op.write(f'cd "./{script.parents[0]}"\n')
-                op.write(f"${{job_command}} './{script.name}'\n")
+                rel = Path(script)
+                folder = rel.parent.as_posix()
+                cd_target = "./" if folder == "." else "./" + folder
+                op.write(f"cd {shlex.quote(cd_target)}\n")
+                op.write(f"${{job_command}} {shlex.quote('./' + rel.name)}\n")
                 op.write("cd $cur_dir\n")
                 op.write("\n")
                 if slow is True and num % 10 == 0:
@@ -384,12 +396,15 @@ class inpGenerator:
         if basename is None:
             xyz_path = Path(self.xyz[-1])
             slug = f"{waio.xyz.system_label(xyz_path)}_{xyz_path.stem}"
-            basename = Path(f"{self.prjname}/{slug}")
+            wau.safe_segment(slug, "system slug")
+            basename = wau.safe_relative(str(self.prjname), "project name") / slug
         if extra is not None:
             print("Overwriting extra from yml file")
             self.extra = extra
         for styl in self.config.qc.style:
+            wau.safe_segment(str(styl), "qc style")
             styl = styl.replace(" ", "_")
+            wau.safe_segment(styl, "qc style")
             self.gendir_qcspin(basename / styl)
         self.genharness(basename)
         pass
@@ -397,13 +412,17 @@ class inpGenerator:
     def gendir_qcspin(self, path):
         """Generates the style folders"""
         for sp in self.spin:
+            wau.safe_segment(str(sp), "spin")
             sp = sp.replace(" ", "")
-            self.gendir_qccalc(path / Path(f"spin_{sp}"))
+            spin_dir = f"spin_{sp}"
+            wau.safe_segment(spin_dir, "spin")
+            self.gendir_qccalc(path / spin_dir)
         pass
 
     def gendir_qccalc(self, path):
         """Generates set of calculation folders"""
         for cal in self.config.qc.calculations:
+            wau.safe_segment(str(cal), "calculation")
             self.gendir_qcbasis(path / cal)
         pass
 
@@ -411,9 +430,12 @@ class inpGenerator:
         """Generates the directory of input files. Note that the folders will have +
         replaced by P and * by 8"""
         for base in self.config.qc.basis_sets:
+            wau.safe_segment(str(base), "basis set")
             bas = base.replace("+", "P").replace("*", "8")
-            Path.mkdir(path / bas, parents=True, exist_ok=True)
-            self.geninp(path / bas)
+            wau.safe_segment(bas, "basis set")
+            out = path / bas
+            wau.ensure_output_dir(self._root(), out)
+            self.geninp(out)
         pass
 
     def geninp(self, path):
@@ -443,9 +465,11 @@ class inpGenerator:
 
     def putscript(self, from_loc, to_loc, slug):
         """Copies the jobscript"""
-        shutil.copy(from_loc, to_loc)
-        scriptname = to_loc / self.config.jobscript
-        slug = slug.replace(" ", "_")
+        job_name = wau.safe_segment(str(self.config.jobscript), "jobscript")
+        rel_script = Path(to_loc) / job_name
+        scriptname = wau.ensure_output_file(self._root(), rel_script)
+        wau.write_bytes_nofollow(scriptname, Path(from_loc).read_bytes())
+        slug = wau.safe_segment(slug.replace(" ", "_"), "job name")
         rep_obj = {
             "prev": ["ORCA_CALCULATION"],
             "to": [slug],
@@ -453,12 +477,12 @@ class inpGenerator:
         wau.repkey(scriptname, rep_obj)
         if self.viz is not None:
             if self.config.viz.chemcraft is True:
-                with open(scriptname, "a") as script:
+                with wau.open_text_nofollow(scriptname, "a") as script:
                     string = """
                     cd $SLURM_SUBMIT_DIR
                     $orcadir/orca_2mkl orca -molden"""
                     script.writelines(textwrap.dedent(string))
-        self.scripts.append(scriptname)
+        self.scripts.append(rel_script)
         pass
 
     def writeinp(self, confobj, extralines=None):
@@ -473,7 +497,15 @@ class inpGenerator:
         )(confobj)
         if basis == "semi_emp":
             basis = ""
-        with open(name, "w") as op:
+        for field, text in (
+            ("style", style),
+            ("basis", basis),
+            ("calculation", calc),
+        ):
+            if not isinstance(text, str) or "\n" in text or "\r" in text or "\x00" in text:
+                raise ValueError(f"unsafe {field} for ORCA input")
+        dest = wau.ensure_output_file(self._root(), Path(name))
+        with wau.open_text_nofollow(dest, "w") as op:
             op.write(f"!{style} {basis} {calc}\n")
             if self.keylines is not None:
                 op.writelines(self.keylines)

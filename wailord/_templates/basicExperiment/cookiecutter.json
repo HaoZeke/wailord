@@ -1,4 +1,5 @@
 {
+    "_extensions": ["cookiecutter.extensions.JsonifyExtension"],
     "project_slug": "sluggy",
     "project_name": "default_name",
     "desc": "Short Description",

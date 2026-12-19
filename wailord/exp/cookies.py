@@ -5,7 +5,7 @@ from cookiecutter.main import cookiecutter
 from pathlib import Path
 import yaml
 
-from wailord._utils import get_project_root
+from wailord._utils import get_project_root, safe_segment
 
 TEMPLATE_DIR = get_project_root() / "wailord" / "_templates"
 
@@ -21,6 +21,12 @@ def gen_base(filen=None, /, template="basicExperiment", *, absolute=False):
         with open(filen, "r") as ymlfile:
             config = yaml.safe_load(ymlfile)
 
+        if not isinstance(config, dict):
+            raise ValueError("experiment config must be a mapping")
+        for field in ("project_slug", "project_name"):
+            if field not in config:
+                raise ValueError(f"missing {field}")
+            config[field] = safe_segment(str(config[field]), field)
         if not absolute:
             config["orca_yml"] = str(Path(config["orca_yml"]).resolve())
             config["inp_xyz"] = str(Path(config["inp_xyz"]).resolve())
