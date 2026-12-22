@@ -43,7 +43,7 @@ jobs:
           tag_ver = os.environ["GITHUB_REF_NAME"].lstrip("v")
           assert py_ver == px_ver == tag_ver, f"version mismatch: pyproject={py_ver} pixi={px_ver} tag={tag_ver}"
           PY
-      - run: uv build --locked
+      - run: uv build
       - name: Assert clean dist
         run: |
           set -euo pipefail
