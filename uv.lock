@@ -155,16 +155,17 @@ wheels = [
 
 [[package]]
 name = "chemparseplot"
-version = "1.9.17"
+version = "1.19.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pint" },
+    { name = "rgsafemath" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/85/17/23c1b42ddcb09e23fa720d7cb79cbff203b5889b82554681866b47c09d16/chemparseplot-1.9.17.tar.gz", hash = "sha256:92a54164b8b77ad4675ab867cd76ece9ca5af59e0efc48219ed25c24875faa76", size = 147030, upload-time = "2026-07-18T14:22:39.065Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5d/67/fcddc0d0ae53f0d1d5ed9eea9797d0485eac8a179c50a0e5e828f97b75f7/chemparseplot-1.19.0.tar.gz", hash = "sha256:bdcde49a2f0769149a2957839dbf17e0d057964d04b633acb6e6955e2de1b0f9", size = 871949, upload-time = "2026-12-20T11:45:57.493Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5e/54/080429c9dd1461e6040e77c3279169132a901af6c46d2488cf16e3381fd2/chemparseplot-1.9.17-py3-none-any.whl", hash = "sha256:9b8c7793bc1211fca498ecf8a89e6c33c694122c26888d4d8eac592d0717137a", size = 190622, upload-time = "2026-07-18T14:22:37.408Z" },
+    { url = "https://files.pythonhosted.org/packages/98/cf/91c3fa184a2d7170f2213592a34d9a6b3ca4dec008282fb41471ea706279/chemparseplot-1.19.0-py3-none-any.whl", hash = "sha256:933fbdad08af26db6a362f7c5b5c3baf24789d7652f1d05bed476baa21330cbb", size = 1007330, upload-time = "2026-12-20T11:45:55.628Z" },
 ]
 
 [package.optional-dependencies]
@@ -1336,6 +1337,23 @@ wheels = [
 ]
 
 [[package]]
+name = "rgsafemath"
+version = "0.10.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/bc/ee/c9f3eb8b6f70c50135f6eefe50d32b800228fae8bad9d49a3403b919a42a/rgsafemath-0.10.1.tar.gz", hash = "sha256:656b1e246f955ffa3199dec645df7b74242d96c5bb1d71783e786f0fe1d84843", size = 296806, upload-time = "2026-12-21T00:22:28.769Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/14/ff/0536a20ffb0d1ce2396a9452a66e842f937012fd22ca3828d247738b9256/rgsafemath-0.10.1-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:6cf04f06247bcb64cd97c3e04fbd78e09b0e70b37d6f091721ca55eca7e4d958", size = 810701, upload-time = "2026-12-21T00:22:19.439Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/dd/fa032dac32c9d82824a3feb7ab86b7a31964198bd943e8e64d9c91f54ba7/rgsafemath-0.10.1-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:ec5e58464a66564394db7a9d1b1b600f97b0b1a4eda2e4ff4c8a8db29e911a8d", size = 700834, upload-time = "2026-12-21T00:22:21.13Z" },
+    { url = "https://files.pythonhosted.org/packages/94/90/bcdd8411cf05eb0c82fa1f17838adcb5c51886dacc11933cf19abd35b22f/rgsafemath-0.10.1-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:12be90b3d03b8fd724d7cbc5c6ca341d143eddaaaef06050fb889db2f8b10e84", size = 764826, upload-time = "2026-12-21T00:22:22.927Z" },
+    { url = "https://files.pythonhosted.org/packages/31/76/bbf4cc15bd54c5408e57af80fe0eb9727e2311bb52c1f4b2e9c7ac1cc9a9/rgsafemath-0.10.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:76b5af0f3c49e1ddf7d800df614db2b044ee128805e98b002fe4d302a02448c2", size = 878601, upload-time = "2026-12-21T00:22:24.955Z" },
+    { url = "https://files.pythonhosted.org/packages/9e/e1/8c938d349bfe9022262b718342c0b447b79248125cf79452bdd820406530/rgsafemath-0.10.1-cp310-abi3-win_amd64.whl", hash = "sha256:c685beacae2328d49bc3f988e144d189020bdba51f73df9b508f9cffbc796428", size = 703428, upload-time = "2026-12-21T00:22:27.28Z" },
+]
+
+[[package]]
 name = "rich"
 version = "15.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1855,9 +1873,9 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "chemparseplot", specifier = ">=1.9.17" },
-    { name = "chemparseplot", extras = ["grammar"], marker = "extra == 'grammar'", specifier = ">=1.9.17" },
-    { name = "chemparseplot", extras = ["grammar"], marker = "extra == 'test'", specifier = ">=1.9.17" },
+    { name = "chemparseplot", specifier = ">=1.16.0" },
+    { name = "chemparseplot", extras = ["grammar"], marker = "extra == 'grammar'", specifier = ">=1.16.0" },
+    { name = "chemparseplot", extras = ["grammar"], marker = "extra == 'test'", specifier = ">=1.16.0" },
     { name = "click", specifier = ">=8.1.7" },
     { name = "cookiecutter", specifier = ">=2.4.0" },
     { name = "numpy", specifier = ">=1.26" },

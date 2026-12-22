@@ -3,9 +3,10 @@
 
 Final single-point energy extraction prefers the chemparseplot grammar track
 (``chemparseplot.parse.grammar`` / ``chemparseplot.api.parse_orca_final_energy``)
-when available. Energy surfaces, IR/VPT2, and experiment tables remain here for
-batch shell use. Prefer chemparseplot for new parse/plot call sites; prefer
-pychum for new input generation (see ``wailord.io.inp`` deprecation).
+when available, and chemparseplot reads the energy surfaces. Experiment tables
+remain here for batch shell use. Prefer chemparseplot for new parse/plot call
+sites; prefer pychum for new input generation (see ``wailord.io.inp``
+deprecation).
 
 Example:
     See the tests for more
@@ -53,6 +54,7 @@ from operator import itemgetter
 from pandas.api.types import CategoricalDtype
 import yaml
 
+from chemparseplot.api import extract_orca_geomscan_energy
 from wailord.io.spin import directory_name, directory_states, multiplicity_name
 
 # Pint setup — prefer chemparseplot.units (suite owner); local fallback only.
@@ -92,18 +94,28 @@ OUT_REGEX = {
         r"([+-]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?)[ \t]*$"
     ),
     "basis_set": re.compile(r"Orbital\s*basis\s*set\s*information"),
-    "MDCI": re.compile(r"The\s*Calculated\s*Surface\s*using\s*the\s*MDCI\s*energy\n"),
-    "MDCI w/o Triples": re.compile(
-        r"The Calculated Surface using the MDCI energy minus triple correction\s*"
+    # A %paras scan evaluates energies, a %geom scan relaxes each point
+    "energy_evals": re.compile(
+        r"There will be\s*\d* (?:energy evaluations|constrained geometry optimizations)"
     ),
-    "Actual Energy": re.compile(r"The Calculated Surface using the 'Actual Energy'"),
-    "SCF Energy": re.compile(r"The Calculated Surface using the SCF energy"),
-    "energy_evals": re.compile(r"There will be\s*\d* energy evaluations"),
     "Mulliken": re.compile(r"MULLIKEN ATOMIC CHARGES"),
     "Loewdin": re.compile(r"LOEWDIN ATOMIC CHARGES"),
     "irSpectrum": re.compile(r"IR SPECTRUM"),
     "vpt2trans": re.compile(r"Fundamental transition"),
     "Vibrational Frequency": re.compile(r"VIBRATIONAL FREQUENCIES"),
+}
+
+#: Surface labels, and the names in the headings of the tables that ORCA prints
+#: with one energy for each point. The tables of the multireference methods have
+#: a column for each root and are not among them.
+SURFACES = {
+    "Actual Energy": "'Actual Energy'",
+    "SCF Energy": "SCF energy",
+    "MP2": "MP2 energy",
+    "MDCI": "MDCI energy",
+    "MDCI w/o Triples": "MDCI energy minus triple correction",
+    "AUTOCI": "AUTOCI energy",
+    "MRCC": "MRCC energy",
 }
 
 # Anchored so a later integer on the same line cannot replace the atom count.
@@ -815,8 +827,7 @@ class _OrcaRun:
 
     Not a public parse API. Prefer chemparseplot for single-file energies,
     geomscan, IR, VPT2, and populations. This class stitches chemparseplot
-    results (with legacy regex fallback for MDCI tables) into the dataframes
-    ``orcaExp`` assembles across a harness tree.
+    results into the dataframes ``orcaExp`` assembles across a harness tree.
     """
 
     def __init__(self, ofile):
@@ -869,10 +880,10 @@ class _OrcaRun:
         Args:
             etype (str,optional): The type of calculated energy surface to
                 return. Defaults to `["Actual Energy", "MDCI", "MDCI w/o Triples",
-                "SCF Energy"]` but can be any valid subset of the same.
+                "SCF Energy"]` but can be any subset of `SURFACES`.
             npoints (int,optional): The number of points over which a scan has
-                taken place. Defaults to the number of evaluations calculated in
-                the output file.
+                taken place. Defaults to the number that the output file
+                announces.
 
         Returns:
             pd.DataFrame: Returns a data frame of bond_length and energies
@@ -885,14 +896,14 @@ class _OrcaRun:
             if isinstance(etype, list):
                 etype = etype[0]
             single = self.single_energy_surface(
-                etype=etype
+                etype=etype, npoints=npoints
             )  #: Short circuit if single type is requested
             for key in self.runinfo.keys():
                 single[key] = self.runinfo[key]
             return single
         elist = []
         for et in etype:
-            runsurf = self.single_energy_surface(etype=et)
+            runsurf = self.single_energy_surface(etype=et, npoints=npoints)
             elist.append(runsurf)
         eDat_all = reduce(lambda df1, df2: pd.merge(df1, df2, on="bond_length"), elist)
         for key in self.runinfo.keys():
@@ -902,85 +913,50 @@ class _OrcaRun:
     def single_energy_surface(self, etype="Actual Energy", npoints=None):
         """Single energy surface dataframe generator.
 
-        Prefer chemparseplot.api.extract_orca_geomscan_energy when the
-        Calculated Surface block is present; fall back to legacy regex tables
-        for MDCI variants that still need the older line-oriented path.
+        chemparseplot reads the numbers. It takes the first table whose heading
+        begins with the name it is given and stops at the first row that it
+        cannot read, so it gets one table here and its result is counted.
 
         Args:
-            etype (str,optional): Surface type label.
-            npoints (int,optional): Expected scan length. When set, must match
-                the number of points found or ``ValueError`` is raised (same
-                contract as pre-suite callers / tests).
+            etype (str,optional): Surface type label, one of `SURFACES`.
+            npoints (int,optional): Expected scan length. Defaults to the number
+                that the output announces, or else to the rows of the table.
 
         Returns:
-            pd.DataFrame: bond_length + energy column named *etype*
+            pd.DataFrame: bond_length + energy column named *etype*, as printed:
+                the scanned coordinate (an angle is in degrees) and hartree
+
+        Raises:
+            NotImplementedError: For an unknown *etype*.
+            ValueError: Unless there is one such table, for one coordinate and
+                with the expected number of points.
         """
-        # Suite path: chemparseplot owns geomscan parse (bohr / hartree).
-        try:
-            from chemparseplot.api import extract_orca_geomscan_energy
-
-            text = Path(self.ofile).read_text()
-            dist, energy = extract_orca_geomscan_energy(text, energy_type=etype)
-            n = len(getattr(dist, "magnitude", dist))
-            if n > 0:
-                if npoints is not None and n != npoints:
-                    raise ValueError(
-                        f"requested npoints={npoints} but {etype} surface has {n}"
-                    )
-                if hasattr(dist, "m_as"):
-                    xvals = np.asarray(dist.m_as("bohr"), dtype=float)
-                    yvals = np.asarray(energy.m_as("hartree"), dtype=float)
-                else:
-                    xvals = np.asarray(dist.magnitude, dtype=float)
-                    yvals = np.asarray(energy.magnitude, dtype=float)
-                if not (
-                    np.isfinite(xvals).all() and np.isfinite(yvals).all()
-                ):
-                    raise ValueError(f"{etype} surface has a non-finite value")
-                edat = pd.DataFrame({"bond_length": xvals, etype: yvals})
-                if not edat.empty:
-                    return edat
-        except ValueError:
-            raise
-        except Exception:
-            pass
-
-        if etype not in OUT_REGEX:
-            raise (NotImplementedError(f"{etype} has not been implemented yet"))
-        if npoints is None:
-            if self.eeval is None:
-                raise ValueError(
-                    f"{etype} surface not found for {self.runinfo['theory']}"
-                )
-            npoints = self.eeval
-        xaxis = []
-        yaxis = []
-        sregexp = OUT_REGEX[etype]
-        with open(self.ofile) as of:
-            flines = of.readlines()
-            for lnum, line in enumerate(flines):
-                if sregexp.search(line):
-                    offset = lnum + 1
-                    for i in range(npoints):
-                        try:
-                            x, y = flines[offset + i].split()
-                        except (IndexError, ValueError) as exc:
-                            raise ValueError(
-                                f"requested npoints={npoints} past end of "
-                                f"{etype} surface"
-                            ) from exc
-                        xaxis.append(x)
-                        yaxis.append(y)
-        edat = pd.DataFrame(
-            data=zip(xaxis, yaxis), columns=["bond_length", etype], dtype="float64"
-        )
-        if not edat.empty and not np.isfinite(edat.to_numpy(dtype=float)).all():
-            raise ValueError(f"{etype} surface has a non-finite value")
-        if edat.empty:
-            raise (
-                ValueError(f"{etype} surface not found for {self.runinfo['theory']}")
+        if etype not in SURFACES:
+            raise NotImplementedError(f"{etype} has not been implemented yet")
+        name = SURFACES[etype]
+        heading = f"The Calculated Surface using the {name}\n"
+        text = Path(self.ofile).read_text(encoding="utf-8", errors="replace")
+        _, *tables = text.split(heading)
+        if len(tables) != 1:
+            raise ValueError(
+                f"expected one {etype} surface in {self.ofile}, found {len(tables)}"
             )
-        return edat
+        rows = tables[0].partition("\n\n")[0]
+        columns = len(rows.partition("\n")[0].split())
+        if columns > 2:
+            raise ValueError(
+                f"{self.ofile} scans {columns - 1} coordinates, "
+                "but a surface here has one"
+            )
+        coord, energy = extract_orca_geomscan_energy(heading + rows, energy_type=name)
+        if npoints is None:
+            npoints = self.eeval or len(rows.splitlines())
+        if len(energy) != npoints:
+            raise ValueError(
+                f"{etype} surface in {self.ofile} has {len(energy)} of {npoints} "
+                "points: the table is cut off or holds a non-finite value"
+            )
+        return pd.DataFrame({"bond_length": coord.magnitude, etype: energy.magnitude})
 
     def vib_freq(self):
         """Get the vibrational frequencies, and fails if there are more than one

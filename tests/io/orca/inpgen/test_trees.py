@@ -10,7 +10,11 @@ import yaml
 import wailord.io as waio
 
 ORCA_TESTS = Path(__file__).parent.parent
-TREES = sorted(conf.parent for conf in (ORCA_TESTS / "test_spin").glob("*/orca.yml"))
+TREES = sorted(
+    conf.parent
+    for kind in ("test_spin", "test_surface")
+    for conf in (ORCA_TESTS / kind).glob("*/orca.yml")
+)
 
 
 def _echo(output):

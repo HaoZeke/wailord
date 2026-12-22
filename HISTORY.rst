@@ -8,6 +8,14 @@ Unreleased
 * Write the configured charge and multiplicity to the inputs. The spin ``"-1 2"``
   became ``*xyz - 1 2`` and ``"1 10"`` became ``*xyz 1 1 0``. Two states that share a
   folder, such as ``"1 12"`` and ``"11 2"``, are refused.
+* Read energy surfaces with chemparseplot only. The expressions that stood in for it
+  are gone: they were needed because the library was asked for ``SCF Energy`` instead
+  of the ``SCF energy`` that ORCA prints. Relaxed scans and the surfaces of MP2,
+  AUTOCI and MRCC can be read, always in the units of the output.
+* Raise ``ValueError`` for a surface that is cut off, printed twice, or a function of
+  two coordinates, and for one without the requested ``npoints``, which
+  ``mult_energy_surface`` ignored.
+* Require chemparseplot>=1.16.0, the first version that reads a surface of one point.
 
 0.2.0 (2026-07-19)
 ------------------

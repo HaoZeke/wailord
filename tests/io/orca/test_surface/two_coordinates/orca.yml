@@ -1,0 +1,29 @@
+qc:
+    active: True
+    style: ["UHF"]
+    calculations: ["SP"]
+    basis_sets:
+        - 3-21G
+xyz: "water.xyz"
+spin:
+    - "0 1"
+params:
+    - name: R
+      range: [0.80, 1.00]
+      points: 3
+      slot:
+          xyz: True
+          atype: "H"
+          anum: 1
+          axis: "z"
+    - name: S
+      range: [0.90, 1.00]
+      points: 2
+      slot:
+          xyz: True
+          atype: "H"
+          anum: 2
+          axis: "y"
+keywords: ["MiniPrint"]
+extra: Null
+jobscript: "basejob.sh"
