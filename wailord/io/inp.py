@@ -13,6 +13,7 @@ XYZ coordinate text for ``* xyz`` blocks comes from ``wailord.io.xyz``
 """
 import wailord.io as waio
 import wailord._utils as wau
+from wailord.io.spin import configured_state, directory_name
 
 import os
 import shlex
@@ -409,12 +410,23 @@ class inpGenerator:
         self.genharness(basename)
         pass
 
-    def gendir_qcspin(self, path):
-        """Generates the style folders"""
+    def spin_dirs(self):
+        """Maps the spin folders to the configured (charge, multiplicity)"""
+        dirs = {}
         for sp in self.spin:
             wau.safe_segment(str(sp), "spin")
-            sp = sp.replace(" ", "")
-            spin_dir = f"spin_{sp}"
+            state = configured_state(sp)
+            spin_dir = directory_name(*state)
+            if dirs.setdefault(spin_dir, state) != state:
+                raise ValueError(
+                    f"spins {dirs[spin_dir]} and {state} share the folder "
+                    f"{spin_dir}; use one experiment for each"
+                )
+        return dirs
+
+    def gendir_qcspin(self, path):
+        """Generates the spin folders"""
+        for spin_dir in self.spin_dirs():
             wau.safe_segment(spin_dir, "spin")
             self.gendir_qccalc(path / spin_dir)
         pass
@@ -441,13 +453,12 @@ class inpGenerator:
     def geninp(self, path):
         """Uses the path to generate details for an input file"""
         tmpstr = str(path).split("/")
+        charge, mult = self.spin_dirs()[tmpstr[-3]]
         tmpconf = {
             # Reverse the function call order
             "basis": tmpstr[-1].replace("P", "+").replace("8", "*"),
             "calc": tmpstr[-2],
-            "spin": " ".join(
-                list(itertt.chain.from_iterable(tmpstr[-3].replace("spin_", "")))
-            ),
+            "spin": f"{charge} {mult}",
             "style": tmpstr[-4].replace("_", " "),
             "name": path / "orca.inp",
             "unrestricted": False,

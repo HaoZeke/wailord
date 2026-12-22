@@ -53,6 +53,8 @@ from operator import itemgetter
 from pandas.api.types import CategoricalDtype
 import yaml
 
+from wailord.io.spin import directory_name, directory_states, multiplicity_name
+
 # Pint setup — prefer chemparseplot.units (suite owner); local fallback only.
 PA_ = pint_pandas.PintArray
 try:
@@ -64,7 +66,9 @@ except ImportError:  # pragma: no cover
 pint_pandas.PintType.ureg = ureg
 
 inpcart = namedtuple("inpcart", "atype x y z")
-orcaout = namedtuple("orcaout", "final_energy fGeom basis filename system spin theory")
+orcaout = namedtuple(
+    "orcaout", "final_energy fGeom basis filename system charge spin theory"
+)
 
 ORDERED_THEORY = ["HF", "UHF", "QCISD", "CCSD", "QCISD(T)", "CCSD(T)"]
 
@@ -107,6 +111,13 @@ _NATOMS_RE = re.compile(
     r"(?m)^[ \t]*Number of atoms[ \t]+(?:\.{2,}[ \t]*)?(\d+)[ \t]*$"
 )
 
+# The coordinate line ("|  3> *xyz 1 2") of the input that ORCA repeats at the
+# top of its output. The multiplicity of the SCF settings is no substitute: a
+# broken-symmetry run prints the one of its high-spin reference there.
+_COORDINATE_LINE_RE = re.compile(
+    r"(?m)^\|[ \t]*\d+>[ \t]*\*[ \t]*[A-Za-z]+[ \t]+([+-]?\d+)[ \t]+(\d+)\b"
+)
+
 
 def _finite_float(value, what: str) -> float:
     """Parse ``value`` and reject NaN, infinities, and non-numeric tokens."""
@@ -147,6 +158,31 @@ def _n_atoms(text: str) -> int:
     if count <= 0:
         raise ValueError("Number of atoms must be positive")
     return count
+
+
+def _spin_state(text: str, directory: str) -> tuple[int, int]:
+    """Charge and multiplicity of the run in ``directory``.
+
+    The input that ORCA repeats decides, with the last job of several as for
+    the final energy, and the directory must name the same state. Without that
+    input the directory decides if it can be read in one way only.
+    """
+    asked = _COORDINATE_LINE_RE.findall(text)
+    if asked:
+        charge, mult = map(int, asked[-1])
+        if directory_name(charge, mult) != directory:
+            raise ValueError(
+                f"the input has charge {charge} and multiplicity {mult}, "
+                f"but the directory is {directory}"
+            )
+        return charge, mult
+    states = directory_states(directory)
+    if len(states) != 1:
+        raise ValueError(
+            f"no charge and multiplicity in the output, and {directory} "
+            f"can stand for {states or 'none'}"
+        )
+    return states[0]
 
 
 def _align_population_frame(frame, poptype: str):
@@ -215,12 +251,10 @@ def _parse_out(filename, plotter=False):
     if len(allAtoms) < num_species:
         raise ValueError(f"cartesian coordinates not found in {filename}")
     runinfo = getRunInfo(Path(filename).parent)
-    if runinfo["spin"] == "spin_01":
-        spin = "singlet"
-    elif runinfo["spin"] == "spin_03":
-        spin = "triplet"
-    else:
-        raise (NotImplementedError(f"Not yet implemented {runinfo['spin']}"))
+    try:
+        charge, mult = _spin_state(text, runinfo["spin"])
+    except ValueError as exc:
+        raise ValueError(f"{exc} for {filename}") from exc
     finGeom = []
     for i in reversed(range(1, num_species + 1)):
         finGeom.append(allAtoms[-i])
@@ -236,7 +270,8 @@ def _parse_out(filename, plotter=False):
         basis=basis,
         filename=filename,
         system=liststr,
-        spin=spin,
+        charge=charge,
+        spin=multiplicity_name(mult),
         theory=runinfo["theory"],
     )
     if plotter == True:
@@ -311,8 +346,9 @@ def genEBASet(
     Optionally returns a TeX table or a full dataset with the filenames and
     geometries. Depreciate this eventually."""
     outs = []
-    for root, dirs, files in os.walk(rootdir.resolve()):
-        for filename in files:
+    # Sorted, because the rows of two spin states can have the same sort keys
+    for root, dirs, files in sorted(os.walk(rootdir.resolve())):
+        for filename in sorted(files):
             if "out" in filename and "slurm" not in filename:
                 outs.append(_parse_out(f"{root}/{filename}"))
     outdat = pd.DataFrame(data=outs)

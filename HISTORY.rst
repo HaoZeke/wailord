@@ -1,3 +1,14 @@
+Unreleased
+----------
+
+* Read runs of every charge and multiplicity. ``genEBASet`` raised
+  ``NotImplementedError`` for every folder but ``spin_01`` and ``spin_03``. The state
+  comes from the coordinate line that ORCA repeats in its output, the folder has to
+  name the same state, and the tables have a new column ``charge``.
+* Write the configured charge and multiplicity to the inputs. The spin ``"-1 2"``
+  became ``*xyz - 1 2`` and ``"1 10"`` became ``*xyz 1 1 0``. Two states that share a
+  folder, such as ``"1 12"`` and ``"11 2"``, are refused.
+
 0.2.0 (2026-07-19)
 ------------------
 
