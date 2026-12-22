@@ -15,6 +15,11 @@ Unreleased
 * Raise ``ValueError`` for a surface that is cut off, printed twice, or a function of
   two coordinates, and for one without the requested ``npoints``, which
   ``mult_energy_surface`` ignored.
+* Read vibrations, IR spectra, VPT2 transitions and populations with chemparseplot
+  only, and drop the second reader for each. ``orcaExp.get_vib_freq`` works: it raised
+  ``KeyError`` for every experiment. A run without frequencies raises ``ValueError``.
+  In the population tables ``anum`` always holds integers and no element ends in a
+  colon (``Br:``).
 * Require chemparseplot>=1.16.0, the first version that reads a surface of one point.
 
 0.2.0 (2026-07-19)

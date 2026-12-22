@@ -3,10 +3,10 @@
 
 Final single-point energy extraction prefers the chemparseplot grammar track
 (``chemparseplot.parse.grammar`` / ``chemparseplot.api.parse_orca_final_energy``)
-when available, and chemparseplot reads the energy surfaces. Experiment tables
-remain here for batch shell use. Prefer chemparseplot for new parse/plot call
-sites; prefer pychum for new input generation (see ``wailord.io.inp``
-deprecation).
+when available, and chemparseplot reads the energy surfaces, vibrations, spectra
+and populations. Experiment tables remain here for batch shell use. Prefer
+chemparseplot for new parse/plot call sites; prefer pychum for new input
+generation (see ``wailord.io.inp`` deprecation).
 
 Example:
     See the tests for more
@@ -45,7 +45,6 @@ import os
 import textwrap
 import pint
 import pint_pandas
-import warnings
 
 from pathlib import Path
 from functools import reduce
@@ -54,7 +53,13 @@ from operator import itemgetter
 from pandas.api.types import CategoricalDtype
 import yaml
 
-from chemparseplot.api import extract_orca_geomscan_energy
+from chemparseplot.api import (
+    extract_orca_geomscan_energy,
+    parse_orca_ir_spectrum,
+    parse_orca_populations,
+    parse_orca_vibrational_frequencies,
+    parse_orca_vpt2_fundamentals,
+)
 from wailord.io.spin import directory_name, directory_states, multiplicity_name
 
 # Pint setup — prefer chemparseplot.units (suite owner); local fallback only.
@@ -98,11 +103,6 @@ OUT_REGEX = {
     "energy_evals": re.compile(
         r"There will be\s*\d* (?:energy evaluations|constrained geometry optimizations)"
     ),
-    "Mulliken": re.compile(r"MULLIKEN ATOMIC CHARGES"),
-    "Loewdin": re.compile(r"LOEWDIN ATOMIC CHARGES"),
-    "irSpectrum": re.compile(r"IR SPECTRUM"),
-    "vpt2trans": re.compile(r"Fundamental transition"),
-    "Vibrational Frequency": re.compile(r"VIBRATIONAL FREQUENCIES"),
 }
 
 #: Surface labels, and the names in the headings of the tables that ORCA prints
@@ -197,19 +197,32 @@ def _spin_state(text: str, directory: str) -> tuple[int, int]:
     return states[0]
 
 
-def _align_population_frame(frame, poptype: str):
-    """Put a single-block population table in the legacy column order."""
-    out = frame.copy()
-    if "population" not in out.columns:
-        out["population"] = poptype
-    if "step" not in out.columns:
-        out.insert(out.columns.get_loc("population"), "step", 1)
-    preferred = ["anum", "atype", "pcharge"]
-    if "pspin" in out.columns:
-        preferred.append("pspin")
-    preferred.extend(["step", "population"])
-    rest = [col for col in out.columns if col not in preferred]
-    return out.loc[:, preferred + rest]
+def _population_rows(text: str, poptype: str) -> list[dict]:
+    """A row for each atom in every ``poptype`` table, numbered as steps.
+
+    chemparseplot reads the first table of a text, so it gets each one alone.
+    """
+    heading = f"{poptype.upper()} ATOMIC CHARGES"
+    _, *tables = text.split(heading)
+    if not tables:
+        raise ValueError(f"{poptype} charges not found")
+    steps = [parse_orca_populations(heading + table, kind=poptype) for table in tables]
+    sizes = [len(atoms) for atoms in steps]
+    if len(set(sizes)) > 1:
+        raise ValueError(f"{poptype} tables with different numbers of atoms, {sizes},")
+    return [
+        {
+            "anum": atom.atom_index,
+            "atype": atom.symbol,
+            "pcharge": _finite_float(atom.charge, f"{poptype} charge"),
+            # None for a closed shell, which ORCA prints without spins
+            "pspin": atom.spin and _finite_float(atom.spin, f"{poptype} spin"),
+            "step": step,
+            "population": poptype,
+        }
+        for step, atoms in enumerate(steps, start=1)
+        for atom in atoms
+    ]
 
 
 # ------------ Refactor
@@ -719,109 +732,6 @@ class orcaExp:
 
 
 
-def _vib_via_chemparseplot(path):
-    try:
-        from chemparseplot.parse.orca.freq import parse_orca_vibrational_frequencies
-    except ImportError:
-        return None
-    modes = parse_orca_vibrational_frequencies(path)
-    if not modes:
-        return None
-    import pandas as pd
-    rows = [
-        {"Mode": m.mode, "freq": m.freq_cm1, "imaginary": m.imaginary}
-        for m in modes
-    ]
-    vdat = pd.DataFrame(rows)
-    try:
-        vdat["freq"] = vdat["freq"].astype("pint[cm_1]")
-    except Exception:
-        pass
-    return vdat
-
-
-def _vpt2_via_chemparseplot(path):
-    try:
-        from chemparseplot.parse.orca.vpt2 import parse_orca_vpt2_fundamentals
-    except ImportError:
-        return None
-    try:
-        rows = parse_orca_vpt2_fundamentals(path)
-    except ValueError:
-        return None
-    import pandas as pd
-    vdat = pd.DataFrame(
-        [
-            {
-                "Mode": r.mode,
-                "harmonic_freq": r.harmonic_cm1,
-                "vpt2_freq": r.vpt2_cm1,
-                "freq_diff": r.diff_cm1,
-            }
-            for r in rows
-        ]
-    )
-    for col in ("harmonic_freq", "vpt2_freq", "freq_diff"):
-        try:
-            vdat[col] = vdat[col].astype("pint[cm_1]")
-        except Exception:
-            pass
-    return vdat
-
-
-def _ir_via_chemparseplot(path):
-    try:
-        from chemparseplot.parse.orca.freq import parse_orca_ir_spectrum
-    except ImportError:
-        return None
-    modes = parse_orca_ir_spectrum(path, backend="text")
-    if not modes:
-        return None
-    import pandas as pd
-    vdat = pd.DataFrame(
-        [
-            {
-                "Mode": m.mode,
-                "freq": m.freq_cm1,
-                "T2": m.intensity_km_mol,
-                "TX": m.dipole[0],
-                "TY": m.dipole[1],
-                "TZ": m.dipole[2],
-            }
-            for m in modes
-        ]
-    )
-    try:
-        vdat["freq"] = vdat["freq"].astype("pint[cm_1]")
-        vdat["T2"] = vdat["T2"].astype("pint[km/mol]")
-    except Exception:
-        pass
-    return vdat
-
-
-def _pop_via_chemparseplot(path, poptype):
-    try:
-        from chemparseplot.parse.orca.populations import parse_orca_populations
-    except ImportError:
-        return None
-    try:
-        rows = parse_orca_populations(path, kind=poptype)
-    except (ValueError, TypeError):
-        return None
-    import pandas as pd
-    data = []
-    for r in rows:
-        d = {"anum": r.atom_index, "atype": r.symbol, "pcharge": r.charge}
-        if r.spin is not None:
-            d["pspin"] = r.spin
-        data.append(d)
-    if not data:
-        return None
-    popdat = pd.DataFrame(data)
-    popdat["population"] = poptype
-    return popdat
-
-
 class _OrcaRun:
     """Per-output adapter for multi-job experiment tables (``orcaExp``).
 
@@ -958,201 +868,76 @@ class _OrcaRun:
             )
         return pd.DataFrame({"bond_length": coord.magnitude, etype: energy.magnitude})
 
+    def _table(self, rows, **units):
+        """Dataframe of the rows with the units of their columns and the run metadata"""
+        table = pd.DataFrame(rows)
+        for column, unit in units.items():
+            table[column] = table[column].astype(f"pint[{unit}]")
+        return table.assign(**self.runinfo)
+
     def vib_freq(self):
-        """Get the vibrational frequencies, and fails if there are more than one
-        imaginary frequency"""
-        suite = _vib_via_chemparseplot(self.ofile)
-        if suite is not None and not suite.empty:
-            return suite
-        sregexp = OUT_REGEX["Vibrational Frequency"]
-        vline = namedtuple("vline", "Mode freq imaginary")
-        accumulate = []
-        with open(self.ofile) as of:
-            flines = of.readlines()
-            for lnum, line in enumerate(flines):
-                if sregexp.search(line):
-                    idx = lnum + 1
-                    while idx < len(flines):
-                        stripped = flines[idx].strip()
-                        if (
-                            not stripped
-                            or set(stripped) == {"-"}
-                            or stripped.startswith("Scaling factor for frequencies")
-                        ):
-                            idx += 1
-                            continue
-                        break
-                    if idx >= len(flines):
-                        raise ValueError(
-                            "truncated vibrational frequency block for "
-                            f"{self.runinfo['theory']}"
-                        )
-                    while True:
-                        if idx >= len(flines):
-                            raise ValueError(
-                                "truncated vibrational frequency block for "
-                                f"{self.runinfo['theory']}"
-                            )
-                        if flines[idx].strip() == "":
-                            break
-                        raw = flines[idx].split()
-                        if len(raw) == 3:
-                            imag = False
-                            freq = _finite_float(raw[1], "vibrational frequency")
-                        elif len(raw) == 5:
-                            imag = True
-                            freq = _finite_float(raw[1], "vibrational frequency")
-                        else:
-                            raise ValueError(
-                                "malformed vibrational frequency line: "
-                                f"{flines[idx]!r}"
-                            )
-                        accumulate.append(
-                            vline(
-                                Mode=int(raw[0].replace(":", "")),
-                                freq=freq,
-                                imaginary=imag,
-                            )
-                        )
-                        idx += 1
-        vdat = pd.DataFrame(accumulate)
-        vdat["freq"] = vdat["freq"].astype("pint[cm_1]")
-        # TODO: Add experiment layer
-        # TODO: Error if more than one imaginary
-        # Check if greater 100 then it is not numerical
-        # if vdat.empty:
-        #     raise (
-        #         ValueError(
-        #             f"Spectra not found for {self.runinfo['theory']}, did you run FREQ?"
-        #         )
-        #     )
-        # elif vdat.imaginary.value_counts()[1] > 1:
-        #     warnings.warn(
-        #         f"More than one imaginary mode, you did not find a saddle point",
-        #         UserWarning,
-        #     )
-        # elif vdat.imaginary.value_counts()[1] == 0:
-        #     raise (
-        #         ValueError(
-        #             "No imaginary frequencies found, check the geometry of reactant and product configurations"
-        #         )
-        #     )
-        return vdat
+        """Vibrational frequencies, negative for an imaginary mode
+
+        Returns:
+            pd.DataFrame: Returns a data frame of modes and frequencies
+        """
+        modes = parse_orca_vibrational_frequencies(self.ofile)
+        if not modes:
+            raise ValueError(
+                f"no vibrational frequencies read from {self.ofile}, did you run FREQ?"
+            )
+        return self._table(
+            [
+                {"Mode": mode.mode, "freq": mode.freq_cm1, "imaginary": mode.imaginary}
+                for mode in modes
+            ],
+            freq="cm_1",
+        )
 
     def vpt2_transitions(self):
         """Grabs the fundamental transition analysis from a VPT2 calculation"""
-        suite = _vpt2_via_chemparseplot(self.ofile)
-        if suite is not None and not suite.empty:
-            for key in self.runinfo.keys():
-                suite[key] = self.runinfo[key]
-            return suite
-        sregexp = OUT_REGEX["vpt2trans"]
-        vline = namedtuple("vline", "Mode harmonic_freq vpt2_freq freq_diff")
-        accumulate = []
-        with open(self.ofile) as of:
-            flines = of.readlines()
-            for lnum, line in enumerate(flines):
-                if sregexp.search(line):
-                    offset = lnum + 4
-                    i = 0
-                    while True:
-                        if offset + i >= len(flines):
-                            raise ValueError(
-                                "truncated VPT2 block for "
-                                f"{self.runinfo['theory']}"
-                            )
-                        if "---" in flines[offset + i]:
-                            break
-                        raw = flines[offset + i].split()
-                        if len(raw) < 4:
-                            raise ValueError(
-                                f"malformed VPT2 line: {flines[offset + i]!r}"
-                            )
-                        v = vline(
-                            Mode=int(raw[0]),
-                            harmonic_freq=_finite_float(raw[1], "VPT2 frequency"),
-                            vpt2_freq=_finite_float(raw[2], "VPT2 frequency"),
-                            freq_diff=_finite_float(raw[3], "VPT2 frequency"),
-                        )
-                        accumulate.append(v)
-                        i = i + 1
-        vdat = pd.DataFrame(accumulate)
-        if vdat.empty:
-            raise ValueError(
-                f"Data not found for {self.runinfo['theory']}, did you run VPT2?"
-            )
-        vdat["harmonic_freq"] = vdat["harmonic_freq"].astype("pint[cm_1]")
-        vdat["vpt2_freq"] = vdat["vpt2_freq"].astype("pint[cm_1]")
-        vdat["freq_diff"] = vdat["freq_diff"].astype("pint[cm_1]")
-        if vdat.empty:
-            raise (
-                ValueError(
-                    f"Data not found for {self.runinfo['theory']}, did you run VPT2?"
-                )
-            )
-        else:
-            for key in self.runinfo.keys():
-                vdat[key] = self.runinfo[key]
-        return vdat
+        try:
+            modes = parse_orca_vpt2_fundamentals(self.ofile)
+        except ValueError as exc:
+            raise ValueError(f"{exc} for {self.ofile}") from exc
+        return self._table(
+            [
+                {
+                    "Mode": mode.mode,
+                    "harmonic_freq": mode.harmonic_cm1,
+                    "vpt2_freq": mode.vpt2_cm1,
+                    "freq_diff": mode.diff_cm1,
+                }
+                for mode in modes
+            ],
+            harmonic_freq="cm_1",
+            vpt2_freq="cm_1",
+            freq_diff="cm_1",
+        )
 
     def ir_spec(self):
         """Grabs the non-ZPE corrected IR Spectra and the dipole derivatives for
         intensities"""
-        suite = _ir_via_chemparseplot(self.ofile)
-        if suite is not None and not suite.empty:
-            for key in self.runinfo.keys():
-                suite[key] = self.runinfo[key]
-            return suite
-        sregexp = OUT_REGEX["irSpectrum"]
-        vline = namedtuple("vline", "Mode freq T2 TX TY TZ")
-        accumulate = []
-        with open(self.ofile) as of:
-            flines = of.readlines()
-            for lnum, line in enumerate(flines):
-                if sregexp.search(line):
-                    offset = lnum + 5
-                    i = 0
-                    while True:
-                        if offset + i >= len(flines):
-                            raise ValueError(
-                                "truncated IR block for "
-                                f"{self.runinfo['theory']}"
-                            )
-                        if flines[offset + i] == "\n":
-                            break
-                        raw = flines[offset + i].split()
-                        raw = [tok for tok in raw if tok not in {":", "(", ")"}]
-                        if len(raw) < 6:
-                            raise ValueError(
-                                f"malformed IR line: {flines[offset + i]!r}"
-                            )
-                        v = vline(
-                            Mode=int(raw[0].replace(":", "")),
-                            freq=_finite_float(raw[1], "IR frequency"),
-                            T2=_finite_float(raw[2], "IR intensity"),
-                            TX=_finite_float(raw[3].replace("(", ""), "IR dipole"),
-                            TY=_finite_float(raw[4], "IR dipole"),
-                            TZ=_finite_float(raw[5].replace(")", ""), "IR dipole"),
-                        )
-                        accumulate.append(v)
-                        i = i + 1
-        vdat = pd.DataFrame(accumulate)
-        if vdat.empty:
+        modes = parse_orca_ir_spectrum(self.ofile, backend="text")
+        if not modes:
             raise ValueError(
-                f"Spectra not found for {self.runinfo['theory']}, did you run FREQ?"
+                f"no IR spectrum read from {self.ofile}, did you run FREQ?"
             )
-        vdat["T2"] = vdat["T2"].astype("pint[km/mol]")
-        vdat["freq"] = vdat["freq"].astype("pint[cm_1]")
-        if vdat.empty:
-            raise (
-                ValueError(
-                    f"Spectra not found for {self.runinfo['theory']}, did you run FREQ?"
-                )
-            )
-        else:
-            for key in self.runinfo.keys():
-                vdat[key] = self.runinfo[key]
-        return vdat
+        return self._table(
+            [
+                {
+                    "Mode": mode.mode,
+                    "freq": mode.freq_cm1,
+                    "T2": mode.intensity_km_mol,
+                    "TX": mode.dipole[0],
+                    "TY": mode.dipole[1],
+                    "TZ": mode.dipole[2],
+                }
+                for mode in modes
+            ],
+            freq="cm_1",
+            T2="km/mol",
+        )
 
     def single_population_analysis(self, poptype="Mulliken", /):
         """Single population analysis dataframe generator
@@ -1164,71 +949,19 @@ class _OrcaRun:
         Returns:
             pd.DataFrame: Returns a data frame of the population analysis
 
+        Raises:
+            NotImplementedError: For an unknown *poptype*.
+            ValueError: Without such a table, or if one is cut off.
         """
-        if poptype not in OUT_REGEX:
-            raise (NotImplementedError(f"{poptype} has not been implemented yet"))
+        if poptype not in ("Mulliken", "Loewdin"):
+            raise NotImplementedError(f"{poptype} has not been implemented yet")
         text = Path(self.ofile).read_text(encoding="utf-8", errors="replace")
-        n_headers = len(OUT_REGEX[poptype].findall(text))
-        suite = _pop_via_chemparseplot(self.ofile, poptype)
-        if (
-            suite is not None
-            and not suite.empty
-            and n_headers <= 1
-            and {"anum", "atype", "pcharge"}.issubset(suite.columns)
-        ):
-            return _align_population_frame(suite, poptype)
-        sregexp = OUT_REGEX[poptype]
-        chargeline = namedtuple("chargeline", "anum atype pcharge")
-        fulline = namedtuple("fulline", "anum atype pcharge pspin")
-        accumulate = []
-        flines = text.splitlines(keepends=True)
-        for lnum, line in enumerate(flines):
-            if not sregexp.search(line):
-                continue
-            offset = lnum + 2
-            i = 0
-            while True:
-                if offset + i >= len(flines):
-                    raise ValueError(
-                        f"truncated {poptype} block for {self.runinfo['theory']}"
-                    )
-                current = flines[offset + i]
-                if "Sum" in current:
-                    break
-                if offset + i + 1 >= len(flines):
-                    raise ValueError(
-                        f"truncated {poptype} block for {self.runinfo['theory']}"
-                    )
-                if "--" in flines[offset + i + 1]:
-                    break
-                raw = current.split()
-                if len(raw) < 3:
-                    raise ValueError(f"malformed {poptype} line: {current!r}")
-                if "SPIN" in line:
-                    c = fulline(
-                        anum=raw[0],
-                        atype=raw[1],
-                        pcharge=_finite_float(raw[-2], f"{poptype} charge"),
-                        pspin=_finite_float(raw[-1], f"{poptype} spin"),
-                    )
-                else:
-                    c = chargeline(
-                        anum=raw[0],
-                        atype=raw[1],
-                        pcharge=_finite_float(raw[-1], f"{poptype} charge"),
-                    )
-                accumulate.append(c)
-                i = i + 1
-        if not accumulate:
-            raise ValueError(f"{poptype} not found for {self.runinfo['theory']}")
-        popdat = pd.DataFrame(accumulate)
-        step = popdat.anum.count() / popdat.anum.nunique()
-        popdat["step"] = np.asarray(
-            np.repeat(np.arange(1, step + 1), popdat.anum.nunique()), dtype=int
-        )
-        popdat["population"] = poptype
-        if popdat.empty:
-            raise (ValueError(f"{poptype} not found for {self.runinfo['theory']}"))
+        try:
+            popdat = pd.DataFrame(_population_rows(text, poptype))
+        except ValueError as exc:
+            raise ValueError(f"{exc} for {self.ofile}") from exc
+        if popdat["pspin"].isna().all():
+            del popdat["pspin"]
         return popdat
 
     def mult_population_analysis(self, poptype=["Mulliken", "Loewdin"], /):
