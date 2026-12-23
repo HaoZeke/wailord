@@ -14,7 +14,7 @@ from wailord.exp import cookies
 )
 def main(conf, experiment):
     """Console script for wailord."""
-    cookies.gen_base(experiment, absolute=False, filen=conf)
+    cookies.gen_base(conf, template=experiment, absolute=False)
     return 0
 
 

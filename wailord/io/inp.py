@@ -167,14 +167,15 @@ class inpGenerator:
         outtmp = []
         tmp = list(map(int, between.split()))
         thiskey = use_types[f"{thistype}"]
+        if not self.xyz:
+            raise SyntaxError("No XYZ file is loaded for atom comments")
+        symbols = waio.xyz.atom_symbols(self.xyz[-1])
         for i in tmp:
-            try:
-                symbols = waio.xyz.atom_symbols(self.xyz[-1])
-                outtmp.append(f"{symbols[i]}{i}")
-            except:
+            if i < 0 or i >= len(symbols):
                 raise SyntaxError(
                     "Trying to use an atom which does not exist, check indices"
                 )
+            outtmp.append(f"{symbols[i]}{i}")
         gencom = "--".join(outtmp)
         return f"{thiskey} {usage} {gencom}"
 
@@ -328,10 +329,16 @@ class inpGenerator:
             raise TypeError("Currently only supports xyz")
         atype, anum, axis, name = itemgetter("atype", "anum", "axis", "name")(thing)
         xyztmp = self.xyzlines[-1].split("\n")
+        if anum < 0 or anum >= len(xyztmp):
+            raise TypeError(f"atom index {anum} is outside the coordinate block")
         aline = xyztmp[anum].split()
-        if aline[0] == atype:
-            aline[AXIS_PROXY[axis]] = f"{{{name}}}".ljust(15, " ")
-            xyztmp[anum] = "    ".join(aline)
+        if not aline or aline[0] != atype:
+            found = aline[0] if aline else "blank line"
+            raise TypeError(f"Expected {atype} at index {anum}, found {found}")
+        if axis not in AXIS_PROXY:
+            raise TypeError(f"axis must be one of x, y, z, got {axis}")
+        aline[AXIS_PROXY[axis]] = f"{{{name}}}".ljust(15, " ")
+        xyztmp[anum] = "    ".join(aline)
         # print("\n".join(xyztmp))
         xyzblock = "\n".join(xyztmp)
         comment = f"# {axis}-axis of {atype}{anum}"
@@ -360,7 +367,7 @@ class inpGenerator:
         dest = wau.ensure_output_file(self._root(), harness_rel)
         with wau.open_text_nofollow(dest, "w") as op:
             op.write("#!/usr/bin/env bash\n")
-            op.write("export cur_file=$(realpath $0) \n")
+            op.write('cur_file=$(realpath "$0")\n')
             op.write('export cur_dir=$(dirname "${cur_file}")\n')
 
             # Define the job command based on the availability of qsub
@@ -377,7 +384,7 @@ class inpGenerator:
                 cd_target = "./" if folder == "." else "./" + folder
                 op.write(f"cd {shlex.quote(cd_target)}\n")
                 op.write(f"${{job_command}} {shlex.quote('./' + rel.name)}\n")
-                op.write("cd $cur_dir\n")
+                op.write('cd "$cur_dir"\n')
                 op.write("\n")
                 if slow is True and num % 10 == 0:
                     op.write('echo "Slowing down!"\n')
@@ -413,8 +420,7 @@ class inpGenerator:
         """Generates the style folders"""
         for sp in self.spin:
             wau.safe_segment(str(sp), "spin")
-            sp = sp.replace(" ", "")
-            spin_dir = f"spin_{sp}"
+            spin_dir = wau.encode_spin(str(sp))
             wau.safe_segment(spin_dir, "spin")
             self.gendir_qccalc(path / spin_dir)
         pass
@@ -435,20 +441,25 @@ class inpGenerator:
             wau.safe_segment(bas, "basis set")
             out = path / bas
             wau.ensure_output_dir(self._root(), out)
-            self.geninp(out)
+            self.geninp(out, basis=str(base))
         pass
 
-    def geninp(self, path):
-        """Uses the path to generate details for an input file"""
-        tmpstr = str(path).split("/")
+    def geninp(self, path, basis=None):
+        """Uses the path to generate details for an input file.
+
+        ``basis`` is the YAML name. Decoding ``+``/``*`` back out of the
+        directory would also rewrite letters that were never encoded
+        (``def2-SVP`` became ``def2-SV+``).
+        """
+        parts = Path(path).parts
+        if basis is None:
+            basis = parts[-1].replace("P", "+").replace("8", "*")
         tmpconf = {
             # Reverse the function call order
-            "basis": tmpstr[-1].replace("P", "+").replace("8", "*"),
-            "calc": tmpstr[-2],
-            "spin": " ".join(
-                list(itertt.chain.from_iterable(tmpstr[-3].replace("spin_", "")))
-            ),
-            "style": tmpstr[-4].replace("_", " "),
+            "basis": basis,
+            "calc": parts[-2],
+            "spin": wau.decode_spin_line(parts[-3]),
+            "style": parts[-4].replace("_", " "),
             "name": path / "orca.inp",
             "unrestricted": False,
         }
@@ -540,7 +551,7 @@ class simpleInput:
         return
 
     def __repr__(self):
-        return f"!{contents}"
+        return f"!{self.contents}"
 
 
 class blockInput:
@@ -553,8 +564,8 @@ class blockInput:
 
     def __repr__(self):
         string = f"""
-        %block {keyword}
-            {lines}
+        %block {self.keyword}
+            {self.lines}
         end
         """
         return textwrap.dedent(string)
@@ -570,8 +581,8 @@ class coordBlock:
 
     def __repr__(self):
         string = f"""
-        *block {keyword}
-            {lines}
+        *block {self.keyword}
+            {self.lines}
         *
         """
         return textwrap.dedent(string)
