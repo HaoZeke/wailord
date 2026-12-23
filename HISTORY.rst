@@ -1,5 +1,5 @@
-Unreleased
-----------
+0.3.0 (2026-12-23)
+------------------
 
 * Read runs of every charge and multiplicity. ``genEBASet`` raised
   ``NotImplementedError`` for every folder but ``spin_01`` and ``spin_03``. The state
