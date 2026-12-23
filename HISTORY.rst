@@ -21,6 +21,13 @@ Unreleased
   In the population tables ``anum`` always holds integers and no element ends in a
   colon (``Br:``).
 * Require chemparseplot>=1.16.0, the first version that reads a surface of one point.
+* Refuse names in an experiment configuration that hold a slash or a shell character,
+  and do not write through symbolic links. The experiment template reads its values
+  as data; its hook used to run whatever the project name contained.
+* Raise ``ValueError`` for an XYZ row that is not a symbol and three finite numbers,
+  for an output whose coordinates, basis set or final energy is missing, cut off or not
+  finite, and in ``calc_htst`` for a temperature that is not positive or a run without
+  positive frequencies.
 
 0.2.0 (2026-07-19)
 ------------------
