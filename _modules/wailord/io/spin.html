@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>wailord.io.spin &#8212; Wailord 0.3.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=c03c27c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/library/library.css?v=fa49c7df" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <script src="../../../_static/documentation_options.js?v=e259d695"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <link rel="canonical" href="https://wailord.xyz/_modules/wailord/io/spin.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+
+ 
+
+<link rel="stylesheet" id="sphinx-library-type" href="../../../_static/library/type-book.css" type="text/css" />
+<link rel="stylesheet" href="../../../_static/custom.css" type="text/css" />
+<meta name="viewport" content="width=device-width, initial-scale=0.9" />
+<script>
+  mobile_menu_content = "";
+  function toggleMenu() {
+    var div = document.getElementsByClassName("document").item(0);
+    var btn = document.getElementById("menu-toggler");
+    if(div.classList.contains("mobile-show")) {
+      div.classList.remove("mobile-show");
+      btn.innerHTML = mobile_menu_content;
+    }
+    else {
+      div.classList.add("mobile-show");
+      mobile_menu_content = btn.innerHTML;
+      btn.innerHTML = btn.getAttribute("data-open");
+    }
+  }
+</script>
+<!-- Antics analytics -->
+<script defer src="https://antics-api.turtletech.us/antics.js"></script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
+
+  </head>
+<body class="sepia">
+<div class="document">
+
+  
+  <nav class="mobile-menu" role="navigation">
+    
+  <button type="button" id="menu-toggler" onclick="toggleMenu();"
+    data-open="× Close">≡ Menu</button>
+  <a href="../../../index.html">Wailord</a>
+  <noscript>
+    <div>
+      JavaScript is required to open/close mobile menu.
+    </div>
+  </noscript>
+  </nav>
+  
+
+  
+  <nav class="sphinxsidebar" role="navigation" aria-label="main navigation">
+    
+
+
+<h1 class="logo ">
+  <a href="../../../index.html">Wailord</a>
+</h1>
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<h3>Links</h3>
+<ul>
+  
+  <li class="toctree-l1"><a href="https://github.com/HaoZeke/wailord">Github</a></li>
+  
+  <li class="toctree-l1"><a href="https://liberapay.com/rohit/donate">Donate</a></li>
+  
+  <li class="toctree-l1"><a href="https://rgoswami.me">Personal</a></li>
+  
+</ul>
+<h3>Contents</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../source/modules.html">wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html">0.3.0 (2026-12-23)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id2">0.2.0 (2026-07-19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id3">0.1.5 (2026-07-19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id4">0.1.4 (2026-07-18)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id5">0.1.3 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id6">0.1.2 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id7">0.1.1 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id8">0.1.0 (2023-11-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id9">0.0.2 (2020-12-27)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id10">0.0.1 (2020-12-15)</a></li>
+</ul>
+<script>
+  function toggleMode(theme) {
+    document.body.className = theme;
+    localStorage.setItem("sphinx-library-mode", theme);
+  }
+  var theme = localStorage.getItem("sphinx-library-mode");
+  if(theme !== null)
+    toggleMode(theme);
+</script>
+<h3>Reading Mode</h3>
+
+<button type="button" onclick="toggleMode('light');">Light</button>
+<button type="button" onclick="toggleMode('sepia');">Sepia</button>
+<button type="button" onclick="toggleMode('dark');">Dark</button>
+
+<noscript>
+  <div>
+    JavaScript is required to toggle reading modes.
+  </div>
+</noscript>
+  </nav>
+  <div class="documentwrapper">
+    <nav class="related breadcrumbs" role="navigation">
+  <a class="nav-item" href="../../../index.html">Index</a>
+  <span class="delim"> &#187;</span>
+  <a class="nav-item" href="../../index.html">Module code</a>
+  <span class="delim"> &#187;</span>
+  <span class="nav-item">wailord.io.spin</span>
+    </nav>
+    
+
+    <main class="body" role="main" id="main">
+      
+  <h1>Source code for wailord.io.spin</h1><div class="highlight"><pre>
+<span></span><span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">&quot;&quot;&quot;Charge and multiplicity of a run.</span>
+
+<span class="sd">ORCA reads both from the coordinate line: ``*xyz 1 2`` is a doublet cation. An</span>
+<span class="sd">experiment tree names the pair in a directory without a space, ``spin_12``. A</span>
+<span class="sd">name with more than two digits can have two readings: ``spin_112`` is charge 1</span>
+<span class="sd">with multiplicity 12, or charge 11 with multiplicity 2.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">_NAMES</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">&quot;singlet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;doublet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;triplet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;quartet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;quintet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;sextet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;septet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;octet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;nonet&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">_CONFIGURED_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\s*([+-]?\d+)\s+(\d+)\s*&quot;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="multiplicity_name">
+<a class="viewcode-back" href="../../../source/wailord.io.spin.html#wailord.io.spin.multiplicity_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">multiplicity_name</span><span class="p">(</span><span class="n">mult</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Name of the multiplicity ``mult`` = 2S + 1 (``13-plet`` above a nonet).&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">mult</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;multiplicity must be positive, got </span><span class="si">{</span><span class="n">mult</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_NAMES</span><span class="p">[</span><span class="n">mult</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">mult</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_NAMES</span><span class="p">)</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">mult</span><span class="si">}</span><span class="s2">-plet&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="directory_name">
+<a class="viewcode-back" href="../../../source/wailord.io.spin.html#wailord.io.spin.directory_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">directory_name</span><span class="p">(</span><span class="n">charge</span><span class="p">,</span> <span class="n">mult</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Directory of a spin state in an experiment tree.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;spin_</span><span class="si">{</span><span class="n">charge</span><span class="si">}{</span><span class="n">mult</span><span class="si">}</span><span class="s2">&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="directory_states">
+<a class="viewcode-back" href="../../../source/wailord.io.spin.html#wailord.io.spin.directory_states">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">directory_states</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Every (charge, multiplicity) whose directory is ``name``.&quot;&quot;&quot;</span>
+    <span class="n">pair</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">&quot;spin_&quot;</span><span class="p">)</span>
+    <span class="n">states</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">cut</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pair</span><span class="p">)):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">state</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">pair</span><span class="p">[:</span><span class="n">cut</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">pair</span><span class="p">[</span><span class="n">cut</span><span class="p">:])</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="c1"># Going back to the name drops the readings with a leading zero.</span>
+        <span class="k">if</span> <span class="n">state</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">directory_name</span><span class="p">(</span><span class="o">*</span><span class="n">state</span><span class="p">)</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span>
+            <span class="n">states</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">states</span></div>
+
+
+
+<div class="viewcode-block" id="configured_state">
+<a class="viewcode-back" href="../../../source/wailord.io.spin.html#wailord.io.spin.configured_state">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">configured_state</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;(charge, multiplicity) of a configured spin such as ``&quot;-1 2&quot;``.</span>
+
+<span class="sd">    The spelling of the directories (``&quot;01&quot;``) works while it has one reading.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">pair</span> <span class="o">=</span> <span class="n">_CONFIGURED_RE</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">pair</span><span class="p">:</span>
+        <span class="n">states</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">int</span><span class="p">(</span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">pair</span><span class="p">[</span><span class="mi">2</span><span class="p">]))]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">states</span> <span class="o">=</span> <span class="n">directory_states</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;spin_</span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">states</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">states</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;spin must be &#39;charge multiplicity&#39;, got </span><span class="si">{</span><span class="n">text</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">states</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
+
+</pre></div>
+
+    </main>
+    <nav class="related bottom" role="navigation">
+  <div class="clear"></div>
+    </nav>
+    
+
+  </div>
+
+  <div class="clear"></div>
+</div>
+
+<footer class="footer" role="contentinfo">
+    &copy; Copyright 2020, Rohit Goswami.
+  
+  Created using <a href="http://sphinx-doc.org/">Sphinx</a> with
+  <a href="https://github.com/vsalvino/sphinx-library">Library</a> theme.
+  
+</footer>
+<div style="text-align:center;padding:0.75rem 0 1.25rem;font-size:0.85em;opacity:0.85;">
+  <span>Analytics by <a href="https://antics.turtletech.us/" target="_blank" rel="noopener noreferrer">Antics</a> provided by <a href="https://turtletech.us/" target="_blank" rel="noopener noreferrer">TurtleTech ehf</a></span>
+</div>
+
+  </body>
+</html>

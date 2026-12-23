@@ -5,12 +5,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>wailord.io.inp module &#8212; Wailord 0.2.0 documentation</title>
+    <title>wailord.io.inp module &#8212; Wailord 0.3.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c03c27c6" />
     <link rel="stylesheet" type="text/css" href="../_static/library/library.css?v=fa49c7df" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
-    <script src="../_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="../_static/documentation_options.js?v=e259d695"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -112,15 +112,16 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html">0.2.0 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id2">0.1.5 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id3">0.1.4 (2026-07-18)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id4">0.1.3 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id5">0.1.2 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id6">0.1.1 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id7">0.1.0 (2023-11-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id8">0.0.2 (2020-12-27)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id9">0.0.1 (2020-12-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html">0.3.0 (2026-12-23)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id2">0.2.0 (2026-07-19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id3">0.1.5 (2026-07-19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id4">0.1.4 (2026-07-18)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id5">0.1.3 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id6">0.1.2 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id7">0.1.1 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id8">0.1.0 (2023-11-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id9">0.0.2 (2020-12-27)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id10">0.0.1 (2020-12-15)</a></li>
 </ul>
 
 <h3>Page Contents</h3>
@@ -152,6 +153,7 @@
 <li><a class="reference internal" href="#wailord.io.inp.inpGenerator.putscript"><code class="docutils literal notranslate"><span class="pre">inpGenerator.putscript()</span></code></a></li>
 <li><a class="reference internal" href="#wailord.io.inp.inpGenerator.read_yml"><code class="docutils literal notranslate"><span class="pre">inpGenerator.read_yml()</span></code></a></li>
 <li><a class="reference internal" href="#wailord.io.inp.inpGenerator.scan_comment"><code class="docutils literal notranslate"><span class="pre">inpGenerator.scan_comment()</span></code></a></li>
+<li><a class="reference internal" href="#wailord.io.inp.inpGenerator.spin_dirs"><code class="docutils literal notranslate"><span class="pre">inpGenerator.spin_dirs()</span></code></a></li>
 <li><a class="reference internal" href="#wailord.io.inp.inpGenerator.writeinp"><code class="docutils literal notranslate"><span class="pre">inpGenerator.writeinp()</span></code></a></li>
 </ul>
 </li>
@@ -248,7 +250,7 @@ replaced by P and * by 8</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="wailord.io.inp.inpGenerator.gendir_qcspin">
 <span class="sig-name descname"><span class="pre">gendir_qcspin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/wailord/io/inp.html#inpGenerator.gendir_qcspin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wailord.io.inp.inpGenerator.gendir_qcspin" title="Link to this definition">¶</a></dt>
-<dd><p>Generates the style folders</p>
+<dd><p>Generates the spin folders</p>
 </dd></dl>
 
 <dl class="py method">
@@ -407,6 +409,12 @@ need more information to set up.</p>
 <dt class="sig sig-object py" id="wailord.io.inp.inpGenerator.scan_comment">
 <span class="sig-name descname"><span class="pre">scan_comment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">between</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thistype</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{'A':</span> <span class="pre">'Angle',</span> <span class="pre">'B':</span> <span class="pre">'Bond',</span> <span class="pre">'D':</span> <span class="pre">'Dihedral'}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">usage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'scan</span> <span class="pre">for'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/wailord/io/inp.html#inpGenerator.scan_comment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wailord.io.inp.inpGenerator.scan_comment" title="Link to this definition">¶</a></dt>
 <dd><p>Generate a comment line, or raise an error</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="wailord.io.inp.inpGenerator.spin_dirs">
+<span class="sig-name descname"><span class="pre">spin_dirs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/wailord/io/inp.html#inpGenerator.spin_dirs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wailord.io.inp.inpGenerator.spin_dirs" title="Link to this definition">¶</a></dt>
+<dd><p>Maps the spin folders to the configured (charge, multiplicity)</p>
 </dd></dl>
 
 <dl class="py method">

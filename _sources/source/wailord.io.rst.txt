@@ -9,6 +9,7 @@ Submodules
 
    wailord.io.inp
    wailord.io.orca
+   wailord.io.spin
    wailord.io.xyz
 
 Module contents

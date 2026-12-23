@@ -4,12 +4,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>wailord.io.orca &#8212; Wailord 0.2.0 documentation</title>
+    <title>wailord.io.orca &#8212; Wailord 0.3.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=c03c27c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/library/library.css?v=fa49c7df" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
-    <script src="../../../_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="../../../_static/documentation_options.js?v=e259d695"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -106,15 +106,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../source/modules.html">wailord</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html">0.2.0 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id2">0.1.5 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id3">0.1.4 (2026-07-18)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id4">0.1.3 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id5">0.1.2 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id6">0.1.1 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id7">0.1.0 (2023-11-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id8">0.0.2 (2020-12-27)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id9">0.0.1 (2020-12-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html">0.3.0 (2026-12-23)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id2">0.2.0 (2026-07-19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id3">0.1.5 (2026-07-19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id4">0.1.4 (2026-07-18)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id5">0.1.3 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id6">0.1.2 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id7">0.1.1 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id8">0.1.0 (2023-11-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id9">0.0.2 (2020-12-27)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id10">0.0.1 (2020-12-15)</a></li>
 </ul>
 <script>
   function toggleMode(theme) {
@@ -155,9 +156,10 @@
 
 <span class="sd">Final single-point energy extraction prefers the chemparseplot grammar track</span>
 <span class="sd">(``chemparseplot.parse.grammar`` / ``chemparseplot.api.parse_orca_final_energy``)</span>
-<span class="sd">when available. Energy surfaces, IR/VPT2, and experiment tables remain here for</span>
-<span class="sd">batch shell use. Prefer chemparseplot for new parse/plot call sites; prefer</span>
-<span class="sd">pychum for new input generation (see ``wailord.io.inp`` deprecation).</span>
+<span class="sd">when available, and chemparseplot reads the energy surfaces, vibrations, spectra</span>
+<span class="sd">and populations. Experiment tables remain here for batch shell use. Prefer</span>
+<span class="sd">chemparseplot for new parse/plot call sites; prefer pychum for new input</span>
+<span class="sd">generation (see ``wailord.io.inp`` deprecation).</span>
 
 <span class="sd">Example:</span>
 <span class="sd">    See the tests for more</span>
@@ -196,7 +198,6 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">textwrap</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pint</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pint_pandas</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">reduce</span>
@@ -204,6 +205,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">itemgetter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pandas.api.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">CategoricalDtype</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">chemparseplot.api</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">extract_orca_geomscan_energy</span><span class="p">,</span>
+    <span class="n">parse_orca_ir_spectrum</span><span class="p">,</span>
+    <span class="n">parse_orca_populations</span><span class="p">,</span>
+    <span class="n">parse_orca_vibrational_frequencies</span><span class="p">,</span>
+    <span class="n">parse_orca_vpt2_fundamentals</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">wailord.io.spin</span><span class="w"> </span><span class="kn">import</span> <span class="n">directory_name</span><span class="p">,</span> <span class="n">directory_states</span><span class="p">,</span> <span class="n">multiplicity_name</span>
 
 <span class="c1"># Pint setup — prefer chemparseplot.units (suite owner); local fallback only.</span>
 <span class="n">PA_</span> <span class="o">=</span> <span class="n">pint_pandas</span><span class="o">.</span><span class="n">PintArray</span>
@@ -216,7 +226,9 @@
 <span class="n">pint_pandas</span><span class="o">.</span><span class="n">PintType</span><span class="o">.</span><span class="n">ureg</span> <span class="o">=</span> <span class="n">ureg</span>
 
 <span class="n">inpcart</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">&quot;inpcart&quot;</span><span class="p">,</span> <span class="s2">&quot;atype x y z&quot;</span><span class="p">)</span>
-<span class="n">orcaout</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">&quot;orcaout&quot;</span><span class="p">,</span> <span class="s2">&quot;final_energy fGeom basis filename system spin theory&quot;</span><span class="p">)</span>
+<span class="n">orcaout</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span>
+    <span class="s2">&quot;orcaout&quot;</span><span class="p">,</span> <span class="s2">&quot;final_energy fGeom basis filename system charge spin theory&quot;</span>
+<span class="p">)</span>
 
 <span class="n">ORDERED_THEORY</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;HF&quot;</span><span class="p">,</span> <span class="s2">&quot;UHF&quot;</span><span class="p">,</span> <span class="s2">&quot;QCISD&quot;</span><span class="p">,</span> <span class="s2">&quot;CCSD&quot;</span><span class="p">,</span> <span class="s2">&quot;QCISD(T)&quot;</span><span class="p">,</span> <span class="s2">&quot;CCSD(T)&quot;</span><span class="p">]</span>
 
@@ -240,23 +252,35 @@
         <span class="sa">r</span><span class="s2">&quot;([+-]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?)[ \t]*$&quot;</span>
     <span class="p">),</span>
     <span class="s2">&quot;basis_set&quot;</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Orbital\s*basis\s*set\s*information&quot;</span><span class="p">),</span>
-    <span class="s2">&quot;MDCI&quot;</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;The\s*Calculated\s*Surface\s*using\s*the\s*MDCI\s*energy\n&quot;</span><span class="p">),</span>
-    <span class="s2">&quot;MDCI w/o Triples&quot;</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
-        <span class="sa">r</span><span class="s2">&quot;The Calculated Surface using the MDCI energy minus triple correction\s*&quot;</span>
+    <span class="c1"># A %paras scan evaluates energies, a %geom scan relaxes each point</span>
+    <span class="s2">&quot;energy_evals&quot;</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+        <span class="sa">r</span><span class="s2">&quot;There will be\s*\d* (?:energy evaluations|constrained geometry optimizations)&quot;</span>
     <span class="p">),</span>
-    <span class="s2">&quot;Actual Energy&quot;</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;The Calculated Surface using the &#39;Actual Energy&#39;&quot;</span><span class="p">),</span>
-    <span class="s2">&quot;SCF Energy&quot;</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;The Calculated Surface using the SCF energy&quot;</span><span class="p">),</span>
-    <span class="s2">&quot;energy_evals&quot;</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;There will be\s*\d* energy evaluations&quot;</span><span class="p">),</span>
-    <span class="s2">&quot;Mulliken&quot;</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;MULLIKEN ATOMIC CHARGES&quot;</span><span class="p">),</span>
-    <span class="s2">&quot;Loewdin&quot;</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;LOEWDIN ATOMIC CHARGES&quot;</span><span class="p">),</span>
-    <span class="s2">&quot;irSpectrum&quot;</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;IR SPECTRUM&quot;</span><span class="p">),</span>
-    <span class="s2">&quot;vpt2trans&quot;</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Fundamental transition&quot;</span><span class="p">),</span>
-    <span class="s2">&quot;Vibrational Frequency&quot;</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;VIBRATIONAL FREQUENCIES&quot;</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="c1">#: Surface labels, and the names in the headings of the tables that ORCA prints</span>
+<span class="c1">#: with one energy for each point. The tables of the multireference methods have</span>
+<span class="c1">#: a column for each root and are not among them.</span>
+<span class="n">SURFACES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;Actual Energy&quot;</span><span class="p">:</span> <span class="s2">&quot;&#39;Actual Energy&#39;&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;SCF Energy&quot;</span><span class="p">:</span> <span class="s2">&quot;SCF energy&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;MP2&quot;</span><span class="p">:</span> <span class="s2">&quot;MP2 energy&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;MDCI&quot;</span><span class="p">:</span> <span class="s2">&quot;MDCI energy&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;MDCI w/o Triples&quot;</span><span class="p">:</span> <span class="s2">&quot;MDCI energy minus triple correction&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;AUTOCI&quot;</span><span class="p">:</span> <span class="s2">&quot;AUTOCI energy&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;MRCC&quot;</span><span class="p">:</span> <span class="s2">&quot;MRCC energy&quot;</span><span class="p">,</span>
 <span class="p">}</span>
 
 <span class="c1"># Anchored so a later integer on the same line cannot replace the atom count.</span>
 <span class="n">_NATOMS_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
     <span class="sa">r</span><span class="s2">&quot;(?m)^[ \t]*Number of atoms[ \t]+(?:\.{2,}[ \t]*)?(\d+)[ \t]*$&quot;</span>
+<span class="p">)</span>
+
+<span class="c1"># The coordinate line (&quot;|  3&gt; *xyz 1 2&quot;) of the input that ORCA repeats at the</span>
+<span class="c1"># top of its output. The multiplicity of the SCF settings is no substitute: a</span>
+<span class="c1"># broken-symmetry run prints the one of its high-spin reference there.</span>
+<span class="n">_COORDINATE_LINE_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s2">&quot;(?m)^\|[ \t]*\d+&gt;[ \t]*\*[ \t]*[A-Za-z]+[ \t]+([+-]?\d+)[ \t]+(\d+)\b&quot;</span>
 <span class="p">)</span>
 
 
@@ -301,19 +325,57 @@
     <span class="k">return</span> <span class="n">count</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_align_population_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">poptype</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Put a single-block population table in the legacy column order.&quot;&quot;&quot;</span>
-    <span class="n">out</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="k">if</span> <span class="s2">&quot;population&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;population&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">poptype</span>
-    <span class="k">if</span> <span class="s2">&quot;step&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="n">out</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s2">&quot;population&quot;</span><span class="p">),</span> <span class="s2">&quot;step&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">preferred</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;anum&quot;</span><span class="p">,</span> <span class="s2">&quot;atype&quot;</span><span class="p">,</span> <span class="s2">&quot;pcharge&quot;</span><span class="p">]</span>
-    <span class="k">if</span> <span class="s2">&quot;pspin&quot;</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="n">preferred</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;pspin&quot;</span><span class="p">)</span>
-    <span class="n">preferred</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;step&quot;</span><span class="p">,</span> <span class="s2">&quot;population&quot;</span><span class="p">])</span>
-    <span class="n">rest</span> <span class="o">=</span> <span class="p">[</span><span class="n">col</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">preferred</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="n">preferred</span> <span class="o">+</span> <span class="n">rest</span><span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_spin_state</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Charge and multiplicity of the run in ``directory``.</span>
+
+<span class="sd">    The input that ORCA repeats decides, with the last job of several as for</span>
+<span class="sd">    the final energy, and the directory must name the same state. Without that</span>
+<span class="sd">    input the directory decides if it can be read in one way only.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">asked</span> <span class="o">=</span> <span class="n">_COORDINATE_LINE_RE</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">asked</span><span class="p">:</span>
+        <span class="n">charge</span><span class="p">,</span> <span class="n">mult</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">asked</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">directory_name</span><span class="p">(</span><span class="n">charge</span><span class="p">,</span> <span class="n">mult</span><span class="p">)</span> <span class="o">!=</span> <span class="n">directory</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;the input has charge </span><span class="si">{</span><span class="n">charge</span><span class="si">}</span><span class="s2"> and multiplicity </span><span class="si">{</span><span class="n">mult</span><span class="si">}</span><span class="s2">, &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;but the directory is </span><span class="si">{</span><span class="n">directory</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">charge</span><span class="p">,</span> <span class="n">mult</span>
+    <span class="n">states</span> <span class="o">=</span> <span class="n">directory_states</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">states</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;no charge and multiplicity in the output, and </span><span class="si">{</span><span class="n">directory</span><span class="si">}</span><span class="s2"> &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;can stand for </span><span class="si">{</span><span class="n">states</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;none&#39;</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">states</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_population_rows</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">poptype</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A row for each atom in every ``poptype`` table, numbered as steps.</span>
+
+<span class="sd">    chemparseplot reads the first table of a text, so it gets each one alone.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">heading</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">poptype</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2"> ATOMIC CHARGES&quot;</span>
+    <span class="n">_</span><span class="p">,</span> <span class="o">*</span><span class="n">tables</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">heading</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">tables</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> charges not found&quot;</span><span class="p">)</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="p">[</span><span class="n">parse_orca_populations</span><span class="p">(</span><span class="n">heading</span> <span class="o">+</span> <span class="n">table</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">poptype</span><span class="p">)</span> <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">tables</span><span class="p">]</span>
+    <span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span> <span class="k">for</span> <span class="n">atoms</span> <span class="ow">in</span> <span class="n">steps</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">sizes</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> tables with different numbers of atoms, </span><span class="si">{</span><span class="n">sizes</span><span class="si">}</span><span class="s2">,&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;anum&quot;</span><span class="p">:</span> <span class="n">atom</span><span class="o">.</span><span class="n">atom_index</span><span class="p">,</span>
+            <span class="s2">&quot;atype&quot;</span><span class="p">:</span> <span class="n">atom</span><span class="o">.</span><span class="n">symbol</span><span class="p">,</span>
+            <span class="s2">&quot;pcharge&quot;</span><span class="p">:</span> <span class="n">_finite_float</span><span class="p">(</span><span class="n">atom</span><span class="o">.</span><span class="n">charge</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> charge&quot;</span><span class="p">),</span>
+            <span class="c1"># None for a closed shell, which ORCA prints without spins</span>
+            <span class="s2">&quot;pspin&quot;</span><span class="p">:</span> <span class="n">atom</span><span class="o">.</span><span class="n">spin</span> <span class="ow">and</span> <span class="n">_finite_float</span><span class="p">(</span><span class="n">atom</span><span class="o">.</span><span class="n">spin</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> spin&quot;</span><span class="p">),</span>
+            <span class="s2">&quot;step&quot;</span><span class="p">:</span> <span class="n">step</span><span class="p">,</span>
+            <span class="s2">&quot;population&quot;</span><span class="p">:</span> <span class="n">poptype</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">for</span> <span class="n">step</span><span class="p">,</span> <span class="n">atoms</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="n">atoms</span>
+    <span class="p">]</span>
 
 
 <span class="c1"># ------------ Refactor</span>
@@ -367,12 +429,10 @@
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">allAtoms</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">num_species</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;cartesian coordinates not found in </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="n">runinfo</span> <span class="o">=</span> <span class="n">getRunInfo</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">runinfo</span><span class="p">[</span><span class="s2">&quot;spin&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;spin_01&quot;</span><span class="p">:</span>
-        <span class="n">spin</span> <span class="o">=</span> <span class="s2">&quot;singlet&quot;</span>
-    <span class="k">elif</span> <span class="n">runinfo</span><span class="p">[</span><span class="s2">&quot;spin&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;spin_03&quot;</span><span class="p">:</span>
-        <span class="n">spin</span> <span class="o">=</span> <span class="s2">&quot;triplet&quot;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="p">(</span><span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Not yet implemented </span><span class="si">{</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;spin&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">))</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">charge</span><span class="p">,</span> <span class="n">mult</span> <span class="o">=</span> <span class="n">_spin_state</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">runinfo</span><span class="p">[</span><span class="s2">&quot;spin&quot;</span><span class="p">])</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
     <span class="n">finGeom</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_species</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)):</span>
         <span class="n">finGeom</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">allAtoms</span><span class="p">[</span><span class="o">-</span><span class="n">i</span><span class="p">])</span>
@@ -388,7 +448,8 @@
         <span class="n">basis</span><span class="o">=</span><span class="n">basis</span><span class="p">,</span>
         <span class="n">filename</span><span class="o">=</span><span class="n">filename</span><span class="p">,</span>
         <span class="n">system</span><span class="o">=</span><span class="n">liststr</span><span class="p">,</span>
-        <span class="n">spin</span><span class="o">=</span><span class="n">spin</span><span class="p">,</span>
+        <span class="n">charge</span><span class="o">=</span><span class="n">charge</span><span class="p">,</span>
+        <span class="n">spin</span><span class="o">=</span><span class="n">multiplicity_name</span><span class="p">(</span><span class="n">mult</span><span class="p">),</span>
         <span class="n">theory</span><span class="o">=</span><span class="n">runinfo</span><span class="p">[</span><span class="s2">&quot;theory&quot;</span><span class="p">],</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="n">plotter</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
@@ -474,8 +535,9 @@
 <span class="sd">    Optionally returns a TeX table or a full dataset with the filenames and</span>
 <span class="sd">    geometries. Depreciate this eventually.&quot;&quot;&quot;</span>
     <span class="n">outs</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">rootdir</span><span class="o">.</span><span class="n">resolve</span><span class="p">()):</span>
-        <span class="k">for</span> <span class="n">filename</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+    <span class="c1"># Sorted, because the rows of two spin states can have the same sort keys</span>
+    <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">rootdir</span><span class="o">.</span><span class="n">resolve</span><span class="p">())):</span>
+        <span class="k">for</span> <span class="n">filename</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">files</span><span class="p">):</span>
             <span class="k">if</span> <span class="s2">&quot;out&quot;</span> <span class="ow">in</span> <span class="n">filename</span> <span class="ow">and</span> <span class="s2">&quot;slurm&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">filename</span><span class="p">:</span>
                 <span class="n">outs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_parse_out</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">root</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">))</span>
     <span class="n">outdat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">outs</span><span class="p">)</span>
@@ -871,116 +933,12 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_vib_via_chemparseplot</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">chemparseplot.parse.orca.freq</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_orca_vibrational_frequencies</span>
-    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="n">modes</span> <span class="o">=</span> <span class="n">parse_orca_vibrational_frequencies</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">modes</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="p">{</span><span class="s2">&quot;Mode&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span> <span class="s2">&quot;freq&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">freq_cm1</span><span class="p">,</span> <span class="s2">&quot;imaginary&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">imaginary</span><span class="p">}</span>
-        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">modes</span>
-    <span class="p">]</span>
-    <span class="n">vdat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;freq&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;freq&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;pint[cm_1]&quot;</span><span class="p">)</span>
-    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-        <span class="k">pass</span>
-    <span class="k">return</span> <span class="n">vdat</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_vpt2_via_chemparseplot</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">chemparseplot.parse.orca.vpt2</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_orca_vpt2_fundamentals</span>
-    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">rows</span> <span class="o">=</span> <span class="n">parse_orca_vpt2_fundamentals</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-    <span class="n">vdat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-        <span class="p">[</span>
-            <span class="p">{</span>
-                <span class="s2">&quot;Mode&quot;</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span>
-                <span class="s2">&quot;harmonic_freq&quot;</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">harmonic_cm1</span><span class="p">,</span>
-                <span class="s2">&quot;vpt2_freq&quot;</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">vpt2_cm1</span><span class="p">,</span>
-                <span class="s2">&quot;freq_diff&quot;</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">diff_cm1</span><span class="p">,</span>
-            <span class="p">}</span>
-            <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span>
-        <span class="p">]</span>
-    <span class="p">)</span>
-    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;harmonic_freq&quot;</span><span class="p">,</span> <span class="s2">&quot;vpt2_freq&quot;</span><span class="p">,</span> <span class="s2">&quot;freq_diff&quot;</span><span class="p">):</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">vdat</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">vdat</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;pint[cm_1]&quot;</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-            <span class="k">pass</span>
-    <span class="k">return</span> <span class="n">vdat</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_ir_via_chemparseplot</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">chemparseplot.parse.orca.freq</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_orca_ir_spectrum</span>
-    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="n">modes</span> <span class="o">=</span> <span class="n">parse_orca_ir_spectrum</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">&quot;text&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">modes</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-    <span class="n">vdat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-        <span class="p">[</span>
-            <span class="p">{</span>
-                <span class="s2">&quot;Mode&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span>
-                <span class="s2">&quot;freq&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">freq_cm1</span><span class="p">,</span>
-                <span class="s2">&quot;T2&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">intensity_km_mol</span><span class="p">,</span>
-                <span class="s2">&quot;TX&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">dipole</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-                <span class="s2">&quot;TY&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">dipole</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-                <span class="s2">&quot;TZ&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">dipole</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
-            <span class="p">}</span>
-            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">modes</span>
-        <span class="p">]</span>
-    <span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;freq&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;freq&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;pint[cm_1]&quot;</span><span class="p">)</span>
-        <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;T2&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;T2&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;pint[km/mol]&quot;</span><span class="p">)</span>
-    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-        <span class="k">pass</span>
-    <span class="k">return</span> <span class="n">vdat</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_pop_via_chemparseplot</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">poptype</span><span class="p">):</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">chemparseplot.parse.orca.populations</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_orca_populations</span>
-    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">rows</span> <span class="o">=</span> <span class="n">parse_orca_populations</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">poptype</span><span class="p">)</span>
-    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
-        <span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;anum&quot;</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">atom_index</span><span class="p">,</span> <span class="s2">&quot;atype&quot;</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">symbol</span><span class="p">,</span> <span class="s2">&quot;pcharge&quot;</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">charge</span><span class="p">}</span>
-        <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">spin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">d</span><span class="p">[</span><span class="s2">&quot;pspin&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">spin</span>
-        <span class="n">data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="n">popdat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-    <span class="n">popdat</span><span class="p">[</span><span class="s2">&quot;population&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">poptype</span>
-    <span class="k">return</span> <span class="n">popdat</span>
-
-
 <span class="k">class</span><span class="w"> </span><span class="nc">_OrcaRun</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Per-output adapter for multi-job experiment tables (``orcaExp``).</span>
 
 <span class="sd">    Not a public parse API. Prefer chemparseplot for single-file energies,</span>
 <span class="sd">    geomscan, IR, VPT2, and populations. This class stitches chemparseplot</span>
-<span class="sd">    results (with legacy regex fallback for MDCI tables) into the dataframes</span>
-<span class="sd">    ``orcaExp`` assembles across a harness tree.</span>
+<span class="sd">    results into the dataframes ``orcaExp`` assembles across a harness tree.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ofile</span><span class="p">):</span>
@@ -1033,10 +991,10 @@
 <span class="sd">        Args:</span>
 <span class="sd">            etype (str,optional): The type of calculated energy surface to</span>
 <span class="sd">                return. Defaults to `[&quot;Actual Energy&quot;, &quot;MDCI&quot;, &quot;MDCI w/o Triples&quot;,</span>
-<span class="sd">                &quot;SCF Energy&quot;]` but can be any valid subset of the same.</span>
+<span class="sd">                &quot;SCF Energy&quot;]` but can be any subset of `SURFACES`.</span>
 <span class="sd">            npoints (int,optional): The number of points over which a scan has</span>
-<span class="sd">                taken place. Defaults to the number of evaluations calculated in</span>
-<span class="sd">                the output file.</span>
+<span class="sd">                taken place. Defaults to the number that the output file</span>
+<span class="sd">                announces.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pd.DataFrame: Returns a data frame of bond_length and energies</span>
@@ -1049,14 +1007,14 @@
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">etype</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
                 <span class="n">etype</span> <span class="o">=</span> <span class="n">etype</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="n">single</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">single_energy_surface</span><span class="p">(</span>
-                <span class="n">etype</span><span class="o">=</span><span class="n">etype</span>
+                <span class="n">etype</span><span class="o">=</span><span class="n">etype</span><span class="p">,</span> <span class="n">npoints</span><span class="o">=</span><span class="n">npoints</span>
             <span class="p">)</span>  <span class="c1">#: Short circuit if single type is requested</span>
             <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
                 <span class="n">single</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
             <span class="k">return</span> <span class="n">single</span>
         <span class="n">elist</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">et</span> <span class="ow">in</span> <span class="n">etype</span><span class="p">:</span>
-            <span class="n">runsurf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">single_energy_surface</span><span class="p">(</span><span class="n">etype</span><span class="o">=</span><span class="n">et</span><span class="p">)</span>
+            <span class="n">runsurf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">single_energy_surface</span><span class="p">(</span><span class="n">etype</span><span class="o">=</span><span class="n">et</span><span class="p">,</span> <span class="n">npoints</span><span class="o">=</span><span class="n">npoints</span><span class="p">)</span>
             <span class="n">elist</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">runsurf</span><span class="p">)</span>
         <span class="n">eDat_all</span> <span class="o">=</span> <span class="n">reduce</span><span class="p">(</span><span class="k">lambda</span> <span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;bond_length&quot;</span><span class="p">),</span> <span class="n">elist</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
@@ -1066,281 +1024,121 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">single_energy_surface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">etype</span><span class="o">=</span><span class="s2">&quot;Actual Energy&quot;</span><span class="p">,</span> <span class="n">npoints</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Single energy surface dataframe generator.</span>
 
-<span class="sd">        Prefer chemparseplot.api.extract_orca_geomscan_energy when the</span>
-<span class="sd">        Calculated Surface block is present; fall back to legacy regex tables</span>
-<span class="sd">        for MDCI variants that still need the older line-oriented path.</span>
+<span class="sd">        chemparseplot reads the numbers. It takes the first table whose heading</span>
+<span class="sd">        begins with the name it is given and stops at the first row that it</span>
+<span class="sd">        cannot read, so it gets one table here and its result is counted.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            etype (str,optional): Surface type label.</span>
-<span class="sd">            npoints (int,optional): Expected scan length. When set, must match</span>
-<span class="sd">                the number of points found or ``ValueError`` is raised (same</span>
-<span class="sd">                contract as pre-suite callers / tests).</span>
+<span class="sd">            etype (str,optional): Surface type label, one of `SURFACES`.</span>
+<span class="sd">            npoints (int,optional): Expected scan length. Defaults to the number</span>
+<span class="sd">                that the output announces, or else to the rows of the table.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            pd.DataFrame: bond_length + energy column named *etype*</span>
+<span class="sd">            pd.DataFrame: bond_length + energy column named *etype*, as printed:</span>
+<span class="sd">                the scanned coordinate (an angle is in degrees) and hartree</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            NotImplementedError: For an unknown *etype*.</span>
+<span class="sd">            ValueError: Unless there is one such table, for one coordinate and</span>
+<span class="sd">                with the expected number of points.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Suite path: chemparseplot owns geomscan parse (bohr / hartree).</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">chemparseplot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract_orca_geomscan_energy</span>
-
-            <span class="n">text</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span>
-            <span class="n">dist</span><span class="p">,</span> <span class="n">energy</span> <span class="o">=</span> <span class="n">extract_orca_geomscan_energy</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">energy_type</span><span class="o">=</span><span class="n">etype</span><span class="p">)</span>
-            <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">dist</span><span class="p">,</span> <span class="s2">&quot;magnitude&quot;</span><span class="p">,</span> <span class="n">dist</span><span class="p">))</span>
-            <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">npoints</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">n</span> <span class="o">!=</span> <span class="n">npoints</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;requested npoints=</span><span class="si">{</span><span class="n">npoints</span><span class="si">}</span><span class="s2"> but </span><span class="si">{</span><span class="n">etype</span><span class="si">}</span><span class="s2"> surface has </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">&quot;</span>
-                    <span class="p">)</span>
-                <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">dist</span><span class="p">,</span> <span class="s2">&quot;m_as&quot;</span><span class="p">):</span>
-                    <span class="n">xvals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">&quot;bohr&quot;</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-                    <span class="n">yvals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">energy</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">&quot;hartree&quot;</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">xvals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-                    <span class="n">yvals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">energy</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-                <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span>
-                    <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">xvals</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">yvals</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-                <span class="p">):</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">etype</span><span class="si">}</span><span class="s2"> surface has a non-finite value&quot;</span><span class="p">)</span>
-                <span class="n">edat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;bond_length&quot;</span><span class="p">:</span> <span class="n">xvals</span><span class="p">,</span> <span class="n">etype</span><span class="p">:</span> <span class="n">yvals</span><span class="p">})</span>
-                <span class="k">if</span> <span class="ow">not</span> <span class="n">edat</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-                    <span class="k">return</span> <span class="n">edat</span>
-        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-            <span class="k">raise</span>
-        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-            <span class="k">pass</span>
-
-        <span class="k">if</span> <span class="n">etype</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">OUT_REGEX</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="p">(</span><span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">etype</span><span class="si">}</span><span class="s2"> has not been implemented yet&quot;</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">npoints</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">eeval</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">etype</span><span class="si">}</span><span class="s2"> surface not found for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
-                <span class="p">)</span>
-            <span class="n">npoints</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eeval</span>
-        <span class="n">xaxis</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="n">yaxis</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="n">sregexp</span> <span class="o">=</span> <span class="n">OUT_REGEX</span><span class="p">[</span><span class="n">etype</span><span class="p">]</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">)</span> <span class="k">as</span> <span class="n">of</span><span class="p">:</span>
-            <span class="n">flines</span> <span class="o">=</span> <span class="n">of</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
-            <span class="k">for</span> <span class="n">lnum</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">flines</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">sregexp</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">line</span><span class="p">):</span>
-                    <span class="n">offset</span> <span class="o">=</span> <span class="n">lnum</span> <span class="o">+</span> <span class="mi">1</span>
-                    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">npoints</span><span class="p">):</span>
-                        <span class="k">try</span><span class="p">:</span>
-                            <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">flines</span><span class="p">[</span><span class="n">offset</span> <span class="o">+</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-                        <span class="k">except</span> <span class="p">(</span><span class="ne">IndexError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                                <span class="sa">f</span><span class="s2">&quot;requested npoints=</span><span class="si">{</span><span class="n">npoints</span><span class="si">}</span><span class="s2"> past end of &quot;</span>
-                                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">etype</span><span class="si">}</span><span class="s2"> surface&quot;</span>
-                            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
-                        <span class="n">xaxis</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-                        <span class="n">yaxis</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
-        <span class="n">edat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-            <span class="n">data</span><span class="o">=</span><span class="nb">zip</span><span class="p">(</span><span class="n">xaxis</span><span class="p">,</span> <span class="n">yaxis</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;bond_length&quot;</span><span class="p">,</span> <span class="n">etype</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;float64&quot;</span>
-        <span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">edat</span><span class="o">.</span><span class="n">empty</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">edat</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">etype</span><span class="si">}</span><span class="s2"> surface has a non-finite value&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">edat</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="p">(</span>
-                <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">etype</span><span class="si">}</span><span class="s2"> surface not found for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">etype</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SURFACES</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">etype</span><span class="si">}</span><span class="s2"> has not been implemented yet&quot;</span><span class="p">)</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">SURFACES</span><span class="p">[</span><span class="n">etype</span><span class="p">]</span>
+        <span class="n">heading</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;The Calculated Surface using the </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;replace&quot;</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="o">*</span><span class="n">tables</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">heading</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tables</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;expected one </span><span class="si">{</span><span class="n">etype</span><span class="si">}</span><span class="s2"> surface in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="si">}</span><span class="s2">, found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tables</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
             <span class="p">)</span>
-        <span class="k">return</span> <span class="n">edat</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">columns</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="si">}</span><span class="s2"> scans </span><span class="si">{</span><span class="n">columns</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> coordinates, &quot;</span>
+                <span class="s2">&quot;but a surface here has one&quot;</span>
+            <span class="p">)</span>
+        <span class="n">coord</span><span class="p">,</span> <span class="n">energy</span> <span class="o">=</span> <span class="n">extract_orca_geomscan_energy</span><span class="p">(</span><span class="n">heading</span> <span class="o">+</span> <span class="n">rows</span><span class="p">,</span> <span class="n">energy_type</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">npoints</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">npoints</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eeval</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">energy</span><span class="p">)</span> <span class="o">!=</span> <span class="n">npoints</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">etype</span><span class="si">}</span><span class="s2"> surface in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="si">}</span><span class="s2"> has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">energy</span><span class="p">)</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">npoints</span><span class="si">}</span><span class="s2"> &quot;</span>
+                <span class="s2">&quot;points: the table is cut off or holds a non-finite value&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;bond_length&quot;</span><span class="p">:</span> <span class="n">coord</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">etype</span><span class="p">:</span> <span class="n">energy</span><span class="o">.</span><span class="n">magnitude</span><span class="p">})</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="o">**</span><span class="n">units</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Dataframe of the rows with the units of their columns and the run metadata&quot;&quot;&quot;</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">unit</span> <span class="ow">in</span> <span class="n">units</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">table</span><span class="p">[</span><span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;pint[</span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">]&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">table</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">vib_freq</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the vibrational frequencies, and fails if there are more than one</span>
-<span class="sd">        imaginary frequency&quot;&quot;&quot;</span>
-        <span class="n">suite</span> <span class="o">=</span> <span class="n">_vib_via_chemparseplot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">suite</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">suite</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">suite</span>
-        <span class="n">sregexp</span> <span class="o">=</span> <span class="n">OUT_REGEX</span><span class="p">[</span><span class="s2">&quot;Vibrational Frequency&quot;</span><span class="p">]</span>
-        <span class="n">vline</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">&quot;vline&quot;</span><span class="p">,</span> <span class="s2">&quot;Mode freq imaginary&quot;</span><span class="p">)</span>
-        <span class="n">accumulate</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">)</span> <span class="k">as</span> <span class="n">of</span><span class="p">:</span>
-            <span class="n">flines</span> <span class="o">=</span> <span class="n">of</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
-            <span class="k">for</span> <span class="n">lnum</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">flines</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">sregexp</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">line</span><span class="p">):</span>
-                    <span class="n">idx</span> <span class="o">=</span> <span class="n">lnum</span> <span class="o">+</span> <span class="mi">1</span>
-                    <span class="k">while</span> <span class="n">idx</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">flines</span><span class="p">):</span>
-                        <span class="n">stripped</span> <span class="o">=</span> <span class="n">flines</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-                        <span class="k">if</span> <span class="p">(</span>
-                            <span class="ow">not</span> <span class="n">stripped</span>
-                            <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">stripped</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">&quot;-&quot;</span><span class="p">}</span>
-                            <span class="ow">or</span> <span class="n">stripped</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Scaling factor for frequencies&quot;</span><span class="p">)</span>
-                        <span class="p">):</span>
-                            <span class="n">idx</span> <span class="o">+=</span> <span class="mi">1</span>
-                            <span class="k">continue</span>
-                        <span class="k">break</span>
-                    <span class="k">if</span> <span class="n">idx</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">flines</span><span class="p">):</span>
-                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                            <span class="s2">&quot;truncated vibrational frequency block for &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
-                        <span class="p">)</span>
-                    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-                        <span class="k">if</span> <span class="n">idx</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">flines</span><span class="p">):</span>
-                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                                <span class="s2">&quot;truncated vibrational frequency block for &quot;</span>
-                                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
-                            <span class="p">)</span>
-                        <span class="k">if</span> <span class="n">flines</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
-                            <span class="k">break</span>
-                        <span class="n">raw</span> <span class="o">=</span> <span class="n">flines</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-                        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
-                            <span class="n">imag</span> <span class="o">=</span> <span class="kc">False</span>
-                            <span class="n">freq</span> <span class="o">=</span> <span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;vibrational frequency&quot;</span><span class="p">)</span>
-                        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
-                            <span class="n">imag</span> <span class="o">=</span> <span class="kc">True</span>
-                            <span class="n">freq</span> <span class="o">=</span> <span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;vibrational frequency&quot;</span><span class="p">)</span>
-                        <span class="k">else</span><span class="p">:</span>
-                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                                <span class="s2">&quot;malformed vibrational frequency line: &quot;</span>
-                                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">flines</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="si">!r}</span><span class="s2">&quot;</span>
-                            <span class="p">)</span>
-                        <span class="n">accumulate</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                            <span class="n">vline</span><span class="p">(</span>
-                                <span class="n">Mode</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)),</span>
-                                <span class="n">freq</span><span class="o">=</span><span class="n">freq</span><span class="p">,</span>
-                                <span class="n">imaginary</span><span class="o">=</span><span class="n">imag</span><span class="p">,</span>
-                            <span class="p">)</span>
-                        <span class="p">)</span>
-                        <span class="n">idx</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="n">vdat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">accumulate</span><span class="p">)</span>
-        <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;freq&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;freq&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;pint[cm_1]&quot;</span><span class="p">)</span>
-        <span class="c1"># TODO: Add experiment layer</span>
-        <span class="c1"># TODO: Error if more than one imaginary</span>
-        <span class="c1"># Check if greater 100 then it is not numerical</span>
-        <span class="c1"># if vdat.empty:</span>
-        <span class="c1">#     raise (</span>
-        <span class="c1">#         ValueError(</span>
-        <span class="c1">#             f&quot;Spectra not found for {self.runinfo[&#39;theory&#39;]}, did you run FREQ?&quot;</span>
-        <span class="c1">#         )</span>
-        <span class="c1">#     )</span>
-        <span class="c1"># elif vdat.imaginary.value_counts()[1] &gt; 1:</span>
-        <span class="c1">#     warnings.warn(</span>
-        <span class="c1">#         f&quot;More than one imaginary mode, you did not find a saddle point&quot;,</span>
-        <span class="c1">#         UserWarning,</span>
-        <span class="c1">#     )</span>
-        <span class="c1"># elif vdat.imaginary.value_counts()[1] == 0:</span>
-        <span class="c1">#     raise (</span>
-        <span class="c1">#         ValueError(</span>
-        <span class="c1">#             &quot;No imaginary frequencies found, check the geometry of reactant and product configurations&quot;</span>
-        <span class="c1">#         )</span>
-        <span class="c1">#     )</span>
-        <span class="k">return</span> <span class="n">vdat</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Vibrational frequencies, negative for an imaginary mode</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            pd.DataFrame: Returns a data frame of modes and frequencies</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">modes</span> <span class="o">=</span> <span class="n">parse_orca_vibrational_frequencies</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">modes</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;no vibrational frequencies read from </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="si">}</span><span class="s2">, did you run FREQ?&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_table</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="p">{</span><span class="s2">&quot;Mode&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span> <span class="s2">&quot;freq&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">freq_cm1</span><span class="p">,</span> <span class="s2">&quot;imaginary&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">imaginary</span><span class="p">}</span>
+                <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="n">modes</span>
+            <span class="p">],</span>
+            <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;cm_1&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">vpt2_transitions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Grabs the fundamental transition analysis from a VPT2 calculation&quot;&quot;&quot;</span>
-        <span class="n">suite</span> <span class="o">=</span> <span class="n">_vpt2_via_chemparseplot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">suite</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">suite</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-                <span class="n">suite</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
-            <span class="k">return</span> <span class="n">suite</span>
-        <span class="n">sregexp</span> <span class="o">=</span> <span class="n">OUT_REGEX</span><span class="p">[</span><span class="s2">&quot;vpt2trans&quot;</span><span class="p">]</span>
-        <span class="n">vline</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">&quot;vline&quot;</span><span class="p">,</span> <span class="s2">&quot;Mode harmonic_freq vpt2_freq freq_diff&quot;</span><span class="p">)</span>
-        <span class="n">accumulate</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">)</span> <span class="k">as</span> <span class="n">of</span><span class="p">:</span>
-            <span class="n">flines</span> <span class="o">=</span> <span class="n">of</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
-            <span class="k">for</span> <span class="n">lnum</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">flines</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">sregexp</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">line</span><span class="p">):</span>
-                    <span class="n">offset</span> <span class="o">=</span> <span class="n">lnum</span> <span class="o">+</span> <span class="mi">4</span>
-                    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
-                    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-                        <span class="k">if</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">flines</span><span class="p">):</span>
-                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                                <span class="s2">&quot;truncated VPT2 block for &quot;</span>
-                                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
-                            <span class="p">)</span>
-                        <span class="k">if</span> <span class="s2">&quot;---&quot;</span> <span class="ow">in</span> <span class="n">flines</span><span class="p">[</span><span class="n">offset</span> <span class="o">+</span> <span class="n">i</span><span class="p">]:</span>
-                            <span class="k">break</span>
-                        <span class="n">raw</span> <span class="o">=</span> <span class="n">flines</span><span class="p">[</span><span class="n">offset</span> <span class="o">+</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-                        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">:</span>
-                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                                <span class="sa">f</span><span class="s2">&quot;malformed VPT2 line: </span><span class="si">{</span><span class="n">flines</span><span class="p">[</span><span class="n">offset</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">]</span><span class="si">!r}</span><span class="s2">&quot;</span>
-                            <span class="p">)</span>
-                        <span class="n">v</span> <span class="o">=</span> <span class="n">vline</span><span class="p">(</span>
-                            <span class="n">Mode</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
-                            <span class="n">harmonic_freq</span><span class="o">=</span><span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;VPT2 frequency&quot;</span><span class="p">),</span>
-                            <span class="n">vpt2_freq</span><span class="o">=</span><span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="s2">&quot;VPT2 frequency&quot;</span><span class="p">),</span>
-                            <span class="n">freq_diff</span><span class="o">=</span><span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="s2">&quot;VPT2 frequency&quot;</span><span class="p">),</span>
-                        <span class="p">)</span>
-                        <span class="n">accumulate</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
-                        <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
-        <span class="n">vdat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">accumulate</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">vdat</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Data not found for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">, did you run VPT2?&quot;</span>
-            <span class="p">)</span>
-        <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;harmonic_freq&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;harmonic_freq&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;pint[cm_1]&quot;</span><span class="p">)</span>
-        <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;vpt2_freq&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;vpt2_freq&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;pint[cm_1]&quot;</span><span class="p">)</span>
-        <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;freq_diff&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;freq_diff&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;pint[cm_1]&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">vdat</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="p">(</span>
-                <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Data not found for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">, did you run VPT2?&quot;</span>
-                <span class="p">)</span>
-            <span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-                <span class="n">vdat</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">vdat</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">modes</span> <span class="o">=</span> <span class="n">parse_orca_vpt2_fundamentals</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_table</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="s2">&quot;Mode&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span>
+                    <span class="s2">&quot;harmonic_freq&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">harmonic_cm1</span><span class="p">,</span>
+                    <span class="s2">&quot;vpt2_freq&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">vpt2_cm1</span><span class="p">,</span>
+                    <span class="s2">&quot;freq_diff&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">diff_cm1</span><span class="p">,</span>
+                <span class="p">}</span>
+                <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="n">modes</span>
+            <span class="p">],</span>
+            <span class="n">harmonic_freq</span><span class="o">=</span><span class="s2">&quot;cm_1&quot;</span><span class="p">,</span>
+            <span class="n">vpt2_freq</span><span class="o">=</span><span class="s2">&quot;cm_1&quot;</span><span class="p">,</span>
+            <span class="n">freq_diff</span><span class="o">=</span><span class="s2">&quot;cm_1&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">ir_spec</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Grabs the non-ZPE corrected IR Spectra and the dipole derivatives for</span>
 <span class="sd">        intensities&quot;&quot;&quot;</span>
-        <span class="n">suite</span> <span class="o">=</span> <span class="n">_ir_via_chemparseplot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">suite</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">suite</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-                <span class="n">suite</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
-            <span class="k">return</span> <span class="n">suite</span>
-        <span class="n">sregexp</span> <span class="o">=</span> <span class="n">OUT_REGEX</span><span class="p">[</span><span class="s2">&quot;irSpectrum&quot;</span><span class="p">]</span>
-        <span class="n">vline</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">&quot;vline&quot;</span><span class="p">,</span> <span class="s2">&quot;Mode freq T2 TX TY TZ&quot;</span><span class="p">)</span>
-        <span class="n">accumulate</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">)</span> <span class="k">as</span> <span class="n">of</span><span class="p">:</span>
-            <span class="n">flines</span> <span class="o">=</span> <span class="n">of</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
-            <span class="k">for</span> <span class="n">lnum</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">flines</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">sregexp</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">line</span><span class="p">):</span>
-                    <span class="n">offset</span> <span class="o">=</span> <span class="n">lnum</span> <span class="o">+</span> <span class="mi">5</span>
-                    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
-                    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-                        <span class="k">if</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">flines</span><span class="p">):</span>
-                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                                <span class="s2">&quot;truncated IR block for &quot;</span>
-                                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
-                            <span class="p">)</span>
-                        <span class="k">if</span> <span class="n">flines</span><span class="p">[</span><span class="n">offset</span> <span class="o">+</span> <span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">:</span>
-                            <span class="k">break</span>
-                        <span class="n">raw</span> <span class="o">=</span> <span class="n">flines</span><span class="p">[</span><span class="n">offset</span> <span class="o">+</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-                        <span class="n">raw</span> <span class="o">=</span> <span class="p">[</span><span class="n">tok</span> <span class="k">for</span> <span class="n">tok</span> <span class="ow">in</span> <span class="n">raw</span> <span class="k">if</span> <span class="n">tok</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="s2">&quot;(&quot;</span><span class="p">,</span> <span class="s2">&quot;)&quot;</span><span class="p">}]</span>
-                        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">:</span>
-                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                                <span class="sa">f</span><span class="s2">&quot;malformed IR line: </span><span class="si">{</span><span class="n">flines</span><span class="p">[</span><span class="n">offset</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">]</span><span class="si">!r}</span><span class="s2">&quot;</span>
-                            <span class="p">)</span>
-                        <span class="n">v</span> <span class="o">=</span> <span class="n">vline</span><span class="p">(</span>
-                            <span class="n">Mode</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)),</span>
-                            <span class="n">freq</span><span class="o">=</span><span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;IR frequency&quot;</span><span class="p">),</span>
-                            <span class="n">T2</span><span class="o">=</span><span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="s2">&quot;IR intensity&quot;</span><span class="p">),</span>
-                            <span class="n">TX</span><span class="o">=</span><span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">),</span> <span class="s2">&quot;IR dipole&quot;</span><span class="p">),</span>
-                            <span class="n">TY</span><span class="o">=</span><span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="s2">&quot;IR dipole&quot;</span><span class="p">),</span>
-                            <span class="n">TZ</span><span class="o">=</span><span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;)&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">),</span> <span class="s2">&quot;IR dipole&quot;</span><span class="p">),</span>
-                        <span class="p">)</span>
-                        <span class="n">accumulate</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
-                        <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
-        <span class="n">vdat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">accumulate</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">vdat</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="n">modes</span> <span class="o">=</span> <span class="n">parse_orca_ir_spectrum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">&quot;text&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">modes</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Spectra not found for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">, did you run FREQ?&quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;no IR spectrum read from </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="si">}</span><span class="s2">, did you run FREQ?&quot;</span>
             <span class="p">)</span>
-        <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;T2&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;T2&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;pint[km/mol]&quot;</span><span class="p">)</span>
-        <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;freq&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vdat</span><span class="p">[</span><span class="s2">&quot;freq&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;pint[cm_1]&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">vdat</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="p">(</span>
-                <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Spectra not found for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">, did you run FREQ?&quot;</span>
-                <span class="p">)</span>
-            <span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-                <span class="n">vdat</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">vdat</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_table</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="s2">&quot;Mode&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span>
+                    <span class="s2">&quot;freq&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">freq_cm1</span><span class="p">,</span>
+                    <span class="s2">&quot;T2&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">intensity_km_mol</span><span class="p">,</span>
+                    <span class="s2">&quot;TX&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">dipole</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                    <span class="s2">&quot;TY&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">dipole</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                    <span class="s2">&quot;TZ&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="o">.</span><span class="n">dipole</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+                <span class="p">}</span>
+                <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="n">modes</span>
+            <span class="p">],</span>
+            <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;cm_1&quot;</span><span class="p">,</span>
+            <span class="n">T2</span><span class="o">=</span><span class="s2">&quot;km/mol&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">single_population_analysis</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">poptype</span><span class="o">=</span><span class="s2">&quot;Mulliken&quot;</span><span class="p">,</span> <span class="o">/</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Single population analysis dataframe generator</span>
@@ -1352,71 +1150,19 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            pd.DataFrame: Returns a data frame of the population analysis</span>
 
+<span class="sd">        Raises:</span>
+<span class="sd">            NotImplementedError: For an unknown *poptype*.</span>
+<span class="sd">            ValueError: Without such a table, or if one is cut off.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">poptype</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">OUT_REGEX</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="p">(</span><span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> has not been implemented yet&quot;</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">poptype</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;Mulliken&quot;</span><span class="p">,</span> <span class="s2">&quot;Loewdin&quot;</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> has not been implemented yet&quot;</span><span class="p">)</span>
         <span class="n">text</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;replace&quot;</span><span class="p">)</span>
-        <span class="n">n_headers</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">OUT_REGEX</span><span class="p">[</span><span class="n">poptype</span><span class="p">]</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
-        <span class="n">suite</span> <span class="o">=</span> <span class="n">_pop_via_chemparseplot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="p">,</span> <span class="n">poptype</span><span class="p">)</span>
-        <span class="k">if</span> <span class="p">(</span>
-            <span class="n">suite</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-            <span class="ow">and</span> <span class="ow">not</span> <span class="n">suite</span><span class="o">.</span><span class="n">empty</span>
-            <span class="ow">and</span> <span class="n">n_headers</span> <span class="o">&lt;=</span> <span class="mi">1</span>
-            <span class="ow">and</span> <span class="p">{</span><span class="s2">&quot;anum&quot;</span><span class="p">,</span> <span class="s2">&quot;atype&quot;</span><span class="p">,</span> <span class="s2">&quot;pcharge&quot;</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">suite</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-        <span class="p">):</span>
-            <span class="k">return</span> <span class="n">_align_population_frame</span><span class="p">(</span><span class="n">suite</span><span class="p">,</span> <span class="n">poptype</span><span class="p">)</span>
-        <span class="n">sregexp</span> <span class="o">=</span> <span class="n">OUT_REGEX</span><span class="p">[</span><span class="n">poptype</span><span class="p">]</span>
-        <span class="n">chargeline</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">&quot;chargeline&quot;</span><span class="p">,</span> <span class="s2">&quot;anum atype pcharge&quot;</span><span class="p">)</span>
-        <span class="n">fulline</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">&quot;fulline&quot;</span><span class="p">,</span> <span class="s2">&quot;anum atype pcharge pspin&quot;</span><span class="p">)</span>
-        <span class="n">accumulate</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="n">flines</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">(</span><span class="n">keepends</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">lnum</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">flines</span><span class="p">):</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">sregexp</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">line</span><span class="p">):</span>
-                <span class="k">continue</span>
-            <span class="n">offset</span> <span class="o">=</span> <span class="n">lnum</span> <span class="o">+</span> <span class="mi">2</span>
-            <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
-            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">flines</span><span class="p">):</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;truncated </span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> block for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
-                    <span class="p">)</span>
-                <span class="n">current</span> <span class="o">=</span> <span class="n">flines</span><span class="p">[</span><span class="n">offset</span> <span class="o">+</span> <span class="n">i</span><span class="p">]</span>
-                <span class="k">if</span> <span class="s2">&quot;Sum&quot;</span> <span class="ow">in</span> <span class="n">current</span><span class="p">:</span>
-                    <span class="k">break</span>
-                <span class="k">if</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">flines</span><span class="p">):</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;truncated </span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> block for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
-                    <span class="p">)</span>
-                <span class="k">if</span> <span class="s2">&quot;--&quot;</span> <span class="ow">in</span> <span class="n">flines</span><span class="p">[</span><span class="n">offset</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]:</span>
-                    <span class="k">break</span>
-                <span class="n">raw</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;malformed </span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> line: </span><span class="si">{</span><span class="n">current</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
-                <span class="k">if</span> <span class="s2">&quot;SPIN&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
-                    <span class="n">c</span> <span class="o">=</span> <span class="n">fulline</span><span class="p">(</span>
-                        <span class="n">anum</span><span class="o">=</span><span class="n">raw</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-                        <span class="n">atype</span><span class="o">=</span><span class="n">raw</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-                        <span class="n">pcharge</span><span class="o">=</span><span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> charge&quot;</span><span class="p">),</span>
-                        <span class="n">pspin</span><span class="o">=</span><span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> spin&quot;</span><span class="p">),</span>
-                    <span class="p">)</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">c</span> <span class="o">=</span> <span class="n">chargeline</span><span class="p">(</span>
-                        <span class="n">anum</span><span class="o">=</span><span class="n">raw</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-                        <span class="n">atype</span><span class="o">=</span><span class="n">raw</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-                        <span class="n">pcharge</span><span class="o">=</span><span class="n">_finite_float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> charge&quot;</span><span class="p">),</span>
-                    <span class="p">)</span>
-                <span class="n">accumulate</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
-                <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">accumulate</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> not found for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="n">popdat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">accumulate</span><span class="p">)</span>
-        <span class="n">step</span> <span class="o">=</span> <span class="n">popdat</span><span class="o">.</span><span class="n">anum</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="o">/</span> <span class="n">popdat</span><span class="o">.</span><span class="n">anum</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
-        <span class="n">popdat</span><span class="p">[</span><span class="s2">&quot;step&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">popdat</span><span class="o">.</span><span class="n">anum</span><span class="o">.</span><span class="n">nunique</span><span class="p">()),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span>
-        <span class="p">)</span>
-        <span class="n">popdat</span><span class="p">[</span><span class="s2">&quot;population&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">poptype</span>
-        <span class="k">if</span> <span class="n">popdat</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">poptype</span><span class="si">}</span><span class="s2"> not found for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">runinfo</span><span class="p">[</span><span class="s1">&#39;theory&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">))</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">popdat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">_population_rows</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">poptype</span><span class="p">))</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ofile</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="k">if</span> <span class="n">popdat</span><span class="p">[</span><span class="s2">&quot;pspin&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="k">del</span> <span class="n">popdat</span><span class="p">[</span><span class="s2">&quot;pspin&quot;</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">popdat</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">mult_population_analysis</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">poptype</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Mulliken&quot;</span><span class="p">,</span> <span class="s2">&quot;Loewdin&quot;</span><span class="p">],</span> <span class="o">/</span><span class="p">):</span>

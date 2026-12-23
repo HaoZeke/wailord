@@ -1,0 +1,7 @@
+wailord.io.spin module
+======================
+
+.. automodule:: wailord.io.spin
+   :members:
+   :show-inheritance:
+   :undoc-members:

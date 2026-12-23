@@ -4,12 +4,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>wailord.io.inp &#8212; Wailord 0.2.0 documentation</title>
+    <title>wailord.io.inp &#8212; Wailord 0.3.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=c03c27c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/library/library.css?v=fa49c7df" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
-    <script src="../../../_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="../../../_static/documentation_options.js?v=e259d695"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -106,15 +106,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../source/modules.html">wailord</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html">0.2.0 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id2">0.1.5 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id3">0.1.4 (2026-07-18)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id4">0.1.3 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id5">0.1.2 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id6">0.1.1 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id7">0.1.0 (2023-11-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id8">0.0.2 (2020-12-27)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id9">0.0.1 (2020-12-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html">0.3.0 (2026-12-23)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id2">0.2.0 (2026-07-19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id3">0.1.5 (2026-07-19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id4">0.1.4 (2026-07-18)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id5">0.1.3 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id6">0.1.2 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id7">0.1.1 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id8">0.1.0 (2023-11-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id9">0.0.2 (2020-12-27)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id10">0.0.1 (2020-12-15)</a></li>
 </ul>
 <script>
   function toggleMode(theme) {
@@ -165,6 +166,7 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">wailord.io</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">waio</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">wailord._utils</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wau</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">wailord.io.spin</span><span class="w"> </span><span class="kn">import</span> <span class="n">configured_state</span><span class="p">,</span> <span class="n">directory_name</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shlex</span>
@@ -617,14 +619,28 @@
         <span class="k">pass</span></div>
 
 
+<div class="viewcode-block" id="inpGenerator.spin_dirs">
+<a class="viewcode-back" href="../../../source/wailord.io.inp.html#wailord.io.inp.inpGenerator.spin_dirs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">spin_dirs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Maps the spin folders to the configured (charge, multiplicity)&quot;&quot;&quot;</span>
+        <span class="n">dirs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">sp</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">spin</span><span class="p">:</span>
+            <span class="n">wau</span><span class="o">.</span><span class="n">safe_segment</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">sp</span><span class="p">),</span> <span class="s2">&quot;spin&quot;</span><span class="p">)</span>
+            <span class="n">state</span> <span class="o">=</span> <span class="n">configured_state</span><span class="p">(</span><span class="n">sp</span><span class="p">)</span>
+            <span class="n">spin_dir</span> <span class="o">=</span> <span class="n">directory_name</span><span class="p">(</span><span class="o">*</span><span class="n">state</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">dirs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">spin_dir</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span> <span class="o">!=</span> <span class="n">state</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;spins </span><span class="si">{</span><span class="n">dirs</span><span class="p">[</span><span class="n">spin_dir</span><span class="p">]</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2"> share the folder &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">spin_dir</span><span class="si">}</span><span class="s2">; use one experiment for each&quot;</span>
+                <span class="p">)</span>
+        <span class="k">return</span> <span class="n">dirs</span></div>
+
+
 <div class="viewcode-block" id="inpGenerator.gendir_qcspin">
 <a class="viewcode-back" href="../../../source/wailord.io.inp.html#wailord.io.inp.inpGenerator.gendir_qcspin">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">gendir_qcspin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generates the style folders&quot;&quot;&quot;</span>
-        <span class="k">for</span> <span class="n">sp</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">spin</span><span class="p">:</span>
-            <span class="n">wau</span><span class="o">.</span><span class="n">safe_segment</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">sp</span><span class="p">),</span> <span class="s2">&quot;spin&quot;</span><span class="p">)</span>
-            <span class="n">sp</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
-            <span class="n">spin_dir</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;spin_</span><span class="si">{</span><span class="n">sp</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generates the spin folders&quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">spin_dir</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">spin_dirs</span><span class="p">():</span>
             <span class="n">wau</span><span class="o">.</span><span class="n">safe_segment</span><span class="p">(</span><span class="n">spin_dir</span><span class="p">,</span> <span class="s2">&quot;spin&quot;</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">gendir_qccalc</span><span class="p">(</span><span class="n">path</span> <span class="o">/</span> <span class="n">spin_dir</span><span class="p">)</span>
         <span class="k">pass</span></div>
@@ -660,13 +676,12 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">geninp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Uses the path to generate details for an input file&quot;&quot;&quot;</span>
         <span class="n">tmpstr</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
+        <span class="n">charge</span><span class="p">,</span> <span class="n">mult</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">spin_dirs</span><span class="p">()[</span><span class="n">tmpstr</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">]]</span>
         <span class="n">tmpconf</span> <span class="o">=</span> <span class="p">{</span>
             <span class="c1"># Reverse the function call order</span>
             <span class="s2">&quot;basis&quot;</span><span class="p">:</span> <span class="n">tmpstr</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;P&quot;</span><span class="p">,</span> <span class="s2">&quot;+&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;8&quot;</span><span class="p">,</span> <span class="s2">&quot;*&quot;</span><span class="p">),</span>
             <span class="s2">&quot;calc&quot;</span><span class="p">:</span> <span class="n">tmpstr</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span>
-            <span class="s2">&quot;spin&quot;</span><span class="p">:</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                <span class="nb">list</span><span class="p">(</span><span class="n">itertt</span><span class="o">.</span><span class="n">chain</span><span class="o">.</span><span class="n">from_iterable</span><span class="p">(</span><span class="n">tmpstr</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;spin_&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)))</span>
-            <span class="p">),</span>
+            <span class="s2">&quot;spin&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">charge</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">mult</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
             <span class="s2">&quot;style&quot;</span><span class="p">:</span> <span class="n">tmpstr</span><span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="p">),</span>
             <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">path</span> <span class="o">/</span> <span class="s2">&quot;orca.inp&quot;</span><span class="p">,</span>
             <span class="s2">&quot;unrestricted&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>

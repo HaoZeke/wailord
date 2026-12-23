@@ -5,12 +5,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>wailord.io.orca module &#8212; Wailord 0.2.0 documentation</title>
+    <title>wailord.io.orca module &#8212; Wailord 0.3.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c03c27c6" />
     <link rel="stylesheet" type="text/css" href="../_static/library/library.css?v=fa49c7df" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
-    <script src="../_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="../_static/documentation_options.js?v=e259d695"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -25,7 +25,7 @@
     <link rel="canonical" href="https://wailord.xyz/source/wailord.io.orca.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="wailord.io.xyz module" href="wailord.io.xyz.html" />
+    <link rel="next" title="wailord.io.spin module" href="wailord.io.spin.html" />
     <link rel="prev" title="wailord.io.inp module" href="wailord.io.inp.html" />
 
  
@@ -114,20 +114,22 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html">0.2.0 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id2">0.1.5 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id3">0.1.4 (2026-07-18)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id4">0.1.3 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id5">0.1.2 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id6">0.1.1 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id7">0.1.0 (2023-11-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id8">0.0.2 (2020-12-27)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html#id9">0.0.1 (2020-12-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html">0.3.0 (2026-12-23)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id2">0.2.0 (2026-07-19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id3">0.1.5 (2026-07-19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id4">0.1.4 (2026-07-18)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id5">0.1.3 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id6">0.1.2 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id7">0.1.1 (2026-07-09)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id8">0.1.0 (2023-11-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id9">0.0.2 (2020-12-27)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id10">0.0.1 (2020-12-15)</a></li>
 </ul>
 
 <h3>Page Contents</h3>
 <ul>
 <li><a class="reference internal" href="#">wailord.io.orca module</a><ul>
+<li><a class="reference internal" href="#wailord.io.orca.SURFACES"><code class="docutils literal notranslate"><span class="pre">SURFACES</span></code></a></li>
 <li><a class="reference internal" href="#wailord.io.orca.calc_htst"><code class="docutils literal notranslate"><span class="pre">calc_htst()</span></code></a></li>
 <li><a class="reference internal" href="#wailord.io.orca.genEBASet"><code class="docutils literal notranslate"><span class="pre">genEBASet()</span></code></a></li>
 <li><a class="reference internal" href="#wailord.io.orca.getBA"><code class="docutils literal notranslate"><span class="pre">getBA()</span></code></a></li>
@@ -157,6 +159,7 @@
 </li>
 <li><a class="reference internal" href="#wailord.io.orca.orcaout"><code class="docutils literal notranslate"><span class="pre">orcaout</span></code></a><ul>
 <li><a class="reference internal" href="#wailord.io.orca.orcaout.basis"><code class="docutils literal notranslate"><span class="pre">orcaout.basis</span></code></a></li>
+<li><a class="reference internal" href="#wailord.io.orca.orcaout.charge"><code class="docutils literal notranslate"><span class="pre">orcaout.charge</span></code></a></li>
 <li><a class="reference internal" href="#wailord.io.orca.orcaout.fGeom"><code class="docutils literal notranslate"><span class="pre">orcaout.fGeom</span></code></a></li>
 <li><a class="reference internal" href="#wailord.io.orca.orcaout.filename"><code class="docutils literal notranslate"><span class="pre">orcaout.filename</span></code></a></li>
 <li><a class="reference internal" href="#wailord.io.orca.orcaout.final_energy"><code class="docutils literal notranslate"><span class="pre">orcaout.final_energy</span></code></a></li>
@@ -210,9 +213,10 @@
 <p>ORCA output helpers for wailord experiment workflows.</p>
 <p>Final single-point energy extraction prefers the chemparseplot grammar track
 (<code class="docutils literal notranslate"><span class="pre">chemparseplot.parse.grammar</span></code> / <code class="docutils literal notranslate"><span class="pre">chemparseplot.api.parse_orca_final_energy</span></code>)
-when available. Energy surfaces, IR/VPT2, and experiment tables remain here for
-batch shell use. Prefer chemparseplot for new parse/plot call sites; prefer
-pychum for new input generation (see <code class="docutils literal notranslate"><span class="pre">wailord.io.inp</span></code> deprecation).</p>
+when available, and chemparseplot reads the energy surfaces, vibrations, spectra
+and populations. Experiment tables remain here for batch shell use. Prefer
+chemparseplot for new parse/plot call sites; prefer pychum for new input
+generation (see <code class="docutils literal notranslate"><span class="pre">wailord.io.inp</span></code> deprecation).</p>
 <p class="rubric">Example</p>
 <p>See the tests for more</p>
 <blockquote>
@@ -237,6 +241,14 @@ calculation)</p></li>
 <li><p>Return interesting things</p></li>
 </ul>
 </div>
+<dl class="py data">
+<dt class="sig sig-object py" id="wailord.io.orca.SURFACES">
+<span class="sig-prename descclassname"><span class="pre">wailord.io.orca.</span></span><span class="sig-name descname"><span class="pre">SURFACES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'AUTOCI':</span> <span class="pre">'AUTOCI</span> <span class="pre">energy',</span> <span class="pre">'Actual</span> <span class="pre">Energy':</span> <span class="pre">&quot;'Actual</span> <span class="pre">Energy'&quot;,</span> <span class="pre">'MDCI':</span> <span class="pre">'MDCI</span> <span class="pre">energy',</span> <span class="pre">'MDCI</span> <span class="pre">w/o</span> <span class="pre">Triples':</span> <span class="pre">'MDCI</span> <span class="pre">energy</span> <span class="pre">minus</span> <span class="pre">triple</span> <span class="pre">correction',</span> <span class="pre">'MP2':</span> <span class="pre">'MP2</span> <span class="pre">energy',</span> <span class="pre">'MRCC':</span> <span class="pre">'MRCC</span> <span class="pre">energy',</span> <span class="pre">'SCF</span> <span class="pre">Energy':</span> <span class="pre">'SCF</span> <span class="pre">energy'}</span></span><a class="headerlink" href="#wailord.io.orca.SURFACES" title="Link to this definition">¶</a></dt>
+<dd><p>Surface labels, and the names in the headings of the tables that ORCA prints
+with one energy for each point. The tables of the multireference methods have
+a column for each root and are not among them.</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="wailord.io.orca.calc_htst">
 <span class="sig-prename descclassname"><span class="pre">wailord.io.orca.</span></span><span class="sig-name descname"><span class="pre">calc_htst</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reactant</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transition_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/wailord/io/orca.html#calc_htst"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wailord.io.orca.calc_htst" title="Link to this definition">¶</a></dt>
@@ -519,12 +531,18 @@ calls to the per-output <cite>_OrcaRun</cite> adapter.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="wailord.io.orca.orcaout">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">wailord.io.orca.</span></span><span class="sig-name descname"><span class="pre">orcaout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">final_energy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fGeom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">system</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theory</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#wailord.io.orca.orcaout" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">wailord.io.orca.</span></span><span class="sig-name descname"><span class="pre">orcaout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">final_energy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fGeom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">system</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">charge</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theory</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#wailord.io.orca.orcaout" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="wailord.io.orca.orcaout.basis">
 <span class="sig-name descname"><span class="pre">basis</span></span><a class="headerlink" href="#wailord.io.orca.orcaout.basis" title="Link to this definition">¶</a></dt>
 <dd><p>Alias for field number 2</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wailord.io.orca.orcaout.charge">
+<span class="sig-name descname"><span class="pre">charge</span></span><a class="headerlink" href="#wailord.io.orca.orcaout.charge" title="Link to this definition">¶</a></dt>
+<dd><p>Alias for field number 5</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -548,7 +566,7 @@ calls to the per-output <cite>_OrcaRun</cite> adapter.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="wailord.io.orca.orcaout.spin">
 <span class="sig-name descname"><span class="pre">spin</span></span><a class="headerlink" href="#wailord.io.orca.orcaout.spin" title="Link to this definition">¶</a></dt>
-<dd><p>Alias for field number 5</p>
+<dd><p>Alias for field number 6</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -560,7 +578,7 @@ calls to the per-output <cite>_OrcaRun</cite> adapter.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="wailord.io.orca.orcaout.theory">
 <span class="sig-name descname"><span class="pre">theory</span></span><a class="headerlink" href="#wailord.io.orca.orcaout.theory" title="Link to this definition">¶</a></dt>
-<dd><p>Alias for field number 6</p>
+<dd><p>Alias for field number 7</p>
 </dd></dl>
 
 </dd></dl>
@@ -573,8 +591,8 @@ calls to the per-output <cite>_OrcaRun</cite> adapter.</p>
   <a class="prev" href="wailord.io.inp.html" title="Previous">
     &larr; wailord.io.inp module
   </a>
-  <a class="next" href="wailord.io.xyz.html" title="Next">
-    wailord.io.xyz module &rarr;
+  <a class="next" href="wailord.io.spin.html" title="Next">
+    wailord.io.spin module &rarr;
   </a>
   <div class="clear"></div>
     </nav>
