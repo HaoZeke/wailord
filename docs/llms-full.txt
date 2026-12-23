@@ -18,13 +18,13 @@ pip install "wailord[suite]"
 ## Public API & Extras
 
 - `wailord.cli`: CLI entry point (`run`).
-- `wailord[grammar]`: forwards XYZ/ORCA grammar parsing to `chemparseplot[grammar]>=1.9.17`.
+- `wailord[grammar]`: forwards XYZ/ORCA grammar parsing to `chemparseplot[grammar]>=1.16.0`.
 - `wailord[pychum]`: enables modern ORCA input generation via `pychum>=1.4.0`.
 - `wailord[suite]`: installs both `grammar` and `pychum` extras.
 
 ## Key Runtime Dependencies
 
 - `rgpycrumbs>=1.10.10`
-- `chemparseplot>=1.9.17`
+- `chemparseplot>=1.16.0`
 - `pint>=0.22`, `pint-pandas>=0.5`, `numpy>=1.26`, `pandas>=2.2.0`
 - `parsimonious>=0.10.0`, `cookiecutter>=2.4.0`, `click>=8.1.7`, `pyyaml>=6.0.1`

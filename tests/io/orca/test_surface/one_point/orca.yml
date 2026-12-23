@@ -1,0 +1,21 @@
+qc:
+    active: True
+    style: ["UHF"]
+    calculations: ["SP"]
+    basis_sets:
+        - 3-21G
+xyz: "h2.xyz"
+spin:
+    - "0 1"
+params:
+    - name: R
+      range: [0.70, 0.70]
+      points: 1
+      slot:
+          xyz: True
+          atype: "H"
+          anum: 1
+          axis: "z"
+keywords: ["MiniPrint"]
+extra: Null
+jobscript: "basejob.sh"

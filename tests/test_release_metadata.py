@@ -34,6 +34,14 @@ def test_workflows_pin_actions_to_full_shas() -> None:
     assert not unpinned, f"Unpinned GitHub Actions refs: {unpinned}"
 
 
+def test_release_checks_the_lock_file_in_the_sync_not_in_the_build() -> None:
+    """``uv build`` has no ``--locked`` and ends with an error when it gets one."""
+    path = ROOT / ".github" / "workflows" / "release.yml"
+    release = path.read_text(encoding="utf-8")
+    assert re.findall(r"uv build.*", release) == ["uv build"]
+    assert "uv sync --locked" in release
+
+
 def test_docs_seo_assets_exist() -> None:
     robots = (ROOT / "docs" / "robots.txt").read_text(encoding="utf-8")
     assert "Content-Signal: search=yes, ai-input=yes, ai-train=yes" in robots

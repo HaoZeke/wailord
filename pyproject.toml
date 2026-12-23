@@ -23,7 +23,7 @@ requires-python = ">=3.11"
 # conda-forge so `pip check` can pass in a conda env without workarounds.
 dependencies = [
     "rgpycrumbs>=1.10.10",
-    "chemparseplot>=1.9.17",
+    "chemparseplot>=1.16.0",
     "pint>=0.22",
     "pint-pandas>=0.5",
     "numpy>=1.26",
@@ -36,7 +36,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Grammar track for XYZ / ORCA text (forwarded to chemparseplot)
-grammar = ["chemparseplot[grammar]>=1.9.17"]
+grammar = ["chemparseplot[grammar]>=1.16.0"]
 # Modern ORCA input generation
 pychum = ["pychum>=1.4.0"]
 # One-shot install for full suite peers (grammar + pychum)
@@ -44,7 +44,7 @@ suite = ["wailord[grammar,pychum]"]
 test = [
   "pytest>=7.0",
   "pytest-datadir>=1.5.0",
-  "chemparseplot[grammar]>=1.9.17",
+  "chemparseplot[grammar]>=1.16.0",
 ]
 docs = [
   "sphinx>=7.1.2",

@@ -1,0 +1,25 @@
+qc:
+    active: True
+    style: ["UHF"]
+    calculations: ["SP"]
+    basis_sets:
+        - 3-21G
+xyz: "water.xyz"
+spin:
+    - "0 1"
+    - "1 2"
+    - "0 3"
+    - "1 4"
+    - "0 5"
+    - "1 6"
+    - "0 7"
+    - "1 8"
+    - "0 9"
+    - "1 10"
+    - "0 11"
+    # Its folder, spin_-112, could also be charge -11 and multiplicity 2
+    - "-1 12"
+    - "-1 2"
+    - "2 1"
+extra: Null
+jobscript: "basejob.sh"
