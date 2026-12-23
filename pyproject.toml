@@ -96,7 +96,7 @@ run = "wailord.cli:main"
 
 [tool.ruff]
 line-length = 80
-target-version = ['py311']
+target-version = "py311"
 select = [
     "NPY",
     "I",
@@ -121,8 +121,8 @@ test = [
 ]
 
 [tool.pdm.scripts]
-lint = "ruff"
-all = {composite = ["lint wailord/"]}
+lint = "ruff check wailord"
+all = {composite = ["lint"]}
 
 
 

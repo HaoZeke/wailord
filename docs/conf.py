@@ -29,7 +29,7 @@ import wailord  # noqa: F401 — package import for autodoc/apidoc
 
 # If your documentation needs a minimal Sphinx version, state it here.
 #
-needs_sphinx = "2.4"
+needs_sphinx = "7.1"
 
 # Add any Sphinx extension module names here, as strings. They can be
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom ones.
@@ -54,15 +54,17 @@ extensions = [
 html_baseurl = "https://wailord.xyz/"
 
 # MathJax Configuration
-mathjax_config = {
-    "extensions": ["tex2jax.js"],
-    "jax": ["input/TeX", "output/HTML-CSS"],
+mathjax3_config = {
+    "tex": {
+        "inlineMath": [["$", "$"], ["\\(", "\\)"]],
+        "displayMath": [["$$", "$$"], ["\\[", "\\]"]],
+    },
 }
 
 # API Doc settings
-apidoc_module_dir = "../"
+apidoc_module_dir = "../wailord"
 apidoc_output_dir = "source"
-apidoc_excluded_paths = ["tests"]
+apidoc_excluded_paths = ["tests", "_templates"]
 apidoc_separate_modules = True
 
 # Add any paths that contain templates here, relative to this directory.
