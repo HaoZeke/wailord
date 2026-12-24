@@ -1,38 +1,10 @@
 # -*- coding: utf-8 -*-
-"""ORCA output helpers for wailord experiment workflows.
+"""Read ORCA results from a Wailord experiment directory.
 
-Final single-point energy extraction prefers the chemparseplot grammar track
-(``chemparseplot.parse.grammar`` / ``chemparseplot.api.parse_orca_final_energy``)
-when available, and chemparseplot reads the energy surfaces, vibrations, spectra
-and populations. Experiment tables remain here for batch shell use. Prefer
-chemparseplot for new parse/plot call sites; prefer pychum for new input
-generation (see ``wailord.io.inp`` deprecation).
-
-Example:
-    See the tests for more
-
-        $ poetry run
-
-Some more details.
-
-Todo:
-    * Make grammar
-    * Make classes
-    * Test the experiments more
-    * Pass a list of experiments to ignore
-    * Test the ordering of variables
-    * Make classes for the order
-    * Handle split jobs
-    * Propagate exceptions instead of passing the buck with warnings
-    * Setup proper logging
-    * Scrape NIST Web book for spectra, properties https://webbook.nist.gov/cgi/cbook.cgi?ID=C71432&Mask=800#Electronic-Spec
-    * Document more things (e.g. SP -> Single point calculation a.k.a. energy
-      calculation)
-    * Return interesting things
-
-.. _Google Python Style Guide:
-   http://google.github.io/styleguide/pyguide.html
-
+Use :class:`orcaExp` to compare final energies, spectra and populations
+across the directory tree. The configured basis and method orders put
+familiar values first. Additional labels appear after them in alphabetical
+order, so a new basis set remains visible in every table.
 """
 
 import numpy as np
@@ -359,6 +331,19 @@ def getBA(dat, x, y, z, indi=[0, 1, 2]):
     return Q_(_angle_deg(v12, v13), "degrees")
 
 
+def _order_methods(frame, basis_order, theory_order):
+    """Use the preferred order without losing labels outside the supplied lists."""
+    for column, preferred in (("basis", basis_order), ("theory", theory_order)):
+        categories = None
+        if preferred is not None:
+            ordered = list(preferred)
+            extra = sorted(set(frame[column].dropna()).difference(ordered))
+            categories = ordered + extra
+        frame[column] = frame[column].astype(
+            CategoricalDtype(categories=categories, ordered=True)
+        )
+
+
 def genEBASet(
     rootdir,
     deci=3,
@@ -367,9 +352,12 @@ def genEBASet(
     order_basis=ORDERED_BASIS,
     order_theory=ORDERED_THEORY,
 ):
-    """Takes in a Path object, and typically returns bond angles and energies.
-    Optionally returns a TeX table or a full dataset with the filenames and
-    geometries. Depreciate this eventually."""
+    """Collect energies and the angle formed by the first three atoms.
+
+    Set ``full=True`` to retain the filenames and final coordinates or
+    ``latex=True`` for a LaTeX table. Unlisted methods and bases follow
+    the configured order alphabetically.
+    """
     outs = []
     # Sorted, because the rows of two spin states can have the same sort keys
     for root, dirs, files in sorted(os.walk(rootdir.resolve())):
@@ -377,10 +365,7 @@ def genEBASet(
             if "out" in filename and "slurm" not in filename:
                 outs.append(_parse_out(f"{root}/{filename}"))
     outdat = pd.DataFrame(data=outs)
-    basis_type = CategoricalDtype(categories=order_basis, ordered=True)
-    theory_type = CategoricalDtype(categories=order_theory, ordered=True)
-    outdat["basis"] = outdat["basis"].astype(basis_type)
-    outdat["theory"] = outdat["theory"].astype(theory_type)
+    _order_methods(outdat, order_basis, order_theory)
     # print(outdat.basis[0])
     # print(pd.DataFrame(outdat.fGeom[0]))
     outdat["angle"] = outdat.fGeom.apply(
@@ -442,31 +427,29 @@ def getRunInfo(runf):
 
 
 def calc_htst(product, reactant, transition_state, temperature):
-    """Calculates the HTST rate constant.
+    r"""Calculate harmonic transition state factors for two minima.
 
-    This is calculated as:
+    For each minimum :math:`m` the calculation uses positive vibrational
+    wavenumbers and the energy difference to the transition state.
 
     .. math::
-       k^{HTST}  = \frac{∏_{i=1 … N}𝜈ᵢ}{∏_{j=1 … N-1}𝜈ⱼ^‡}e^{\frac{-𝛥E}{k_BT}}
 
-    Where
-    * :math:`𝜈ᵢ` are the final/initial state vibrational frequencies and
-      :math:`𝜈ⱼ^‡` are the vibrational frequencies at the saddle point
-    * :math:`𝛥E` is the difference between the energy of the state and the
-      saddle point :math:`𝛥E=V_{saddle}-V_{other}`
+       k_m = v \frac{\prod_i \tilde{\nu}_{m,i}}
+                       {\prod_j \tilde{\nu}_{\mathrm{TS},j}}
+              \exp\left(-\frac{E_{\mathrm{TS}}-E_m}{k_\mathrm{B}T}\right)
 
-    It is important to note that the :math:`k_f` and :math:`k_b` are relative
-    measures and the rate constant is the ratio of the two. In some cases it
-    might be necessary to weigh the results by the magnitude of 'c'
+    The prefactor uses :math:`v = 1\,\mathrm{m/s}`. This common scale
+    cancels in the ratio of the two results. Check the speed convention
+    before interpreting either value as an absolute rate.
 
     Args:
-        product: Path or ``_OrcaRun`` for the product frequency job
-        reactant: Path or ``_OrcaRun`` for the reactant frequency job
-        transition_state: Path or ``_OrcaRun`` for the TS frequency job
-        temperature (`float`): Temperature in kelvin
+        product: Path or ``_OrcaRun`` for the product frequency job.
+        reactant: Path or ``_OrcaRun`` for the reactant frequency job.
+        transition_state: Path or ``_OrcaRun`` for the saddle point.
+        temperature: Positive, finite temperature in kelvin.
 
     Returns:
-        Forward and backward rate constants (pint quantities)
+        A pair of quantities, product first and reactant second.
     """
     def _run(x):
         return x if isinstance(x, _OrcaRun) else _OrcaRun(Path(x))
@@ -574,10 +557,7 @@ class orcaExp:
             runorc = _OrcaRun(runf).final_sp_e()
             edatl.append(runorc)
         fe = pd.DataFrame(edatl)
-        basis_type = CategoricalDtype(categories=self.order_basis, ordered=True)
-        theory_type = CategoricalDtype(categories=self.order_theory, ordered=True)
-        fe["basis"] = fe["basis"].astype(basis_type)
-        fe["theory"] = fe["theory"].astype(theory_type)
+        _order_methods(fe, self.order_basis, self.order_theory)
         fe.sort_values(
             by=["theory", "basis", "final_sp_energy"], ignore_index=True, inplace=True
         )
@@ -600,10 +580,7 @@ class orcaExp:
             vdatl.append(runorc)
         ve = pd.concat(vdatl, axis=0)
         ve = ve.drop_duplicates()
-        basis_type = CategoricalDtype(categories=self.order_basis, ordered=True)
-        theory_type = CategoricalDtype(categories=self.order_theory, ordered=True)
-        ve["basis"] = ve["basis"].astype(basis_type)
-        ve["theory"] = ve["theory"].astype(theory_type)
+        _order_methods(ve, self.order_basis, self.order_theory)
         ve.sort_values(by=["theory", "basis"], ignore_index=True, inplace=True)
         return ve
 
@@ -624,10 +601,7 @@ class orcaExp:
             vdatl.append(runorc)
         ve = pd.concat(vdatl, axis=0)
         ve = ve.drop_duplicates()
-        basis_type = CategoricalDtype(categories=self.order_basis, ordered=True)
-        theory_type = CategoricalDtype(categories=self.order_theory, ordered=True)
-        ve["basis"] = ve["basis"].astype(basis_type)
-        ve["theory"] = ve["theory"].astype(theory_type)
+        _order_methods(ve, self.order_basis, self.order_theory)
         ve.sort_values(by=["theory", "basis"], ignore_index=True, inplace=True)
         return ve
 
@@ -648,10 +622,7 @@ class orcaExp:
             vdatl.append(runorc)
         ve = pd.concat(vdatl, axis=0)
         ve = ve.drop_duplicates()
-        basis_type = CategoricalDtype(categories=self.order_basis, ordered=True)
-        theory_type = CategoricalDtype(categories=self.order_theory, ordered=True)
-        ve["basis"] = ve["basis"].astype(basis_type)
-        ve["theory"] = ve["theory"].astype(theory_type)
+        _order_methods(ve, self.order_basis, self.order_theory)
         ve.sort_values(by=["theory", "basis"], ignore_index=True, inplace=True)
         return ve
 
@@ -677,10 +648,7 @@ class orcaExp:
             edatl.append(runsurf)
         edat = pd.concat(edatl, axis=0)
         edat = edat.drop_duplicates()
-        basis_type = CategoricalDtype(categories=self.order_basis, ordered=True)
-        theory_type = CategoricalDtype(categories=self.order_theory, ordered=True)
-        edat["basis"] = edat["basis"].astype(basis_type)
-        edat["theory"] = edat["theory"].astype(theory_type)
+        _order_methods(edat, self.order_basis, self.order_theory)
         edat.sort_values(
             by=["theory", "basis", "bond_length"], ignore_index=True, inplace=True
         )
@@ -708,10 +676,7 @@ class orcaExp:
             popdatl.append(runsurf)
         popdat = pd.concat(popdatl, axis=0)
         popdat = popdat.drop_duplicates()
-        basis_type = CategoricalDtype(categories=self.order_basis, ordered=True)
-        theory_type = CategoricalDtype(categories=self.order_theory, ordered=True)
-        popdat["basis"] = popdat["basis"].astype(basis_type)
-        popdat["theory"] = popdat["theory"].astype(theory_type)
+        _order_methods(popdat, self.order_basis, self.order_theory)
         popdat.sort_values(by=["theory", "basis"], ignore_index=True, inplace=True)
         return popdat
 

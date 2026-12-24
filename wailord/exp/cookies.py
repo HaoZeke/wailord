@@ -28,8 +28,8 @@ def gen_base(filen=None, /, template="basicExperiment", *, absolute=False):
                 raise ValueError(f"missing {field}")
             config[field] = safe_segment(str(config[field]), field)
         if not absolute:
-            config["orca_yml"] = str(Path(config["orca_yml"]).resolve())
-            config["inp_xyz"] = str(Path(config["inp_xyz"]).resolve())
+            config["orca_yml"] = str(Path(config["orca_yml"]).expanduser().resolve())
+            config["inp_xyz"] = str(Path(config["inp_xyz"]).expanduser().resolve())
 
         cookiecutter(
             template,

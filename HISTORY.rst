@@ -1,3 +1,13 @@
+Unreleased
+----------
+
+* Keep basis names such as ``def2-SVP`` intact in ORCA input files and use
+  the configured charge and multiplicity when a folder is ambiguous.
+* Keep basis and method names in result tables when a calculation uses
+  a label outside the preferred sort order.
+* Check the two-basis example in the manual against the generated files.
+  The example needs neither ORCA nor a batch scheduler.
+
 0.3.0 (2026-12-23)
 ------------------
 
