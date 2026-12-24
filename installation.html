@@ -48,8 +48,25 @@
   }
 </script>
 <!-- Antics analytics -->
-<script defer src="https://antics-api.turtletech.us/antics.js"></script>
+<script defer src="https://antics-api.turtletech.us/antics.js" data-token="ab18a2348dc94c0b81d0b606b8c51234" data-errors="true"></script>
 <script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var t=e.target;if(!t||typeof t.closest!=='function')return;var a=t.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
+<script defer src="https://snapper.turtletech.us/sembr.js" data-sembr-engine="wasm"></script>
+<style>
+.manual-services{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;padding:1rem 0;max-width:100%;box-sizing:border-box}
+.manual-services a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+.manual-services img{max-width:100%;height:auto}
+html:not([data-sembr]) .manual-services .sembr-toggle{display:none}
+.manual-services button.sembr-toggle{min-height:44px;white-space:normal;color:inherit}
+.manual-services :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.manual-services .service-provider{font-size:.9em;text-decoration:underline}
+@media(max-width:44rem){
+  article,main,.document,.navigation-next,.navigation-prev,.rgdesc-hero span,.rgdesc-btn{min-width:0;overflow-wrap:anywhere}
+  :is(article,main,.document) :is(code,.literal,.sig,.sig-param,.pre):not(pre *){white-space:normal;overflow-wrap:anywhere}
+  .navigation-next,.navigation-prev,.navigation-title,.navigation-prev span,.navigation-next span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  :is(article,main,.document) pre{max-width:100%;overflow-x:auto}
+  :is(article,main,.document) table{display:block;max-width:100%;overflow-x:auto}
+}
+</style>
 
   </head>
 <body class="sepia">
@@ -235,8 +252,23 @@ uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> <
   
   <a href="_sources/installation.rst.txt" rel="nofollow">Page source</a>
 </footer>
-<div style="text-align:center;padding:0.75rem 0 1.25rem;font-size:0.85em;opacity:0.85;">
-  <span>Analytics by <a href="https://antics.turtletech.us/" target="_blank" rel="noopener noreferrer">Antics</a> provided by <a href="https://turtletech.us/" target="_blank" rel="noopener noreferrer">TurtleTech ehf</a></span>
+<div class="manual-services" role="group" aria-label="Reading, citations and statistics">
+  <a href="https://antics.turtletech.us/share/8f7f2747-e493-4d7a-8d80-51d1783ff1a2">
+    <img src="_static/badges/antics-badge.svg" alt="Stats by Antics" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <a href="https://scimap.rgoswami.me/reports/wailord#adoption">
+    <img src="_static/badges/meerkat-badge.svg" alt="Tracked with Meerkat" width="188" height="36" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <a href="https://scimap.rgoswami.me/reports/wailord#citation">
+    <img src="_static/badges/ookcite-badge.svg" alt="Cite with OokCite" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <a href="https://snapper.turtletech.us/community/">
+    <img src="_static/badges/snapper-badge.svg" alt="Read with Snapper" width="172" height="36" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <button type="button" class="sembr-toggle" aria-pressed="false">
+    One sentence per line <span class="sembr-state">off</span>
+  </button>
+  <a class="service-provider" href="https://turtletech.us/">TurtleTech ehf</a>
 </div>
 
   </body>
