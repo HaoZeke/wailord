@@ -2,12 +2,12 @@
 Credits
 =======
 
-Development Lead
-----------------
 
-* Rohit Goswami <rog32@hi.is>
+Development lead
+================
 
-Contributors
-------------
+Rohit Goswami <rog32@hi.is>
 
-None yet. Why not be the first?
+See the `contributor
+list <https://github.com/HaoZeke/wailord/graphs/contributors>`__ for the
+people who have worked on Wailord.

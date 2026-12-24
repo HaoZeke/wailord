@@ -1,128 +1,59 @@
-.. highlight:: shell
-
-============
-Contributing
-============
-
-Contributions are welcome, and they are greatly appreciated! Every little bit
-helps, and credit will always be given.
-
-You can contribute in many ways:
-
-Types of Contributions
-----------------------
-
-Report Bugs
-~~~~~~~~~~~
-
-Report bugs at https://github.com/HaoZeke/wailord/issues.
-
-If you are reporting a bug, please include:
-
-* Your operating system name and version.
-* Any details about your local setup that might be helpful in troubleshooting.
-* Detailed steps to reproduce the bug.
-
-Fix Bugs
-~~~~~~~~
-
-Look through the GitHub issues for bugs. Anything tagged with "bug" and "help
-wanted" is open to whoever wants to implement it.
-
-Implement Features
-~~~~~~~~~~~~~~~~~~
-
-Look through the GitHub issues for features. Anything tagged with "enhancement"
-and "help wanted" is open to whoever wants to implement it.
-
-Write Documentation
-~~~~~~~~~~~~~~~~~~~
-
-Wailord could always use more documentation, whether as part of the
-official Wailord docs, in docstrings, or even on the web in blog posts,
-articles, and such.
-
-Submit Feedback
-~~~~~~~~~~~~~~~
-
-The best way to send feedback is to file an issue at https://github.com/HaoZeke/wailord/issues.
-
-If you are proposing a feature:
-
-* Explain in detail how it would work.
-* Keep the scope as narrow as possible, to make it easier to implement.
-* Remember that this is a volunteer-driven project, and that contributions
-  are welcome :)
-
-Get Started!
-------------
-
-Ready to contribute? Here's how to set up `wailord` for local development.
-
-1. Fork the `wailord` repo on GitHub.
-2. Clone your fork locally::
-
-    $ git clone git@github.com:your_name_here/wailord.git
-
-3. Install your local copy into a virtualenv. Assuming you have virtualenvwrapper installed, this is how you set up your fork for local development::
-
-    $ mkvirtualenv wailord
-    $ cd wailord/
-    $ python setup.py develop
-
-4. Create a branch for local development::
-
-    $ git checkout -b name-of-your-bugfix-or-feature
-
-   Now you can make your changes locally.
-
-5. When you're done making changes, check that your changes pass flake8 and the
-   tests, including testing other Python versions with tox::
-
-    $ flake8 wailord tests
-    $ python setup.py test or pytest
-    $ tox
-
-   To get flake8 and tox, just pip install them into your virtualenv.
-
-6. Commit your changes and push your branch to GitHub::
-
-    $ git add .
-    $ git commit -m "Your detailed description of your changes."
-    $ git push origin name-of-your-bugfix-or-feature
-
-7. Submit a pull request through the GitHub website.
-
-Pull Request Guidelines
------------------------
-
-Before you submit a pull request, check that it meets these guidelines:
-
-1. The pull request should include tests.
-2. If the pull request adds functionality, the docs should be updated. Put
-   your new functionality into a function with a docstring, and add the
-   feature to the list in README.rst.
-3. The pull request should work for Python 3.5, 3.6, 3.7 and 3.8, and for PyPy. Check the status of the PR
-   and make sure that the tests pass for all supported Python versions.
-
-Tips
-----
-
-To run a subset of tests::
-
-$ pytest tests.test_wailord
+=======================
+Contributing to Wailord
+=======================
 
 
-Deploying
----------
+Report a problem
+================
 
-A reminder for the maintainers on how to deploy.
-Make sure all your changes are committed (including an entry in HISTORY.rst).
-Then run::
+Include the Wailord and Python versions, the operating system, the smallest
+input that reproduces the problem and the result you expected. For a reader
+bug, include the ORCA version and the lines that identify the method, state,
+geometry and reported quantity. Remove private paths and unpublished data
+before posting a `report <https://github.com/HaoZeke/wailord/issues>`__.
 
-$ bump2version patch # possible: major / minor / patch
-$ git push
-$ git push --tags
+Run the tests
+=============
 
-Github Actions will then deploy to TestPyPI if tests pass.
-Finally, tagged versions are deployed to PyPI.
+Use `uv <https://docs.astral.sh/uv/>`__ from a checkout. The test workflow
+runs on Python 3.11 and 3.12. Use the same version for installation and
+testing.
+
+.. code:: bash
+
+   uv sync --locked --python 3.12 --extra test --extra docs
+   uv run --no-sync pytest -v
+
+For a generator change, add a small XYZ file, calculation settings and
+assertions on the generated inputs under ``tests/io/orca/inpgen``. Keep the
+test independent of schedulers and external calculations. For a reader change,
+compare a value and its units with the source output. The example in
+``tests/io/orca/test_water_example.py`` reads two different charge states.
+
+Edit the manual
+===============
+
+Edit the Org files under ``docs/orgmode``. The four package documents
+``readme.org``, ``history.org``, ``contributing.org`` and ``authors.org``
+export to the corresponding uppercase files at the repository root. Other
+pages export to ``docs/``. Link between chapters with an Org file link. Sphinx
+takes the example code from ``docs/examples/``.
+
+.. code:: bash
+
+   uv run --script docs/export.py
+   uv run --script docs/export.py --check
+   uv run --no-sync sphinx-build -b html -W --keep-going docs genDocs
+
+Open ``genDocs/index.html``. Check both the links and the results in the
+examples. Commit the Org files and their generated reStructuredText together.
+The documentation job checks the exports before it builds the site. The
+package metadata takes the long description from ``README.rst``.
+
+Prepare a release
+=================
+
+Add the release heading and date in ``docs/orgmode/history.org`` and export
+the package documents. Run ``scripts/set-version.sh X.Y.Z`` with the same
+version and inspect the manifest and lockfile changes. The release workflow
+checks the tag against both manifests before publishing to PyPI.
