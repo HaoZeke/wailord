@@ -8,6 +8,9 @@
 {% endblock %}
 
 {% block footer %}
+{% if pagename in org_pages %}
+<p style="text-align:center"><a href="https://github.com/HaoZeke/wailord/blob/main/docs/orgmode/{{ pagename }}.org">View the Org source</a></p>
+{% endif %}
 {{ super() }}
 <div style="text-align:center;padding:0.75rem 0 1.25rem;font-size:0.85em;opacity:0.85;">
   <span>Analytics by <a href="https://antics.turtletech.us/" target="_blank" rel="noopener noreferrer">Antics</a> provided by <a href="https://turtletech.us/" target="_blank" rel="noopener noreferrer">TurtleTech ehf</a></span>

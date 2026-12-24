@@ -20,6 +20,7 @@
 import os
 import sys
 from importlib.metadata import PackageNotFoundError, version as pkg_version
+from pathlib import Path
 
 sys.path.insert(0, os.path.abspath(".."))
 
@@ -52,6 +53,9 @@ extensions = [
 
 # Sitemap Config
 html_baseurl = "https://wailord.xyz/"
+html_context = {
+    "org_pages": sorted(p.stem for p in Path(__file__).with_name("orgmode").glob("*.org")),
+}
 
 # MathJax Configuration
 mathjax3_config = {
