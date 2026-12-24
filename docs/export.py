@@ -6,9 +6,9 @@
 
 import argparse
 import difflib
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 import pypandoc
 
@@ -39,11 +39,17 @@ def render(org: Path) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Report stale exports without writing")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Report stale exports without writing",
+    )
     args = parser.parse_args()
     changed = False
     sources = sorted(SOURCE.glob("*.org"))
-    missing = (PACKAGE | {"index", "installation", "usage", "results"}) - {p.stem for p in sources}
+    missing = (PACKAGE | {"index", "installation", "usage", "results"}) - {
+        p.stem for p in sources
+    }
     if missing:
         parser.error("Missing sources: " + ", ".join(sorted(missing)))
     for org in sources:
@@ -57,10 +63,14 @@ def main() -> int:
             continue
         changed = True
         if args.check:
-            sys.stderr.writelines(difflib.unified_diff(
-                current.splitlines(keepends=True), rendered.splitlines(keepends=True),
-                fromfile=target.name, tofile=org.name,
-            ))
+            sys.stderr.writelines(
+                difflib.unified_diff(
+                    current.splitlines(keepends=True),
+                    rendered.splitlines(keepends=True),
+                    fromfile=target.name,
+                    tofile=org.name,
+                )
+            )
         else:
             target.write_text(rendered, encoding="utf-8", newline="\n")
             print(f"{org.name} -> {target.relative_to(DOCS.parent)}")
