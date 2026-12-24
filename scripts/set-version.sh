@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Writes a release version into every file that states it. HISTORY.rst needs a
-# section for the version first.
+# The exported history must contain the heading from docs/orgmode/history.org.
 set -euo pipefail
 
 version=${1:?usage: scripts/set-version.sh X.Y.Z}
@@ -10,9 +9,10 @@ version=${version#v}
   exit 1
 }
 cd "$(dirname "$0")/.."
+uv run --script docs/export.py --check
 
 grep -qE "^${version//./\\.} \([0-9]{4}-[0-9]{2}-[0-9]{2}\)$" HISTORY.rst || {
-  echo "HISTORY.rst has no section for $version" >&2
+  echo "Add $version to docs/orgmode/history.org and run uv run --script docs/export.py" >&2
   exit 1
 }
 

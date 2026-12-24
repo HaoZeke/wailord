@@ -1,12 +1,17 @@
+==============
 Wailord manual
 ==============
+
 
 Prepare a set of ORCA calculations from one geometry or a directory of XYZ
 files. Wailord writes an input and a copy of your job template for each
 combination of method, charge, multiplicity, calculation and basis set.
 
-Start with :doc:`installation`, then :doc:`generate two inputs for hydrogen
-<usage>`. The example checks both files before you submit a calculation.
+:doc:`Install Wailord <installation>` and
+:doc:`generate two inputs for hydrogen <usage>`. Then
+:doc:`read the energies of 14 water calculations <results>` from the sample
+outputs. You can work through both examples without running ORCA or submitting
+a job.
 
 .. toctree::
    :maxdepth: 2
@@ -14,6 +19,7 @@ Start with :doc:`installation`, then :doc:`generate two inputs for hydrogen
 
    installation
    usage
+   results
    source/modules
 
 .. toctree::

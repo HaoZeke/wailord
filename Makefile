@@ -1,4 +1,4 @@
-.PHONY: clean clean-test clean-pyc clean-build docs help
+.PHONY: clean clean-test clean-pyc clean-build docs docs-html servedocs help
 .DEFAULT_GOAL := help
 
 define BROWSER_PYSCRIPT
@@ -62,16 +62,15 @@ coverage: ## check code coverage quickly with the default Python
 	coverage html
 	$(BROWSER) htmlcov/index.html
 
-docs: ## generate Sphinx HTML documentation, including API docs
-	rm -f docs/wailord.rst
-	rm -f docs/modules.rst
-	sphinx-apidoc -o docs/ wailord
-	$(MAKE) -C docs clean
-	$(MAKE) -C docs html
-	$(BROWSER) docs/_build/html/index.html
+docs-html: ## export the Org manual and build the HTML and API reference
+	uv run --script docs/export.py
+	uv run --locked --extra docs --extra test sphinx-build -b html -W --keep-going docs genDocs
 
-servedocs: docs ## compile the docs watching for changes
-	watchmedo shell-command -p '*.rst' -c '$(MAKE) -C docs html' -R -D .
+docs: docs-html ## open the local manual
+	$(BROWSER) genDocs/index.html
+
+servedocs: docs ## rebuild when a manual page or example changes
+	watchmedo shell-command -p '*.org;*.py' -c '$(MAKE) docs-html' -R -D docs
 
 release: dist ## package and upload a release
 	twine upload dist/*

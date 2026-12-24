@@ -1,0 +1,33 @@
+#+title: Wailord manual
+#+options: toc:nil num:nil
+
+Prepare a set of ORCA calculations from one geometry or a directory of XYZ
+files. Wailord writes an input and a copy of your job template for each
+combination of method, charge, multiplicity, calculation and basis set.
+
+[[file:installation.org][Install Wailord]] and [[file:usage.org][generate two inputs for hydrogen]].
+Then [[file:results.org][read the energies of 14 water calculations]] from the sample outputs.
+You can work through both examples without running ORCA or submitting a job.
+
+#+begin_export rst
+.. toctree::
+   :maxdepth: 2
+   :caption: Using Wailord
+
+   installation
+   usage
+   results
+   source/modules
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Project
+
+   readme
+   history
+   contributing
+   authors
+
+Use the :ref:`modindex` to find a module, the :ref:`genindex` for a symbol
+or :ref:`search` to search the manual.
+#+end_export

@@ -24,6 +24,10 @@ example in an empty directory. It writes one input for 3-21G and one for
 no jobs. Review `harness.sh` before running it, since it invokes qsub when
 available and Bash otherwise.
 
+[Read the energy of each state](https://wailord.xyz/results) from the water
+outputs in the checkout. The table has 14 states. Compare the two singlet
+rows by charge and keep the units with the energies.
+
 ## Public API & Extras
 
 - `wailord.cli`: CLI entry point (`run`).
