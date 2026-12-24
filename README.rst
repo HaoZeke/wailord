@@ -26,31 +26,33 @@ Wailord
      :alt: Updates
 
 
-Wailord is a python library to interact with ORCA_
+Wailord writes ORCA_ inputs and job scripts for a set of calculations.
+The `first example <https://wailord.xyz/usage>`_ varies the basis set of a
+hydrogen molecule and checks the charge, multiplicity and method in both
+files. It runs without ORCA or a scheduler.
 
+.. code-block:: sh
 
-* Free software: GNU General Public License v3
-* Documentation: https://wailord.xyz
+   python -m pip install wailord
 
-Being written up. Till then feel free to use the ZenodoDOI_.
-
+Read the `installation guide <https://wailord.xyz/installation>`_ for the
+optional readers and the `manual <https://wailord.xyz/>`_ for the API.
+Cite the software through ZenodoDOI_. Wailord is distributed under the GNU
+General Public License v3.
 
 Features
 --------
 
-* Part of the **rgpkgs** suite: depends on ``rgpycrumbs`` (config/pins/ensure_import)
-  and ``chemparseplot`` (units + parse). Suite config is shared
-  (``~/.config/rgpkgs/config.toml``, project ``rgpkgs.toml``). See ``wailord.suite``.
-  Parse/plot is chemparseplot; single-run inputs are pychum; wailord is multi-job only.
+* Generate a directory tree from XYZ files, a YAML calculation matrix and
+  a job template. Each calculation has its own input file.
+* Check the generated scripts before submission. The harness uses
+  ``qsub`` when available and falls back to Bash.
+* Read completed calculations with `chemparseplot <https://chemparseplot.rgoswami.me/>`_.
+  For a single input, use `pychum <https://pychum.rgoswami.me/>`_.
 
-* Integrates with SLURM in a manner of speaking
-* Generic helpers for building arbitrary input files
-* Generates data-frames for all supported runs
-
-Limitations
------------
-
-* By choice, the split-job syntax has not been included
+Wailord shares the ``rgpkgs`` configuration through ``rgpycrumbs``. See
+``wailord.suite`` for the package settings. Each ORCA calculation has a
+separate input. Split-job syntax is unsupported.
 
 Credits
 -------

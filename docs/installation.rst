@@ -1,51 +1,46 @@
-.. highlight:: shell
+Install Wailord
+===============
 
-============
-Installation
-============
+Use Python 3.11 or newer. The :doc:`two-basis example <usage>` writes
+input files, so you can check the installation before setting up ORCA
+or a scheduler.
 
+Install from PyPI
+-----------------
 
-Stable release
---------------
+On Linux or macOS, create an isolated environment and activate it.
 
-To install Wailord, run this command in your terminal:
+.. code-block:: sh
 
-.. code-block:: console
+   python3 -m venv .venv
+   . .venv/bin/activate
+   python -m pip install wailord
+   python -c "from importlib.metadata import version; print(version('wailord'))"
 
-    $ pip install wailord
+On Windows, activate the environment with ``.venv\\Scripts\\Activate.ps1``
+in PowerShell. Use the same interpreter for installation and for the example.
+If the import fails, compare ``python -m pip show wailord`` with
+``python -c "import sys; print(sys.executable)"``.
 
-This is the preferred method to install Wailord, as it will always install the most recent stable release.
+Choose optional tools
+---------------------
 
-If you don't have `pip`_ installed, this `Python installation guide`_ can guide
-you through the process.
+* ``python -m pip install 'wailord[grammar]'`` adds the grammar readers.
+* ``python -m pip install 'wailord[pychum]'`` adds single-input generation.
+* ``python -m pip install 'wailord[suite]'`` installs both sets of tools.
 
-.. _pip: https://pip.pypa.io
-.. _Python installation guide: http://docs.python-guide.org/en/latest/starting/installation/
+Install the checkout
+--------------------
 
+To work on the package or run its tests, install
+`uv <https://docs.astral.sh/uv/>`_ and use the locked dependencies.
 
-From sources
-------------
+.. code-block:: sh
 
-The sources for Wailord can be downloaded from the `Github repo`_.
+   git clone https://github.com/HaoZeke/wailord.git
+   cd wailord
+   uv sync --locked --extra test --extra docs
+   uv run --no-sync pytest -v
+   uv run --no-sync sphinx-build -b html -W --keep-going docs genDocs
 
-You can either clone the public repository:
-
-.. code-block:: console
-
-    $ git clone git://github.com/HaoZeke/wailord
-
-Or download the `tarball`_:
-
-.. code-block:: console
-
-    $ curl -OJL https://github.com/HaoZeke/wailord/tarball/master
-
-Once you have a copy of the source, you can install it with:
-
-.. code-block:: console
-
-    $ pip install .
-
-
-.. _Github repo: https://github.com/HaoZeke/wailord
-.. _tarball: https://github.com/HaoZeke/wailord/tarball/master
+Start at ``genDocs/index.html`` to read the local manual.

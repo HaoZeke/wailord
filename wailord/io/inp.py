@@ -168,14 +168,15 @@ class inpGenerator:
         outtmp = []
         tmp = list(map(int, between.split()))
         thiskey = use_types[f"{thistype}"]
+        if not self.xyz:
+            raise SyntaxError("No XYZ file is loaded for atom comments")
+        symbols = waio.xyz.atom_symbols(self.xyz[-1])
         for i in tmp:
-            try:
-                symbols = waio.xyz.atom_symbols(self.xyz[-1])
-                outtmp.append(f"{symbols[i]}{i}")
-            except:
+            if i < 0 or i >= len(symbols):
                 raise SyntaxError(
                     "Trying to use an atom which does not exist, check indices"
                 )
+            outtmp.append(f"{symbols[i]}{i}")
         gencom = "--".join(outtmp)
         return f"{thiskey} {usage} {gencom}"
 
@@ -226,26 +227,33 @@ class inpGenerator:
         pass
 
     def parse_blocks(self, blocks):
-        """Generic Block Handler
+        """Render the configured blocks as a single ORCA input string.
 
-        Consider the following:
-        blocks:
-            - method:
-                  - Z_Tol: "1e-14"
-                  - SpecialGridAtoms: "28, 29, 27"
-                  - SpecialGridIntacc: "8, 8, 8"
+        The following YAML sets a tolerance and a grid for three atoms.
 
-        Which is to be mapped to:
-        %method
-          Z_Tol 1e-14
-          SpecialGridAtoms 28, 29, 27
-          SpecialGridIntacc 8, 8, 8
-        end
+        .. code-block:: yaml
+
+           blocks:
+             - method:
+                 - Z_Tol: "1e-14"
+                 - SpecialGridAtoms: "28, 29, 27"
+                 - SpecialGridIntacc: "8, 8, 8"
+
+        The entries retain their order in the output.
+
+        .. code-block:: text
+
+           %method
+             Z_Tol 1e-14
+             SpecialGridAtoms 28, 29, 27
+             SpecialGridIntacc 8, 8, 8
+           end
 
         Args:
-            None
+            blocks: A sequence of mappings from block names to keyword lists.
+
         Returns:
-            blocks (`list` of `str`): The blocks to be rendered
+            A string with one section per block.
         """
         blines = []
         for bname in blocks:
@@ -329,10 +337,16 @@ class inpGenerator:
             raise TypeError("Currently only supports xyz")
         atype, anum, axis, name = itemgetter("atype", "anum", "axis", "name")(thing)
         xyztmp = self.xyzlines[-1].split("\n")
+        if anum < 0 or anum >= len(xyztmp):
+            raise TypeError(f"atom index {anum} is outside the coordinate block")
         aline = xyztmp[anum].split()
-        if aline[0] == atype:
-            aline[AXIS_PROXY[axis]] = f"{{{name}}}".ljust(15, " ")
-            xyztmp[anum] = "    ".join(aline)
+        if not aline or aline[0] != atype:
+            found = aline[0] if aline else "blank line"
+            raise TypeError(f"Expected {atype} at index {anum}, found {found}")
+        if axis not in AXIS_PROXY:
+            raise TypeError(f"axis must be one of x, y, z, got {axis}")
+        aline[AXIS_PROXY[axis]] = f"{{{name}}}".ljust(15, " ")
+        xyztmp[anum] = "    ".join(aline)
         # print("\n".join(xyztmp))
         xyzblock = "\n".join(xyztmp)
         comment = f"# {axis}-axis of {atype}{anum}"
@@ -361,7 +375,7 @@ class inpGenerator:
         dest = wau.ensure_output_file(self._root(), harness_rel)
         with wau.open_text_nofollow(dest, "w") as op:
             op.write("#!/usr/bin/env bash\n")
-            op.write("export cur_file=$(realpath $0) \n")
+            op.write('cur_file=$(realpath "$0")\n')
             op.write('export cur_dir=$(dirname "${cur_file}")\n')
 
             # Define the job command based on the availability of qsub
@@ -378,7 +392,7 @@ class inpGenerator:
                 cd_target = "./" if folder == "." else "./" + folder
                 op.write(f"cd {shlex.quote(cd_target)}\n")
                 op.write(f"${{job_command}} {shlex.quote('./' + rel.name)}\n")
-                op.write("cd $cur_dir\n")
+                op.write('cd "$cur_dir"\n')
                 op.write("\n")
                 if slow is True and num % 10 == 0:
                     op.write('echo "Slowing down!"\n')
@@ -447,19 +461,25 @@ class inpGenerator:
             wau.safe_segment(bas, "basis set")
             out = path / bas
             wau.ensure_output_dir(self._root(), out)
-            self.geninp(out)
+            self.geninp(out, basis=str(base))
         pass
 
-    def geninp(self, path):
-        """Uses the path to generate details for an input file"""
-        tmpstr = str(path).split("/")
-        charge, mult = self.spin_dirs()[tmpstr[-3]]
+    def geninp(self, path, basis=None):
+        """Write the input with the configured basis, charge and multiplicity.
+
+        The directory spelling encodes plus and star as P and 8. The
+        corresponding characters in a name such as def2-SVP are literal.
+        """
+        parts = Path(path).parts
+        if basis is None:
+            basis = parts[-1].replace("P", "+").replace("8", "*")
+        charge, mult = self.spin_dirs()[parts[-3]]
         tmpconf = {
             # Reverse the function call order
-            "basis": tmpstr[-1].replace("P", "+").replace("8", "*"),
-            "calc": tmpstr[-2],
+            "basis": basis,
+            "calc": parts[-2],
             "spin": f"{charge} {mult}",
-            "style": tmpstr[-4].replace("_", " "),
+            "style": parts[-4].replace("_", " "),
             "name": path / "orca.inp",
             "unrestricted": False,
         }
@@ -551,7 +571,7 @@ class simpleInput:
         return
 
     def __repr__(self):
-        return f"!{contents}"
+        return f"!{self.contents}"
 
 
 class blockInput:
@@ -564,8 +584,8 @@ class blockInput:
 
     def __repr__(self):
         string = f"""
-        %block {keyword}
-            {lines}
+        %block {self.keyword}
+            {self.lines}
         end
         """
         return textwrap.dedent(string)
@@ -581,8 +601,8 @@ class coordBlock:
 
     def __repr__(self):
         string = f"""
-        *block {keyword}
-            {lines}
+        *block {self.keyword}
+            {self.lines}
         *
         """
         return textwrap.dedent(string)

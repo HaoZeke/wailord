@@ -12,6 +12,37 @@ class MissingVariableError(KeyError):
     """Raised when a DotDict key or attribute is missing."""
 
 
+def encode_spin(spin: str) -> str:
+    """Folder name for an ORCA charge/multiplicity line.
+
+    Single digits stay ``spin_01`` so existing trees keep their paths.
+    Multi-digit parts keep a separator (``10 2`` -> ``spin_10_2``).
+    """
+    parts = str(spin).split()
+    if (
+        len(parts) == 2
+        and len(parts[0]) == 1
+        and len(parts[1]) == 1
+        and parts[0].isdigit()
+        and parts[1].isdigit()
+    ):
+        return f"spin_{parts[0]}{parts[1]}"
+    if len(parts) >= 2:
+        return "spin_" + "_".join(parts)
+    compact = str(spin).replace(" ", "")
+    return f"spin_{compact}"
+
+
+def decode_spin_line(folder_name: str) -> str:
+    """Inverse of :func:`encode_spin` for the ORCA ``* xyz`` charge line."""
+    raw = str(folder_name).removeprefix("spin_")
+    if "_" in raw:
+        return " ".join(piece for piece in raw.split("_") if piece != "")
+    if len(raw) >= 2 and raw[0].isdigit():
+        return f"{raw[0]} {raw[1:]}"
+    return raw
+
+
 def get_project_root() -> Path:
     """
     A helper to obtain the project root path
@@ -138,7 +169,7 @@ def repkey(fname, repobj):
     assert len(repobj["prev"]) == len(
         repobj["to"]
     ), "The replacement dictionary must contain as many targets as values"
-    with open(fname, "r") as f:
+    with open(fname, "r", encoding="utf-8") as f:
         fInp = f.read()
     for prev, nxt in zip(repobj["prev"], repobj["to"]):
         if not isinstance(nxt, str) or "\n" in nxt or "\r" in nxt or "\x00" in nxt:
@@ -175,7 +206,7 @@ class DotDict(dict):
 
     def __getattr__(self, key):
         if key.startswith("__") and key.endswith("__"):
-            return super().__getattr__(key)
+            raise AttributeError(key)
         return self.__getitem__(key)
 
     def __setattr__(self, key, value):
