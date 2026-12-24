@@ -13,6 +13,7 @@ XYZ coordinate text for ``* xyz`` blocks comes from ``wailord.io.xyz``
 """
 import wailord.io as waio
 import wailord._utils as wau
+from wailord.io.spin import configured_state, directory_name
 
 import os
 import shlex
@@ -416,11 +417,23 @@ class inpGenerator:
         self.genharness(basename)
         pass
 
-    def gendir_qcspin(self, path):
-        """Generates the style folders"""
+    def spin_dirs(self):
+        """Maps the spin folders to the configured (charge, multiplicity)"""
+        dirs = {}
         for sp in self.spin:
             wau.safe_segment(str(sp), "spin")
-            spin_dir = wau.encode_spin(str(sp))
+            state = configured_state(sp)
+            spin_dir = directory_name(*state)
+            if dirs.setdefault(spin_dir, state) != state:
+                raise ValueError(
+                    f"spins {dirs[spin_dir]} and {state} share the folder "
+                    f"{spin_dir}; use one experiment for each"
+                )
+        return dirs
+
+    def gendir_qcspin(self, path):
+        """Generates the spin folders"""
+        for spin_dir in self.spin_dirs():
             wau.safe_segment(spin_dir, "spin")
             self.gendir_qccalc(path / spin_dir)
         pass
@@ -445,20 +458,20 @@ class inpGenerator:
         pass
 
     def geninp(self, path, basis=None):
-        """Uses the path to generate details for an input file.
+        """Write the input with the configured basis, charge and multiplicity.
 
-        ``basis`` is the YAML name. Decoding ``+``/``*`` back out of the
-        directory would also rewrite letters that were never encoded
-        (``def2-SVP`` became ``def2-SV+``).
+        The directory spelling encodes plus and star as P and 8. The
+        corresponding characters in a name such as def2-SVP are literal.
         """
         parts = Path(path).parts
         if basis is None:
             basis = parts[-1].replace("P", "+").replace("8", "*")
+        charge, mult = self.spin_dirs()[parts[-3]]
         tmpconf = {
             # Reverse the function call order
             "basis": basis,
             "calc": parts[-2],
-            "spin": wau.decode_spin_line(parts[-3]),
+            "spin": f"{charge} {mult}",
             "style": parts[-4].replace("_", " "),
             "name": path / "orca.inp",
             "unrestricted": False,

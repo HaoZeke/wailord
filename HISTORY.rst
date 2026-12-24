@@ -1,3 +1,34 @@
+0.3.0 (2026-12-23)
+------------------
+
+* Read runs of every charge and multiplicity. ``genEBASet`` raised
+  ``NotImplementedError`` for every folder but ``spin_01`` and ``spin_03``. The state
+  comes from the coordinate line that ORCA repeats in its output, the folder has to
+  name the same state, and the tables have a new column ``charge``.
+* Write the configured charge and multiplicity to the inputs. The spin ``"-1 2"``
+  became ``*xyz - 1 2`` and ``"1 10"`` became ``*xyz 1 1 0``. Two states that share a
+  folder, such as ``"1 12"`` and ``"11 2"``, are refused.
+* Read energy surfaces with chemparseplot only. The expressions that stood in for it
+  are gone: they were needed because the library was asked for ``SCF Energy`` instead
+  of the ``SCF energy`` that ORCA prints. Relaxed scans and the surfaces of MP2,
+  AUTOCI and MRCC can be read, always in the units of the output.
+* Raise ``ValueError`` for a surface that is cut off, printed twice, or a function of
+  two coordinates, and for one without the requested ``npoints``, which
+  ``mult_energy_surface`` ignored.
+* Read vibrations, IR spectra, VPT2 transitions and populations with chemparseplot
+  only, and drop the second reader for each. ``orcaExp.get_vib_freq`` works: it raised
+  ``KeyError`` for every experiment. A run without frequencies raises ``ValueError``.
+  In the population tables ``anum`` always holds integers and no element ends in a
+  colon (``Br:``).
+* Require chemparseplot>=1.16.0, the first version that reads a surface of one point.
+* Refuse names in an experiment configuration that hold a slash or a shell character,
+  and do not write through symbolic links. The experiment template reads its values
+  as data; its hook used to run whatever the project name contained.
+* Raise ``ValueError`` for an XYZ row that is not a symbol and three finite numbers,
+  for an output whose coordinates, basis set or final energy is missing, cut off or not
+  finite, and in ``calc_htst`` for a temperature that is not positive or a run without
+  positive frequencies.
+
 0.2.0 (2026-07-19)
 ------------------
 

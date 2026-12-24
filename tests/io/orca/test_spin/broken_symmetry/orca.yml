@@ -1,0 +1,15 @@
+qc:
+    active: True
+    style: ["UHF"]
+    calculations: ["SP"]
+    basis_sets:
+        - 3-21G
+xyz: "h2.xyz"
+spin:
+    - "0 1"
+scf:
+    brokensym:
+        more_unpaired: 1
+        less_unpaired: 1
+extra: Null
+jobscript: "basejob.sh"

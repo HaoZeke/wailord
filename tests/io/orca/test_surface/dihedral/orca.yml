@@ -1,0 +1,19 @@
+qc:
+    active: True
+    style: ["UHF"]
+    calculations: ["OPT"]
+    basis_sets:
+        - 3-21G
+xyz: "h2o2.xyz"
+spin:
+    - "0 1"
+geom:
+    # Relaxed at each point
+    scan:
+        dihedral:
+            - between: "2 0 1 3"
+              range: [-180.0, -120.0]
+              points: 3
+keywords: ["MiniPrint"]
+extra: Null
+jobscript: "basejob.sh"
