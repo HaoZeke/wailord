@@ -19,7 +19,7 @@ jobs:
       - name: Install (docs + test extras)
         run: uv sync --locked --extra test --extra docs
       - name: Build HTML docs
-        run: uv run --no-sync sphinx-build -b html docs genDocs
+        run: uv run --no-sync sphinx-build -b html -W --keep-going docs genDocs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: html-docs

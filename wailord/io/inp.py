@@ -227,26 +227,33 @@ class inpGenerator:
         pass
 
     def parse_blocks(self, blocks):
-        """Generic Block Handler
+        """Render the configured blocks as a single ORCA input string.
 
-        Consider the following:
-        blocks:
-            - method:
-                  - Z_Tol: "1e-14"
-                  - SpecialGridAtoms: "28, 29, 27"
-                  - SpecialGridIntacc: "8, 8, 8"
+        The following YAML sets a tolerance and a grid for three atoms.
 
-        Which is to be mapped to:
-        %method
-          Z_Tol 1e-14
-          SpecialGridAtoms 28, 29, 27
-          SpecialGridIntacc 8, 8, 8
-        end
+        .. code-block:: yaml
+
+           blocks:
+             - method:
+                 - Z_Tol: "1e-14"
+                 - SpecialGridAtoms: "28, 29, 27"
+                 - SpecialGridIntacc: "8, 8, 8"
+
+        The entries retain their order in the output.
+
+        .. code-block:: text
+
+           %method
+             Z_Tol 1e-14
+             SpecialGridAtoms 28, 29, 27
+             SpecialGridIntacc 8, 8, 8
+           end
 
         Args:
-            None
+            blocks: A sequence of mappings from block names to keyword lists.
+
         Returns:
-            blocks (`list` of `str`): The blocks to be rendered
+            A string with one section per block.
         """
         blines = []
         for bname in blocks:

@@ -442,31 +442,29 @@ def getRunInfo(runf):
 
 
 def calc_htst(product, reactant, transition_state, temperature):
-    """Calculates the HTST rate constant.
+    r"""Calculate harmonic transition state factors for two minima.
 
-    This is calculated as:
+    For each minimum :math:`m` the calculation uses positive vibrational
+    wavenumbers and the energy difference to the transition state.
 
     .. math::
-       k^{HTST}  = \frac{∏_{i=1 … N}𝜈ᵢ}{∏_{j=1 … N-1}𝜈ⱼ^‡}e^{\frac{-𝛥E}{k_BT}}
 
-    Where
-    * :math:`𝜈ᵢ` are the final/initial state vibrational frequencies and
-      :math:`𝜈ⱼ^‡` are the vibrational frequencies at the saddle point
-    * :math:`𝛥E` is the difference between the energy of the state and the
-      saddle point :math:`𝛥E=V_{saddle}-V_{other}`
+       k_m = v \frac{\prod_i \tilde{\nu}_{m,i}}
+                       {\prod_j \tilde{\nu}_{\mathrm{TS},j}}
+              \exp\left(-\frac{E_{\mathrm{TS}}-E_m}{k_\mathrm{B}T}\right)
 
-    It is important to note that the :math:`k_f` and :math:`k_b` are relative
-    measures and the rate constant is the ratio of the two. In some cases it
-    might be necessary to weigh the results by the magnitude of 'c'
+    The prefactor uses :math:`v = 1\,\mathrm{m/s}`. This common scale
+    cancels in the ratio of the two results. Check the speed convention
+    before interpreting either value as an absolute rate.
 
     Args:
-        product: Path or ``_OrcaRun`` for the product frequency job
-        reactant: Path or ``_OrcaRun`` for the reactant frequency job
-        transition_state: Path or ``_OrcaRun`` for the TS frequency job
-        temperature (`float`): Temperature in kelvin
+        product: Path or ``_OrcaRun`` for the product frequency job.
+        reactant: Path or ``_OrcaRun`` for the reactant frequency job.
+        transition_state: Path or ``_OrcaRun`` for the saddle point.
+        temperature: Positive, finite temperature in kelvin.
 
     Returns:
-        Forward and backward rate constants (pint quantities)
+        A pair of quantities, product first and reactant second.
     """
     def _run(x):
         return x if isinstance(x, _OrcaRun) else _OrcaRun(Path(x))
