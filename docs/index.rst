@@ -1,5 +1,5 @@
-Wailord
-=======
+Wailord manual
+==============
 
 Prepare a set of ORCA calculations from one geometry or a directory of XYZ
 files. Wailord writes an input and a copy of your job template for each
