@@ -23,6 +23,8 @@
     <link rel="canonical" href="https://wailord.xyz/readme.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Unreleased" href="history.html" />
+    <link rel="prev" title="wailord.suite module" href="source/wailord.suite.html" />
 
  
 
@@ -47,7 +49,7 @@
 </script>
 <!-- Antics analytics -->
 <script defer src="https://antics-api.turtletech.us/antics.js"></script>
-<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var t=e.target;if(!t||typeof t.closest!=='function')return;var a=t.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
 
   </head>
 <body class="sepia">
@@ -101,13 +103,17 @@
   
 </ul>
 <h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Using Wailord</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Install Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Generate two ORCA inputs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="source/modules.html">wailord</a></li>
-<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html">0.3.0 (2026-12-23)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">Unreleased</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html#id1">0.3.0 (2026-12-23)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="history.html#id2">0.2.0 (2026-07-19)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="history.html#id3">0.1.5 (2026-07-19)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="history.html#id4">0.1.4 (2026-07-18)</a></li>
@@ -117,13 +123,14 @@
 <li class="toctree-l1"><a class="reference internal" href="history.html#id8">0.1.0 (2023-11-15)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="history.html#id9">0.0.2 (2020-12-27)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="history.html#id10">0.0.1 (2020-12-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="authors.html">Credits</a></li>
 </ul>
 
 <h3>Page Contents</h3>
 <ul>
 <li><a class="reference internal" href="#">Wailord</a><ul>
 <li><a class="reference internal" href="#features">Features</a></li>
-<li><a class="reference internal" href="#limitations">Limitations</a></li>
 <li><a class="reference internal" href="#credits">Credits</a></li>
 <li><a class="reference internal" href="#install-rgpkgs-suite">Install (rgpkgs suite)</a></li>
 <li><a class="reference internal" href="#role-split-rgpkgs-suite">Role split (rgpkgs suite)</a></li>
@@ -174,29 +181,30 @@
 </a>
 <a class="reference external image-reference" href="https://pyup.io/repos/github/HaoZeke/wailord/"><img alt="Updates" src="https://pyup.io/repos/github/HaoZeke/wailord/shield.svg" />
 </a>
-<p>Wailord is a python library to interact with <a class="reference external" href="https://orcaforum.kofo.mpg.de/">ORCA</a></p>
-<ul class="simple">
-<li><p>Free software: GNU General Public License v3</p></li>
-<li><p>Documentation: <a class="reference external" href="https://wailord.xyz">https://wailord.xyz</a></p></li>
-</ul>
-<p>Being written up. Till then feel free to use the <a class="reference external" href="https://zenodo.org/badge/latestdoi/303189277">ZenodoDOI</a>.</p>
+<p>Wailord writes <a class="reference external" href="https://orcaforum.kofo.mpg.de/">ORCA</a> inputs and job scripts for a set of calculations.
+The <a class="reference external" href="https://wailord.xyz/usage">first example</a> varies the basis set of a
+hydrogen molecule and checks the charge, multiplicity and method in both
+files. It runs without ORCA or a scheduler.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>wailord
+</pre></div>
+</div>
+<p>Read the <a class="reference external" href="https://wailord.xyz/installation">installation guide</a> for the
+optional readers and the <a class="reference external" href="https://wailord.xyz/">manual</a> for the API.
+Cite the software through <a class="reference external" href="https://zenodo.org/badge/latestdoi/303189277">ZenodoDOI</a>. Wailord is distributed under the GNU
+General Public License v3.</p>
 <section id="features">
 <h2>Features<a class="headerlink" href="#features" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Part of the <strong>rgpkgs</strong> suite: depends on <code class="docutils literal notranslate"><span class="pre">rgpycrumbs</span></code> (config/pins/ensure_import)
-and <code class="docutils literal notranslate"><span class="pre">chemparseplot</span></code> (units + parse). Suite config is shared
-(<code class="docutils literal notranslate"><span class="pre">~/.config/rgpkgs/config.toml</span></code>, project <code class="docutils literal notranslate"><span class="pre">rgpkgs.toml</span></code>). See <code class="docutils literal notranslate"><span class="pre">wailord.suite</span></code>.
-Parse/plot is chemparseplot; single-run inputs are pychum; wailord is multi-job only.</p></li>
-<li><p>Integrates with SLURM in a manner of speaking</p></li>
-<li><p>Generic helpers for building arbitrary input files</p></li>
-<li><p>Generates data-frames for all supported runs</p></li>
+<li><p>Generate a directory tree from XYZ files, a YAML calculation matrix and
+a job template. Each calculation has its own input file.</p></li>
+<li><p>Check the generated scripts before submission. The harness uses
+<code class="docutils literal notranslate"><span class="pre">qsub</span></code> when available and falls back to Bash.</p></li>
+<li><p>Read completed calculations with <a class="reference external" href="https://chemparseplot.rgoswami.me/">chemparseplot</a>.
+For a single input, use <a class="reference external" href="https://pychum.rgoswami.me/">pychum</a>.</p></li>
 </ul>
-</section>
-<section id="limitations">
-<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>By choice, the split-job syntax has not been included</p></li>
-</ul>
+<p>Wailord shares the <code class="docutils literal notranslate"><span class="pre">rgpkgs</span></code> configuration through <code class="docutils literal notranslate"><span class="pre">rgpycrumbs</span></code>. See
+<code class="docutils literal notranslate"><span class="pre">wailord.suite</span></code> for the package settings. Each ORCA calculation has a
+separate input. Split-job syntax is unsupported.</p>
 </section>
 <section id="credits">
 <h2>Credits<a class="headerlink" href="#credits" title="Link to this heading">¶</a></h2>
@@ -252,6 +260,12 @@ not part of the suite.</p>
 
     </main>
     <nav class="related bottom" role="navigation">
+  <a class="prev" href="source/wailord.suite.html" title="Previous">
+    &larr; wailord.suite module
+  </a>
+  <a class="next" href="history.html" title="Next">
+    Unreleased &rarr;
+  </a>
   <div class="clear"></div>
     </nav>
     

@@ -46,7 +46,7 @@
 </script>
 <!-- Antics analytics -->
 <script defer src="https://antics-api.turtletech.us/antics.js"></script>
-<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var t=e.target;if(!t||typeof t.closest!=='function')return;var a=t.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
 
   </head>
 <body class="sepia">
@@ -100,13 +100,17 @@
   
 </ul>
 <h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Using Wailord</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Install Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Generate two ORCA inputs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../source/modules.html">wailord</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html">0.3.0 (2026-12-23)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../readme.html">Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html">Unreleased</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../history.html#id1">0.3.0 (2026-12-23)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../history.html#id2">0.2.0 (2026-07-19)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../history.html#id3">0.1.5 (2026-07-19)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../history.html#id4">0.1.4 (2026-07-18)</a></li>
@@ -116,6 +120,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../history.html#id8">0.1.0 (2023-11-15)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../history.html#id9">0.0.2 (2020-12-27)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../history.html#id10">0.0.1 (2020-12-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../authors.html">Credits</a></li>
 </ul>
 <script>
   function toggleMode(theme) {
@@ -337,14 +343,15 @@
         <span class="n">outtmp</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">tmp</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">between</span><span class="o">.</span><span class="n">split</span><span class="p">()))</span>
         <span class="n">thiskey</span> <span class="o">=</span> <span class="n">use_types</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">thistype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">xyz</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">SyntaxError</span><span class="p">(</span><span class="s2">&quot;No XYZ file is loaded for atom comments&quot;</span><span class="p">)</span>
+        <span class="n">symbols</span> <span class="o">=</span> <span class="n">waio</span><span class="o">.</span><span class="n">xyz</span><span class="o">.</span><span class="n">atom_symbols</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tmp</span><span class="p">:</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">symbols</span> <span class="o">=</span> <span class="n">waio</span><span class="o">.</span><span class="n">xyz</span><span class="o">.</span><span class="n">atom_symbols</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-                <span class="n">outtmp</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">symbols</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">except</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">symbols</span><span class="p">):</span>
                 <span class="k">raise</span> <span class="ne">SyntaxError</span><span class="p">(</span>
                     <span class="s2">&quot;Trying to use an atom which does not exist, check indices&quot;</span>
                 <span class="p">)</span>
+            <span class="n">outtmp</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">symbols</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="n">gencom</span> <span class="o">=</span> <span class="s2">&quot;--&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">outtmp</span><span class="p">)</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">thiskey</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">usage</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">gencom</span><span class="si">}</span><span class="s2">&quot;</span></div>
 
@@ -401,26 +408,33 @@
 <div class="viewcode-block" id="inpGenerator.parse_blocks">
 <a class="viewcode-back" href="../../../source/wailord.io.inp.html#wailord.io.inp.inpGenerator.parse_blocks">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse_blocks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">blocks</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generic Block Handler</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Render the configured blocks as a single ORCA input string.</span>
 
-<span class="sd">        Consider the following:</span>
-<span class="sd">        blocks:</span>
-<span class="sd">            - method:</span>
-<span class="sd">                  - Z_Tol: &quot;1e-14&quot;</span>
-<span class="sd">                  - SpecialGridAtoms: &quot;28, 29, 27&quot;</span>
-<span class="sd">                  - SpecialGridIntacc: &quot;8, 8, 8&quot;</span>
+<span class="sd">        The following YAML sets a tolerance and a grid for three atoms.</span>
 
-<span class="sd">        Which is to be mapped to:</span>
-<span class="sd">        %method</span>
-<span class="sd">          Z_Tol 1e-14</span>
-<span class="sd">          SpecialGridAtoms 28, 29, 27</span>
-<span class="sd">          SpecialGridIntacc 8, 8, 8</span>
-<span class="sd">        end</span>
+<span class="sd">        .. code-block:: yaml</span>
+
+<span class="sd">           blocks:</span>
+<span class="sd">             - method:</span>
+<span class="sd">                 - Z_Tol: &quot;1e-14&quot;</span>
+<span class="sd">                 - SpecialGridAtoms: &quot;28, 29, 27&quot;</span>
+<span class="sd">                 - SpecialGridIntacc: &quot;8, 8, 8&quot;</span>
+
+<span class="sd">        The entries retain their order in the output.</span>
+
+<span class="sd">        .. code-block:: text</span>
+
+<span class="sd">           %method</span>
+<span class="sd">             Z_Tol 1e-14</span>
+<span class="sd">             SpecialGridAtoms 28, 29, 27</span>
+<span class="sd">             SpecialGridIntacc 8, 8, 8</span>
+<span class="sd">           end</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            None</span>
+<span class="sd">            blocks: A sequence of mappings from block names to keyword lists.</span>
+
 <span class="sd">        Returns:</span>
-<span class="sd">            blocks (`list` of `str`): The blocks to be rendered</span>
+<span class="sd">            A string with one section per block.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">blines</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">bname</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">:</span>
@@ -522,10 +536,16 @@
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Currently only supports xyz&quot;</span><span class="p">)</span>
         <span class="n">atype</span><span class="p">,</span> <span class="n">anum</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">itemgetter</span><span class="p">(</span><span class="s2">&quot;atype&quot;</span><span class="p">,</span> <span class="s2">&quot;anum&quot;</span><span class="p">,</span> <span class="s2">&quot;axis&quot;</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">)(</span><span class="n">thing</span><span class="p">)</span>
         <span class="n">xyztmp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">xyzlines</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">anum</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">anum</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">xyztmp</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;atom index </span><span class="si">{</span><span class="n">anum</span><span class="si">}</span><span class="s2"> is outside the coordinate block&quot;</span><span class="p">)</span>
         <span class="n">aline</span> <span class="o">=</span> <span class="n">xyztmp</span><span class="p">[</span><span class="n">anum</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">aline</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">atype</span><span class="p">:</span>
-            <span class="n">aline</span><span class="p">[</span><span class="n">AXIS_PROXY</span><span class="p">[</span><span class="n">axis</span><span class="p">]]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="se">{{</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="se">}}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="p">)</span>
-            <span class="n">xyztmp</span><span class="p">[</span><span class="n">anum</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;    &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">aline</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">aline</span> <span class="ow">or</span> <span class="n">aline</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">atype</span><span class="p">:</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="n">aline</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">aline</span> <span class="k">else</span> <span class="s2">&quot;blank line&quot;</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Expected </span><span class="si">{</span><span class="n">atype</span><span class="si">}</span><span class="s2"> at index </span><span class="si">{</span><span class="n">anum</span><span class="si">}</span><span class="s2">, found </span><span class="si">{</span><span class="n">found</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">axis</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">AXIS_PROXY</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;axis must be one of x, y, z, got </span><span class="si">{</span><span class="n">axis</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">aline</span><span class="p">[</span><span class="n">AXIS_PROXY</span><span class="p">[</span><span class="n">axis</span><span class="p">]]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="se">{{</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="se">}}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="p">)</span>
+        <span class="n">xyztmp</span><span class="p">[</span><span class="n">anum</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;    &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">aline</span><span class="p">)</span>
         <span class="c1"># print(&quot;\n&quot;.join(xyztmp))</span>
         <span class="n">xyzblock</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">xyztmp</span><span class="p">)</span>
         <span class="n">comment</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;# </span><span class="si">{</span><span class="n">axis</span><span class="si">}</span><span class="s2">-axis of </span><span class="si">{</span><span class="n">atype</span><span class="si">}{</span><span class="n">anum</span><span class="si">}</span><span class="s2">&quot;</span>
@@ -563,7 +583,7 @@
         <span class="n">dest</span> <span class="o">=</span> <span class="n">wau</span><span class="o">.</span><span class="n">ensure_output_file</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_root</span><span class="p">(),</span> <span class="n">harness_rel</span><span class="p">)</span>
         <span class="k">with</span> <span class="n">wau</span><span class="o">.</span><span class="n">open_text_nofollow</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">op</span><span class="p">:</span>
             <span class="n">op</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;#!/usr/bin/env bash</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="n">op</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;export cur_file=$(realpath $0) </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">op</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;cur_file=$(realpath &quot;$0&quot;)</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
             <span class="n">op</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;export cur_dir=$(dirname &quot;$</span><span class="si">{cur_file}</span><span class="s1">&quot;)</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
 
             <span class="c1"># Define the job command based on the availability of qsub</span>
@@ -580,7 +600,7 @@
                 <span class="n">cd_target</span> <span class="o">=</span> <span class="s2">&quot;./&quot;</span> <span class="k">if</span> <span class="n">folder</span> <span class="o">==</span> <span class="s2">&quot;.&quot;</span> <span class="k">else</span> <span class="s2">&quot;./&quot;</span> <span class="o">+</span> <span class="n">folder</span>
                 <span class="n">op</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;cd </span><span class="si">{</span><span class="n">shlex</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="n">cd_target</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
                 <span class="n">op</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;$</span><span class="se">{{</span><span class="s2">job_command</span><span class="se">}}</span><span class="s2"> </span><span class="si">{</span><span class="n">shlex</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="s1">&#39;./&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rel</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-                <span class="n">op</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;cd $cur_dir</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">op</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;cd &quot;$cur_dir&quot;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
                 <span class="n">op</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">slow</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">and</span> <span class="n">num</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                     <span class="n">op</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;echo &quot;Slowing down!&quot;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
@@ -667,22 +687,28 @@
             <span class="n">wau</span><span class="o">.</span><span class="n">safe_segment</span><span class="p">(</span><span class="n">bas</span><span class="p">,</span> <span class="s2">&quot;basis set&quot;</span><span class="p">)</span>
             <span class="n">out</span> <span class="o">=</span> <span class="n">path</span> <span class="o">/</span> <span class="n">bas</span>
             <span class="n">wau</span><span class="o">.</span><span class="n">ensure_output_dir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_root</span><span class="p">(),</span> <span class="n">out</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">geninp</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">geninp</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">base</span><span class="p">))</span>
         <span class="k">pass</span></div>
 
 
 <div class="viewcode-block" id="inpGenerator.geninp">
 <a class="viewcode-back" href="../../../source/wailord.io.inp.html#wailord.io.inp.inpGenerator.geninp">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">geninp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Uses the path to generate details for an input file&quot;&quot;&quot;</span>
-        <span class="n">tmpstr</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
-        <span class="n">charge</span><span class="p">,</span> <span class="n">mult</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">spin_dirs</span><span class="p">()[</span><span class="n">tmpstr</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">]]</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">geninp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write the input with the configured basis, charge and multiplicity.</span>
+
+<span class="sd">        The directory spelling encodes plus and star as P and 8. The</span>
+<span class="sd">        corresponding characters in a name such as def2-SVP are literal.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">parts</span>
+        <span class="k">if</span> <span class="n">basis</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">basis</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;P&quot;</span><span class="p">,</span> <span class="s2">&quot;+&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;8&quot;</span><span class="p">,</span> <span class="s2">&quot;*&quot;</span><span class="p">)</span>
+        <span class="n">charge</span><span class="p">,</span> <span class="n">mult</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">spin_dirs</span><span class="p">()[</span><span class="n">parts</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">]]</span>
         <span class="n">tmpconf</span> <span class="o">=</span> <span class="p">{</span>
             <span class="c1"># Reverse the function call order</span>
-            <span class="s2">&quot;basis&quot;</span><span class="p">:</span> <span class="n">tmpstr</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;P&quot;</span><span class="p">,</span> <span class="s2">&quot;+&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;8&quot;</span><span class="p">,</span> <span class="s2">&quot;*&quot;</span><span class="p">),</span>
-            <span class="s2">&quot;calc&quot;</span><span class="p">:</span> <span class="n">tmpstr</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span>
+            <span class="s2">&quot;basis&quot;</span><span class="p">:</span> <span class="n">basis</span><span class="p">,</span>
+            <span class="s2">&quot;calc&quot;</span><span class="p">:</span> <span class="n">parts</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span>
             <span class="s2">&quot;spin&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">charge</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">mult</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;style&quot;</span><span class="p">:</span> <span class="n">tmpstr</span><span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="p">),</span>
+            <span class="s2">&quot;style&quot;</span><span class="p">:</span> <span class="n">parts</span><span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="p">),</span>
             <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">path</span> <span class="o">/</span> <span class="s2">&quot;orca.inp&quot;</span><span class="p">,</span>
             <span class="s2">&quot;unrestricted&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
         <span class="p">}</span>
@@ -784,7 +810,7 @@
         <span class="k">return</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;!</span><span class="si">{</span><span class="n">contents</span><span class="si">}</span><span class="s2">&quot;</span></div>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;!</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">contents</span><span class="si">}</span><span class="s2">&quot;</span></div>
 
 
 
@@ -800,8 +826,8 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">        %block </span><span class="si">{</span><span class="n">keyword</span><span class="si">}</span>
-<span class="s2">            </span><span class="si">{</span><span class="n">lines</span><span class="si">}</span>
+<span class="s2">        %block </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">keyword</span><span class="si">}</span>
+<span class="s2">            </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lines</span><span class="si">}</span>
 <span class="s2">        end</span>
 <span class="s2">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="n">string</span><span class="p">)</span></div>
@@ -820,8 +846,8 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">        *block </span><span class="si">{</span><span class="n">keyword</span><span class="si">}</span>
-<span class="s2">            </span><span class="si">{</span><span class="n">lines</span><span class="si">}</span>
+<span class="s2">        *block </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">keyword</span><span class="si">}</span>
+<span class="s2">            </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lines</span><span class="si">}</span>
 <span class="s2">        *</span>
 <span class="s2">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="n">string</span><span class="p">)</span></div>

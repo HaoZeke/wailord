@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Usage &#8212; Wailord 0.3.0 documentation</title>
+    <title>Generate two ORCA inputs &#8212; Wailord 0.3.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=c03c27c6" />
     <link rel="stylesheet" type="text/css" href="_static/library/library.css?v=fa49c7df" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -24,7 +24,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="wailord" href="source/modules.html" />
-    <link rel="prev" title="Installation" href="installation.html" />
+    <link rel="prev" title="Install Wailord" href="installation.html" />
 
  
 
@@ -49,7 +49,7 @@
 </script>
 <!-- Antics analytics -->
 <script defer src="https://antics-api.turtletech.us/antics.js"></script>
-<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var t=e.target;if(!t||typeof t.closest!=='function')return;var a=t.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
 
   </head>
 <body class="sepia">
@@ -103,13 +103,22 @@
   
 </ul>
 <h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Using Wailord</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Install Wailord</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Generate two ORCA inputs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#build-the-directory-tree">Build the directory tree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#check-the-result">Check the result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#change-one-thing-at-a-time">Change one thing at a time</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="source/modules.html">wailord</a></li>
-<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html">0.3.0 (2026-12-23)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="readme.html">Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">Unreleased</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html#id1">0.3.0 (2026-12-23)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="history.html#id2">0.2.0 (2026-07-19)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="history.html#id3">0.1.5 (2026-07-19)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="history.html#id4">0.1.4 (2026-07-18)</a></li>
@@ -119,6 +128,18 @@
 <li class="toctree-l1"><a class="reference internal" href="history.html#id8">0.1.0 (2023-11-15)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="history.html#id9">0.0.2 (2020-12-27)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="history.html#id10">0.0.1 (2020-12-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="authors.html">Credits</a></li>
+</ul>
+
+<h3>Page Contents</h3>
+<ul>
+<li><a class="reference internal" href="#">Generate two ORCA inputs</a><ul>
+<li><a class="reference internal" href="#build-the-directory-tree">Build the directory tree</a></li>
+<li><a class="reference internal" href="#check-the-result">Check the result</a></li>
+<li><a class="reference internal" href="#change-one-thing-at-a-time">Change one thing at a time</a></li>
+</ul>
+</li>
 </ul>
 <script>
   function toggleMode(theme) {
@@ -145,25 +166,99 @@
     <nav class="related breadcrumbs" role="navigation">
   <a class="nav-item" href="index.html">Index</a>
   <span class="delim"> &#187;</span>
-  <span class="nav-item">Usage</span>
+  <span class="nav-item">Generate two ORCA inputs</span>
     </nav>
     
 
     <main class="body" role="main" id="main">
       
-  <section id="usage">
-<h1>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h1>
-<p>To use Wailord in a project:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">wailord</span>
+  <section id="generate-two-orca-inputs">
+<h1>Generate two ORCA inputs<a class="headerlink" href="#generate-two-orca-inputs" title="Link to this heading">¶</a></h1>
+<p>How does changing the basis set affect the energy of a hydrogen molecule?
+Keep the geometry, method, charge and multiplicity fixed and prepare one
+single-point calculation for each basis. You only need <a class="reference internal" href="installation.html"><span class="doc">Wailord</span></a> to prepare the files. The example runs no calculation and
+submits no job.</p>
+<section id="build-the-directory-tree">
+<h2>Build the directory tree<a class="headerlink" href="#build-the-directory-tree" title="Link to this heading">¶</a></h2>
+<p>In an empty directory, save the following example as
+<a class="reference download internal" download="" href="_downloads/92090a372a07109f9e1658641636a86a/two_bases.py"><code class="xref download docutils literal notranslate"><span class="pre">two_bases.py</span></code></a> and run
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">two_bases.py</span></code>. It writes the geometry, a job template and a YAML
+configuration in the current directory. Use a fresh directory each time
+because the script writes those files on every run.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;Generate two single-point inputs without submitting either calculation.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">wailord.io.inp</span><span class="w"> </span><span class="kn">import</span> <span class="n">inpGenerator</span>
+
+<span class="n">Path</span><span class="p">(</span><span class="s2">&quot;h2.xyz&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;2</span>
+<span class="s2">Hydrogen molecule, distances in angstroms</span>
+<span class="s2">H 0.0 0.0 0.00</span>
+<span class="s2">H 0.0 0.0 0.74</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
+<span class="n">Path</span><span class="p">(</span><span class="s2">&quot;basejob.sh&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">&quot;#!/bin/sh</span><span class="se">\n</span><span class="s2"># ORCA_CALCULATION</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">Path</span><span class="p">(</span><span class="s2">&quot;orca.yml&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;qc:</span>
+<span class="s2">  active: true</span>
+<span class="s2">  style: [RHF]</span>
+<span class="s2">  calculations: [SP]</span>
+<span class="s2">  basis_sets: [3-21G, 6-31G]</span>
+<span class="s2">xyz: h2.xyz</span>
+<span class="s2">spin: [&quot;0 1&quot;]</span>
+<span class="s2">extra: null</span>
+<span class="s2">jobscript: basejob.sh</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
+
+<span class="n">inpGenerator</span><span class="p">(</span><span class="s2">&quot;orca.yml&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">parse_yml</span><span class="p">()</span>
+<span class="n">inputs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;wailordFold&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">&quot;orca.inp&quot;</span><span class="p">))</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
+<span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">basis</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;3-21G&quot;</span><span class="p">,</span> <span class="s2">&quot;6-31G&quot;</span><span class="p">)):</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="sa">f</span><span class="s2">&quot;!RHF </span><span class="si">{</span><span class="n">basis</span><span class="si">}</span><span class="s2"> SP&quot;</span>
+    <span class="k">assert</span> <span class="s2">&quot;*xyz 0 1&quot;</span> <span class="ow">in</span> <span class="n">lines</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 </pre></div>
 </div>
+</section>
+<section id="check-the-result">
+<h2>Check the result<a class="headerlink" href="#check-the-result" title="Link to this heading">¶</a></h2>
+<p>You should see two paths. The last part of each line is the first line
+of the corresponding ORCA input.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>wailordFold/H2_h2/RHF/spin_01/SP/3-21G/orca.inp !RHF 3-21G SP
+wailordFold/H2_h2/RHF/spin_01/SP/6-31G/orca.inp !RHF 6-31G SP
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">*xyz</span> <span class="pre">0</span> <span class="pre">1</span></code> line gives the total charge and multiplicity. Both inputs
+describe neutral hydrogen in a singlet state. Inspect the two coordinate
+blocks before using your own job template.</p>
+<p>The template here contains a comment only. For a calculation, put the
+ORCA command appropriate to your installation in <code class="docutils literal notranslate"><span class="pre">basejob.sh</span></code> and generate
+the tree again. Inspect <code class="docutils literal notranslate"><span class="pre">harness.sh</span></code> first. Running it submits the job
+scripts with <code class="docutils literal notranslate"><span class="pre">qsub</span></code> when available and executes them with Bash otherwise.</p>
+</section>
+<section id="change-one-thing-at-a-time">
+<h2>Change one thing at a time<a class="headerlink" href="#change-one-thing-at-a-time" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>More geometries.</strong> Point <code class="docutils literal notranslate"><span class="pre">xyz</span></code> at a directory of XYZ files. Run from
+the directory containing the YAML file and give each geometry a unique
+filename. Two geometries and two bases produce four inputs.</p></li>
+<li><p><strong>Different spin states.</strong> Write each pair as a quoted string such as
+<code class="docutils literal notranslate"><span class="pre">&quot;1</span> <span class="pre">2&quot;</span></code> for a doublet cation. If two states share the same directory
+name, split them across experiments. The coordinate line records both
+numbers even when the directory name is ambiguous.</p></li>
+<li><p><strong>Missing scripts.</strong> Check that <code class="docutils literal notranslate"><span class="pre">jobscript</span></code> names a file beside the YAML
+file. Wailord copies that template into each calculation directory.</p></li>
+</ul>
+<p>Use <a class="reference external" href="https://pychum.rgoswami.me/">pychum</a> for an individual input.
+For completed runs, <a class="reference external" href="https://chemparseplot.rgoswami.me/">chemparseplot</a>
+provides output readers and plots.</p>
+</section>
 </section>
 
 
     </main>
     <nav class="related bottom" role="navigation">
   <a class="prev" href="installation.html" title="Previous">
-    &larr; Installation
+    &larr; Install Wailord
   </a>
   <a class="next" href="source/modules.html" title="Next">
     wailord &rarr;

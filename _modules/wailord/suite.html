@@ -46,7 +46,7 @@
 </script>
 <!-- Antics analytics -->
 <script defer src="https://antics-api.turtletech.us/antics.js"></script>
-<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var t=e.target;if(!t||typeof t.closest!=='function')return;var a=t.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
 
   </head>
 <body class="sepia">
@@ -100,13 +100,17 @@
   
 </ul>
 <h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Using Wailord</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Install Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Generate two ORCA inputs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../source/modules.html">wailord</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../history.html">0.3.0 (2026-12-23)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../history.html">Unreleased</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../history.html#id1">0.3.0 (2026-12-23)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../history.html#id2">0.2.0 (2026-07-19)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../history.html#id3">0.1.5 (2026-07-19)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../history.html#id4">0.1.4 (2026-07-18)</a></li>
@@ -116,6 +120,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../history.html#id8">0.1.0 (2023-11-15)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../history.html#id9">0.0.2 (2020-12-27)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../history.html#id10">0.0.1 (2020-12-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
 </ul>
 <script>
   function toggleMode(theme) {

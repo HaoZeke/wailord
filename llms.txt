@@ -1,6 +1,6 @@
 # Wailord
 
-> Python library and CLI for interacting with ORCA quantum chemistry workflows: input templating, output parsing, and post-processing.
+> Wailord generates ORCA input trees and job scripts from YAML and XYZ files.
 
 Docs: https://wailord.xyz/
 Repo: https://github.com/HaoZeke/wailord
@@ -9,7 +9,7 @@ PyPI: wailord
 ## Documentation
 
 - [Installation](https://wailord.xyz/installation.html)
-- [Usage](https://wailord.xyz/usage.html)
+- [Generate two ORCA inputs](https://wailord.xyz/usage.html)
 - [API Reference](https://wailord.xyz/source/wailord.html)
 - [Full Reference](https://wailord.xyz/llms-full.txt)
 

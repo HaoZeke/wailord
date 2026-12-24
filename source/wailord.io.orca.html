@@ -20,8 +20,8 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script type="text/x-mathjax-config">MathJax.Hub.Config({"extensions": ["tex2jax.js"], "jax": ["input/TeX", "output/HTML-CSS"]})</script>
-    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "displayMath": [["$$", "$$"], ["\\[", "\\]"]]}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <link rel="canonical" href="https://wailord.xyz/source/wailord.io.orca.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -51,7 +51,7 @@
 </script>
 <!-- Antics analytics -->
 <script defer src="https://antics-api.turtletech.us/antics.js"></script>
-<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var t=e.target;if(!t||typeof t.closest!=='function')return;var a=t.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
 
   </head>
 <body class="sepia">
@@ -105,16 +105,20 @@
   
 </ul>
 <h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Using Wailord</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Install Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Generate two ORCA inputs</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="modules.html">wailord</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="wailord.html">wailord package</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html">0.3.0 (2026-12-23)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html">Unreleased</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id1">0.3.0 (2026-12-23)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../history.html#id2">0.2.0 (2026-07-19)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../history.html#id3">0.1.5 (2026-07-19)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../history.html#id4">0.1.4 (2026-07-18)</a></li>
@@ -124,6 +128,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../history.html#id8">0.1.0 (2023-11-15)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../history.html#id9">0.0.2 (2020-12-27)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../history.html#id10">0.0.1 (2020-12-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../authors.html">Credits</a></li>
 </ul>
 
 <h3>Page Contents</h3>
@@ -210,37 +216,11 @@
       
   <section id="module-wailord.io.orca">
 <span id="wailord-io-orca-module"></span><h1>wailord.io.orca module<a class="headerlink" href="#module-wailord.io.orca" title="Link to this heading">¶</a></h1>
-<p>ORCA output helpers for wailord experiment workflows.</p>
-<p>Final single-point energy extraction prefers the chemparseplot grammar track
-(<code class="docutils literal notranslate"><span class="pre">chemparseplot.parse.grammar</span></code> / <code class="docutils literal notranslate"><span class="pre">chemparseplot.api.parse_orca_final_energy</span></code>)
-when available, and chemparseplot reads the energy surfaces, vibrations, spectra
-and populations. Experiment tables remain here for batch shell use. Prefer
-chemparseplot for new parse/plot call sites; prefer pychum for new input
-generation (see <code class="docutils literal notranslate"><span class="pre">wailord.io.inp</span></code> deprecation).</p>
-<p class="rubric">Example</p>
-<p>See the tests for more</p>
-<blockquote>
-<div><p>$ poetry run</p>
-</div></blockquote>
-<p>Some more details.</p>
-<div class="admonition-todo admonition" id="id1">
-<p class="admonition-title">Todo</p>
-<ul class="simple">
-<li><p>Make grammar</p></li>
-<li><p>Make classes</p></li>
-<li><p>Test the experiments more</p></li>
-<li><p>Pass a list of experiments to ignore</p></li>
-<li><p>Test the ordering of variables</p></li>
-<li><p>Make classes for the order</p></li>
-<li><p>Handle split jobs</p></li>
-<li><p>Propagate exceptions instead of passing the buck with warnings</p></li>
-<li><p>Setup proper logging</p></li>
-<li><p>Scrape NIST Web book for spectra, properties <a class="reference external" href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C71432&amp;Mask=800#Electronic-Spec">https://webbook.nist.gov/cgi/cbook.cgi?ID=C71432&amp;Mask=800#Electronic-Spec</a></p></li>
-<li><p>Document more things (e.g. SP -&gt; Single point calculation a.k.a. energy
-calculation)</p></li>
-<li><p>Return interesting things</p></li>
-</ul>
-</div>
+<p>Read ORCA results from a Wailord experiment directory.</p>
+<p>Use <a class="reference internal" href="#wailord.io.orca.orcaExp" title="wailord.io.orca.orcaExp"><code class="xref py py-class docutils literal notranslate"><span class="pre">orcaExp</span></code></a> to compare final energies, spectra and populations
+across the directory tree. The configured basis and method orders put
+familiar values first. Additional labels appear after them in alphabetical
+order, so a new basis set remains visible in every table.</p>
 <dl class="py data">
 <dt class="sig sig-object py" id="wailord.io.orca.SURFACES">
 <span class="sig-prename descclassname"><span class="pre">wailord.io.orca.</span></span><span class="sig-name descname"><span class="pre">SURFACES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'AUTOCI':</span> <span class="pre">'AUTOCI</span> <span class="pre">energy',</span> <span class="pre">'Actual</span> <span class="pre">Energy':</span> <span class="pre">&quot;'Actual</span> <span class="pre">Energy'&quot;,</span> <span class="pre">'MDCI':</span> <span class="pre">'MDCI</span> <span class="pre">energy',</span> <span class="pre">'MDCI</span> <span class="pre">w/o</span> <span class="pre">Triples':</span> <span class="pre">'MDCI</span> <span class="pre">energy</span> <span class="pre">minus</span> <span class="pre">triple</span> <span class="pre">correction',</span> <span class="pre">'MP2':</span> <span class="pre">'MP2</span> <span class="pre">energy',</span> <span class="pre">'MRCC':</span> <span class="pre">'MRCC</span> <span class="pre">energy',</span> <span class="pre">'SCF</span> <span class="pre">Energy':</span> <span class="pre">'SCF</span> <span class="pre">energy'}</span></span><a class="headerlink" href="#wailord.io.orca.SURFACES" title="Link to this definition">¶</a></dt>
@@ -252,45 +232,38 @@ a column for each root and are not among them.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="wailord.io.orca.calc_htst">
 <span class="sig-prename descclassname"><span class="pre">wailord.io.orca.</span></span><span class="sig-name descname"><span class="pre">calc_htst</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reactant</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transition_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/wailord/io/orca.html#calc_htst"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wailord.io.orca.calc_htst" title="Link to this definition">¶</a></dt>
-<dd><p>Calculates the HTST rate constant.</p>
-<blockquote>
-<div><p>This is calculated as:</p>
+<dd><p>Calculate harmonic transition state factors for two minima.</p>
+<p>For each minimum <span class="math notranslate nohighlight">\(m\)</span> the calculation uses positive vibrational
+wavenumbers and the energy difference to the transition state.</p>
 <div class="math notranslate nohighlight">
-\[k^{HTST}  =\]</div>
-</div></blockquote>
-<p>rac{∏_{i=1 … N}𝜈ᵢ}{∏_{j=1 … N-1}𝜈ⱼ^‡}e^{
-rac{-𝛥E}{k_BT}}</p>
-<blockquote>
-<div><p>Where
-* <span class="math notranslate nohighlight">\(𝜈ᵢ\)</span> are the final/initial state vibrational frequencies and</p>
-<blockquote>
-<div><p><span class="math notranslate nohighlight">\(𝜈ⱼ^‡\)</span> are the vibrational frequencies at the saddle point</p>
-</div></blockquote>
-<ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(𝛥E\)</span> is the difference between the energy of the state and the
-saddle point <span class="math notranslate nohighlight">\(𝛥E=V_{saddle}-V_{other}\)</span></p></li>
+\[k_m = v \frac{\prod_i \tilde{\nu}_{m,i}}
+                {\prod_j \tilde{\nu}_{\mathrm{TS},j}}
+       \exp\left(-\frac{E_{\mathrm{TS}}-E_m}{k_\mathrm{B}T}\right)\]</div>
+<p>The prefactor uses <span class="math notranslate nohighlight">\(v = 1\,\mathrm{m/s}\)</span>. This common scale
+cancels in the ratio of the two results. Check the speed convention
+before interpreting either value as an absolute rate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>product</strong> – Path or <code class="docutils literal notranslate"><span class="pre">_OrcaRun</span></code> for the product frequency job.</p></li>
+<li><p><strong>reactant</strong> – Path or <code class="docutils literal notranslate"><span class="pre">_OrcaRun</span></code> for the reactant frequency job.</p></li>
+<li><p><strong>transition_state</strong> – Path or <code class="docutils literal notranslate"><span class="pre">_OrcaRun</span></code> for the saddle point.</p></li>
+<li><p><strong>temperature</strong> – Positive, finite temperature in kelvin.</p></li>
 </ul>
-<p>It is important to note that the <span class="math notranslate nohighlight">\(k_f\)</span> and <span class="math notranslate nohighlight">\(k_b\)</span> are relative
-measures and the rate constant is the ratio of the two. In some cases it
-might be necessary to weigh the results by the magnitude of ‘c’</p>
-<dl class="simple">
-<dt>Args:</dt><dd><p>product: Path or <code class="docutils literal notranslate"><span class="pre">_OrcaRun</span></code> for the product frequency job
-reactant: Path or <code class="docutils literal notranslate"><span class="pre">_OrcaRun</span></code> for the reactant frequency job
-transition_state: Path or <code class="docutils literal notranslate"><span class="pre">_OrcaRun</span></code> for the TS frequency job
-temperature (<cite>float</cite>): Temperature in kelvin</p>
 </dd>
-<dt>Returns:</dt><dd><p>Forward and backward rate constants (pint quantities)</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A pair of quantities, product first and reactant second.</p>
 </dd>
 </dl>
-</div></blockquote>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="wailord.io.orca.genEBASet">
 <span class="sig-prename descclassname"><span class="pre">wailord.io.orca.</span></span><span class="sig-name descname"><span class="pre">genEBASet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rootdir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deci</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">latex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">full</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order_basis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['STO-3G',</span> <span class="pre">'3-21G',</span> <span class="pre">'6-31G',</span> <span class="pre">'6-311G',</span> <span class="pre">'6-311G*',</span> <span class="pre">'6-311G**',</span> <span class="pre">'6-311++G**',</span> <span class="pre">'6-311++G(2d,2p)',</span> <span class="pre">'6-311++G(2df,2pd)',</span> <span class="pre">'6-311++G(3df,3pd)']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order_theory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['HF',</span> <span class="pre">'UHF',</span> <span class="pre">'QCISD',</span> <span class="pre">'CCSD',</span> <span class="pre">'QCISD(T)',</span> <span class="pre">'CCSD(T)']</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/wailord/io/orca.html#genEBASet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wailord.io.orca.genEBASet" title="Link to this definition">¶</a></dt>
-<dd><p>Takes in a Path object, and typically returns bond angles and energies.
-Optionally returns a TeX table or a full dataset with the filenames and
-geometries. Depreciate this eventually.</p>
+<dd><p>Collect energies and the angle formed by the first three atoms.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">full=True</span></code> to retain the filenames and final coordinates or
+<code class="docutils literal notranslate"><span class="pre">latex=True</span></code> for a LaTeX table. Unlisted methods and bases follow
+the configured order alphabetically.</p>
 </dd></dl>
 
 <dl class="py function">

@@ -49,7 +49,7 @@
 </script>
 <!-- Antics analytics -->
 <script defer src="https://antics-api.turtletech.us/antics.js"></script>
-<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var t=e.target;if(!t||typeof t.closest!=='function')return;var a=t.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
 
   </head>
 <body class="sepia">
@@ -103,16 +103,20 @@
   
 </ul>
 <h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Using Wailord</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Install Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Generate two ORCA inputs</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="modules.html">wailord</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="wailord.html">wailord package</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../history.html">0.3.0 (2026-12-23)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html">Unreleased</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html#id1">0.3.0 (2026-12-23)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../history.html#id2">0.2.0 (2026-07-19)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../history.html#id3">0.1.5 (2026-07-19)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../history.html#id4">0.1.4 (2026-07-18)</a></li>
@@ -122,6 +126,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../history.html#id8">0.1.0 (2023-11-15)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../history.html#id9">0.0.2 (2020-12-27)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../history.html#id10">0.0.1 (2020-12-15)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../authors.html">Credits</a></li>
 </ul>
 
 <h3>Page Contents</h3>
@@ -275,8 +281,10 @@ replaced by P and * by 8</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="wailord.io.inp.inpGenerator.geninp">
-<span class="sig-name descname"><span class="pre">geninp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/wailord/io/inp.html#inpGenerator.geninp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wailord.io.inp.inpGenerator.geninp" title="Link to this definition">¶</a></dt>
-<dd><p>Uses the path to generate details for an input file</p>
+<span class="sig-name descname"><span class="pre">geninp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/wailord/io/inp.html#inpGenerator.geninp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wailord.io.inp.inpGenerator.geninp" title="Link to this definition">¶</a></dt>
+<dd><p>Write the input with the configured basis, charge and multiplicity.</p>
+<p>The directory spelling encodes plus and star as P and 8. The
+corresponding characters in a name such as def2-SVP are literal.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -310,39 +318,29 @@ replaced by P and * by 8</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="wailord.io.inp.inpGenerator.parse_blocks">
 <span class="sig-name descname"><span class="pre">parse_blocks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">blocks</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/wailord/io/inp.html#inpGenerator.parse_blocks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wailord.io.inp.inpGenerator.parse_blocks" title="Link to this definition">¶</a></dt>
-<dd><p>Generic Block Handler</p>
-<p>Consider the following:
-blocks:</p>
-<blockquote>
-<div><ul class="simple">
-<li><dl class="simple">
-<dt>method:</dt><dd><ul>
-<li><p>Z_Tol: “1e-14”</p></li>
-<li><p>SpecialGridAtoms: “28, 29, 27”</p></li>
-<li><p>SpecialGridIntacc: “8, 8, 8”</p></li>
-</ul>
-</dd>
-</dl>
-</li>
-</ul>
-</div></blockquote>
-<p>Which is to be mapped to:
-%method</p>
-<blockquote>
-<div><p>Z_Tol 1e-14
-SpecialGridAtoms 28, 29, 27
-SpecialGridIntacc 8, 8, 8</p>
-</div></blockquote>
-<p>end</p>
+<dd><p>Render the configured blocks as a single ORCA input string.</p>
+<p>The following YAML sets a tolerance and a grid for three atoms.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">blocks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">method</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Z_Tol</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1e-14&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">SpecialGridAtoms</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;28,</span><span class="nv"> </span><span class="s">29,</span><span class="nv"> </span><span class="s">27&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">SpecialGridIntacc</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;8,</span><span class="nv"> </span><span class="s">8,</span><span class="nv"> </span><span class="s">8&quot;</span>
+</pre></div>
+</div>
+<p>The entries retain their order in the output.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%method
+  Z_Tol 1e-14
+  SpecialGridAtoms 28, 29, 27
+  SpecialGridIntacc 8, 8, 8
+end
+</pre></div>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>None</strong></p>
+<dd class="field-odd"><p><strong>blocks</strong> – A sequence of mappings from block names to keyword lists.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The blocks to be rendered</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>blocks (<cite>list</cite> of <cite>str</cite>)</p>
+<dd class="field-even"><p>A string with one section per block.</p>
 </dd>
 </dl>
 </dd></dl>
