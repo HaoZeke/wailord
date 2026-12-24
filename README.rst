@@ -2,11 +2,12 @@
 Wailord
 =======
 
+
 .. image:: https://raw.githubusercontent.com/HaoZeke/wailord/main/docs/img/cover.jpeg
-        :alt: Logo of sorts from wallhaven
+        :alt: Wailord cover
 
 .. image:: https://img.shields.io/pypi/v/wailord.svg
-        :target: https://pypi.python.org/pypi/wailord
+        :target: https://pypi.org/project/wailord/
 
 .. image:: https://zenodo.org/badge/303189277.svg
         :target: https://zenodo.org/badge/latestdoi/303189277
@@ -20,93 +21,61 @@ Wailord
         :target: https://app.netlify.com/sites/wailord/deploys
         :alt: Documentation Status
 
+Wailord writes `ORCA <https://orcaforum.kofo.mpg.de/>`__ inputs and job
+scripts for a set of calculations. The `first
+example <https://wailord.xyz/usage>`__ varies the basis set of a hydrogen
+molecule and checks the charge, multiplicity and method in both files. It runs
+without ORCA or a scheduler.
 
-.. image:: https://pyup.io/repos/github/HaoZeke/wailord/shield.svg
-     :target: https://pyup.io/repos/github/HaoZeke/wailord/
-     :alt: Updates
-
-
-Wailord writes ORCA_ inputs and job scripts for a set of calculations.
-The `first example <https://wailord.xyz/usage>`_ varies the basis set of a
-hydrogen molecule and checks the charge, multiplicity and method in both
-files. It runs without ORCA or a scheduler.
-
-.. code-block:: sh
+.. code:: bash
 
    python -m pip install wailord
 
-Read the `installation guide <https://wailord.xyz/installation>`_ for the
-optional readers and the `manual <https://wailord.xyz/>`_ for the API.
-Cite the software through ZenodoDOI_. Wailord is distributed under the GNU
-General Public License v3.
+Read the `installation guide <https://wailord.xyz/installation>`__ for
+optional readers, `compare results for different
+charges <https://wailord.xyz/results>`__ or look up a function in the `API
+reference <https://wailord.xyz/source/wailord>`__.
 
-Features
---------
+Prepare and read a batch
+========================
 
-* Generate a directory tree from XYZ files, a YAML calculation matrix and
-  a job template. Each calculation has its own input file.
-* Check the generated scripts before submission. The harness uses
+- Use ``wailord.io.inp.inpGenerator`` to combine XYZ files, a YAML matrix and
+  a job template. Each calculation has its own input. Split-job syntax is
+  unsupported.
+- Check the generated scripts before submission. Running ``harness.sh`` calls
   ``qsub`` when available and falls back to Bash.
-* Read completed calculations with `chemparseplot <https://chemparseplot.rgoswami.me/>`_.
-  For a single input, use `pychum <https://pychum.rgoswami.me/>`_.
+- Assemble results with ``wailord.io.orca.orcaExp``. Use ``genEBASet`` for
+  energies and angles or ``calc_htst`` for rates.
+- Use ``wailord.exp.cookies`` for an experiment template and
+  ``wailord.io.xyz.coord_block`` to embed coordinates.
 
-Wailord shares the ``rgpkgs`` configuration through ``rgpycrumbs``. See
-``wailord.suite`` for the package settings. Each ORCA calculation has a
-separate input. Split-job syntax is unsupported.
+Choose a reader or a single input writer
+========================================
 
-Credits
--------
+`chemparseplot <https://chemparseplot.rgoswami.me/>`__ reads XYZ files, ORCA
+energies, geometry scans, spectra and populations. Use
+`pychum <https://pychum.rgoswami.me/>`__ to write an individual input with
+``pychum.render_orca``. Wailord shares the ``rgpkgs`` configuration through
+``rgpycrumbs``. See ``wailord.suite`` for the package settings.
 
-* Initially conceived during EFN115F_
-* This package was based off the `audreyr/cookiecutter-pypackage`_ Cookiecutter_ template
-* The image is from `wallhaven.cc`_
-* The favicon is from Bulbagarden_
+.. code:: bash
 
-.. _ORCA: https://orcaforum.kofo.mpg.de/
-.. _EFN115F: https://notendur.hi.is/~hj/reikniefnafr/
-.. _Cookiecutter: https://github.com/audreyr/cookiecutter
-.. _`audreyr/cookiecutter-pypackage`: https://github.com/audreyr/cookiecutter-pypackage
-.. _ZenodoDOI: https://zenodo.org/badge/latestdoi/303189277
-.. _Bulbagarden: https://archives.bulbagarden.net/wiki/File:321Wailord_AG_anime.png
-.. _`wallhaven.cc`: https://wallhaven.cc/w/4xgw53
+   python -m pip install 'wailord[suite]'
 
-Install (rgpkgs suite)
-----------------------
+The suite adds the grammar readers and single-input tools. For eOn CON and
+outcome files use chemparseplot and
+`readcon-core <https://github.com/lode-org/readcon-core>`__ (the
+`readcon <https://pypi.org/project/readcon/>`__ package on PyPI).
 
-Recommended one-shot for the full suite peers (chemparseplot grammar track +
-pychum inputs)::
+Credits and license
+===================
 
-    pip install 'wailord[suite]'
-
-That expands to ``wailord[grammar,pychum]``: grammar-backed XYZ/ORCA text
-parsing and modern ORCA input generation. Hard deps already pull
-``rgpycrumbs`` and ``chemparseplot``; the suite extra adds the optional
-grammar stack and pychum.
-
-Manual peer list (secondary; prefer the suite extra above)::
-
-    pip install 'chemparseplot[grammar]' pychum rgpycrumbs
-
-Role split (rgpkgs suite)
--------------------------
-
-
-Wailord is a **batch / experiment shell** for ORCA workflows.
-
-* **Parse / plot (single file):** ``chemparseplot`` —
-  ``api.parse_xyz``, ``api.parse_orca_final_energy``,
-  ``api.extract_orca_geomscan_energy``, and
-  ``chemparseplot.parse.orca`` (IR / VPT2 / populations / geomscan).
-* **Single-run ORCA inputs:** ``pychum.render_orca`` (TOML + dataclasses).
-* **Batch shell (this package):**
-
-  * multi-job YAML harness generation (``wailord.io.inp.inpGenerator``)
-  * experiment table assembly (``wailord.io.orca.orcaExp``)
-  * HTST rates (``calc_htst``) and bond/angle table helpers (``genEBASet``)
-  * cookiecutter experiment scaffolding (``wailord.exp.cookies``)
-  * thin XYZ embed helpers (``wailord.io.xyz.coord_block``, ``atom_symbols``)
-
-eOn CON/outcome I/O never lives in wailord — use chemparseplot and
-`readcon-core <https://github.com/lode-org/readcon-core>`_ (PyPI:
-`readcon <https://pypi.org/project/readcon/>`_). siuba experiment APIs are
-not part of the suite.
+Wailord began during `EFN115F <https://notendur.hi.is/~hj/reikniefnafr/>`__
+with the `Python package
+template <https://github.com/audreyr/cookiecutter-pypackage>`__ for
+`Cookiecutter <https://github.com/audreyr/cookiecutter>`__. The
+`cover <https://wallhaven.cc/w/4xgw53>`__ comes from wallhaven and the
+`favicon <https://archives.bulbagarden.net/wiki/File:321Wailord_AG_anime.png>`__
+from Bulbagarden. Cite Wailord through
+`Zenodo <https://zenodo.org/badge/latestdoi/303189277>`__. Wailord is
+distributed under the GNU General Public License v3.
