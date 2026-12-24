@@ -112,23 +112,14 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Generate two ORCA inputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Read the energy of each state</a></li>
 <li class="toctree-l1"><a class="reference internal" href="source/modules.html">wailord</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="readme.html">Wailord</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html">Unreleased</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id1">0.3.0 (2026-12-23)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id2">0.2.0 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id3">0.1.5 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id4">0.1.4 (2026-07-18)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id5">0.1.3 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id6">0.1.2 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id7">0.1.1 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id8">0.1.0 (2023-11-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id9">0.0.2 (2020-12-27)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id10">0.0.1 (2020-12-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">Release history</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing to Wailord</a></li>
 <li class="toctree-l1"><a class="reference internal" href="authors.html">Credits</a></li>
 </ul>
 
@@ -174,21 +165,21 @@
       
   <section id="install-wailord">
 <h1>Install Wailord<a class="headerlink" href="#install-wailord" title="Link to this heading">¶</a></h1>
-<p>Use Python 3.11 or newer. The <a class="reference internal" href="usage.html"><span class="doc">two-basis example</span></a> writes
-input files, so you can check the installation before setting up ORCA
-or a scheduler.</p>
+<p>Use Python 3.11 or newer. The <a class="reference internal" href="usage.html"><span class="doc">two-basis example</span></a> writes input
+files, so you can check the installation before setting up ORCA or a
+scheduler.</p>
 <section id="install-from-pypi">
 <h2>Install from PyPI<a class="headerlink" href="#install-from-pypi" title="Link to this heading">¶</a></h2>
 <p>On Linux or macOS, create an isolated environment and activate it.</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 .<span class="w"> </span>.venv/bin/activate
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>wailord
 python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;from importlib.metadata import version; print(version(&#39;wailord&#39;))&quot;</span>
 </pre></div>
 </div>
-<p>On Windows, activate the environment with <code class="docutils literal notranslate"><span class="pre">.venv\\Scripts\\Activate.ps1</span></code>
-in PowerShell. Use the same interpreter for installation and for the example.
-If the import fails, compare <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">show</span> <span class="pre">wailord</span></code> with
+<p>On Windows, activate the environment with <code class="docutils literal notranslate"><span class="pre">.venv\Scripts\Activate.ps1</span></code> in
+PowerShell. Use the same interpreter for installation and for the example. If
+the import fails, compare <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">show</span> <span class="pre">wailord</span></code> with
 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">sys;</span> <span class="pre">print(sys.executable)&quot;</span></code>.</p>
 </section>
 <section id="choose-optional-tools">
@@ -201,12 +192,13 @@ If the import fails, compare <code class="docutils literal notranslate"><span cl
 </section>
 <section id="install-the-checkout">
 <h2>Install the checkout<a class="headerlink" href="#install-the-checkout" title="Link to this heading">¶</a></h2>
-<p>To work on the package or run its tests, install
+<p>To read the sample outputs or run the tests, install
 <a class="reference external" href="https://docs.astral.sh/uv/">uv</a> and use the locked dependencies.</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/HaoZeke/wailord.git
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/HaoZeke/wailord.git
 <span class="nb">cd</span><span class="w"> </span>wailord
 uv<span class="w"> </span>sync<span class="w"> </span>--locked<span class="w"> </span>--extra<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--extra<span class="w"> </span>docs
 uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> </span>pytest<span class="w"> </span>-v
+uv<span class="w"> </span>run<span class="w"> </span>--script<span class="w"> </span>docs/export.py<span class="w"> </span>--check
 uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> </span>sphinx-build<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>-W<span class="w"> </span>--keep-going<span class="w"> </span>docs<span class="w"> </span>genDocs
 </pre></div>
 </div>
@@ -231,6 +223,9 @@ uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> <
 
   <div class="clear"></div>
 </div>
+
+<p style="text-align:center"><a href="https://github.com/HaoZeke/wailord/blob/main/docs/orgmode/installation.org">View the Org source</a></p>
+
 
 <footer class="footer" role="contentinfo">
     &copy; Copyright 2020, Rohit Goswami.

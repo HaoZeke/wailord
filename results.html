@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Read the energy of each state &#8212; Wailord 0.3.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=c03c27c6" />
+    <link rel="stylesheet" type="text/css" href="_static/library/library.css?v=fa49c7df" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <script src="_static/documentation_options.js?v=e259d695"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <link rel="canonical" href="https://wailord.xyz/results.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="wailord" href="source/modules.html" />
+    <link rel="prev" title="Generate two ORCA inputs" href="usage.html" />
+
+ 
+
+<link rel="stylesheet" id="sphinx-library-type" href="_static/library/type-book.css" type="text/css" />
+<link rel="stylesheet" href="_static/custom.css" type="text/css" />
+<meta name="viewport" content="width=device-width, initial-scale=0.9" />
+<script>
+  mobile_menu_content = "";
+  function toggleMenu() {
+    var div = document.getElementsByClassName("document").item(0);
+    var btn = document.getElementById("menu-toggler");
+    if(div.classList.contains("mobile-show")) {
+      div.classList.remove("mobile-show");
+      btn.innerHTML = mobile_menu_content;
+    }
+    else {
+      div.classList.add("mobile-show");
+      mobile_menu_content = btn.innerHTML;
+      btn.innerHTML = btn.getAttribute("data-open");
+    }
+  }
+</script>
+<!-- Antics analytics -->
+<script defer src="https://antics-api.turtletech.us/antics.js"></script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var t=e.target;if(!t||typeof t.closest!=='function')return;var a=t.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
+
+  </head>
+<body class="sepia">
+<div class="document">
+
+  
+  <nav class="mobile-menu" role="navigation">
+    
+  <button type="button" id="menu-toggler" onclick="toggleMenu();"
+    data-open="× Close">≡ Menu</button>
+  <a href="index.html">Wailord</a>
+  <noscript>
+    <div>
+      JavaScript is required to open/close mobile menu.
+    </div>
+  </noscript>
+  </nav>
+  
+
+  
+  <nav class="sphinxsidebar" role="navigation" aria-label="main navigation">
+    
+
+
+<h1 class="logo ">
+  <a href="index.html">Wailord</a>
+</h1>
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<h3>Links</h3>
+<ul>
+  
+  <li class="toctree-l1"><a href="https://github.com/HaoZeke/wailord">Github</a></li>
+  
+  <li class="toctree-l1"><a href="https://liberapay.com/rohit/donate">Donate</a></li>
+  
+  <li class="toctree-l1"><a href="https://rgoswami.me">Personal</a></li>
+  
+</ul>
+<h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Using Wailord</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Install Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Generate two ORCA inputs</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Read the energy of each state</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#read-the-sample-tree">Read the sample tree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#check-a-table-from-your-own-runs">Check a table from your own runs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="source/modules.html">wailord</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="readme.html">Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">Release history</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing to Wailord</a></li>
+<li class="toctree-l1"><a class="reference internal" href="authors.html">Credits</a></li>
+</ul>
+
+<h3>Page Contents</h3>
+<ul>
+<li><a class="reference internal" href="#">Read the energy of each state</a><ul>
+<li><a class="reference internal" href="#read-the-sample-tree">Read the sample tree</a></li>
+<li><a class="reference internal" href="#check-a-table-from-your-own-runs">Check a table from your own runs</a></li>
+</ul>
+</li>
+</ul>
+<script>
+  function toggleMode(theme) {
+    document.body.className = theme;
+    localStorage.setItem("sphinx-library-mode", theme);
+  }
+  var theme = localStorage.getItem("sphinx-library-mode");
+  if(theme !== null)
+    toggleMode(theme);
+</script>
+<h3>Reading Mode</h3>
+
+<button type="button" onclick="toggleMode('light');">Light</button>
+<button type="button" onclick="toggleMode('sepia');">Sepia</button>
+<button type="button" onclick="toggleMode('dark');">Dark</button>
+
+<noscript>
+  <div>
+    JavaScript is required to toggle reading modes.
+  </div>
+</noscript>
+  </nav>
+  <div class="documentwrapper">
+    <nav class="related breadcrumbs" role="navigation">
+  <a class="nav-item" href="index.html">Index</a>
+  <span class="delim"> &#187;</span>
+  <span class="nav-item">Read the energy of each state</span>
+    </nav>
+    
+
+    <main class="body" role="main" id="main">
+      
+  <section id="read-the-energy-of-each-state">
+<h1>Read the energy of each state<a class="headerlink" href="#read-the-energy-of-each-state" title="Link to this heading">¶</a></h1>
+<p>A neutral water molecule and its dication can both have a singlet state. A
+table indexed by spin alone loses that distinction. Read the charge and
+multiplicity together, then check an energy against the original output.</p>
+<section id="read-the-sample-tree">
+<h2>Read the sample tree<a class="headerlink" href="#read-the-sample-tree" title="Link to this heading">¶</a></h2>
+<p>Follow the <a class="reference internal" href="installation.html"><span class="doc">checkout instructions</span></a>. The sample calculation
+files are in <code class="docutils literal notranslate"><span class="pre">tests/io/orca/test_spin/water</span></code> in the repository. Run from its
+top-level <code class="docutils literal notranslate"><span class="pre">wailord</span></code> directory.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> </span>python<span class="w"> </span>docs/examples/read_water.py
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;Read the example water runs from the root of the Wailord checkout.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">wailord.io.orca</span><span class="w"> </span><span class="kn">import</span> <span class="n">genEBASet</span>
+
+<span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;tests/io/orca/test_spin/water&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">root</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+    <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span>
+        <span class="s2">&quot;Run from the Wailord checkout containing the sample outputs.&quot;</span>
+    <span class="p">)</span>
+
+<span class="n">table</span> <span class="o">=</span> <span class="n">genEBASet</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">deci</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="si">}</span><span class="s2"> states&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">charge</span><span class="p">,</span> <span class="n">spin</span><span class="p">,</span> <span class="n">energy</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">charge</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">spin</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">final_energy</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">charge</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">spin</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">energy</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s1">&#39;hartree&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2"> hartree&quot;</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>The table contains 14 states. Among them are two singlets.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Charge</p></th>
+<th class="head"><p>State</p></th>
+<th class="head"><p>Final energy (hartree)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>singlet</p></td>
+<td><p>-75.585401368678</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>singlet</p></td>
+<td><p>-74.154407545280</p></td>
+</tr>
+</tbody>
+</table>
+<p>Open <code class="docutils literal notranslate"><span class="pre">wailordFold/O1H2_water/UHF/spin_01/SP/3-21G/orca.out</span></code> under the sample
+directory. The last <code class="docutils literal notranslate"><span class="pre">FINAL</span> <span class="pre">SINGLE</span> <span class="pre">POINT</span> <span class="pre">ENERGY</span></code> line gives the first value.
+Repeat with <code class="docutils literal notranslate"><span class="pre">spin_21</span></code> for the second. These outputs exercise the reader. The
+energies refer to different electron counts.</p>
+</section>
+<section id="check-a-table-from-your-own-runs">
+<h2>Check a table from your own runs<a class="headerlink" href="#check-a-table-from-your-own-runs" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Point <code class="docutils literal notranslate"><span class="pre">root</span></code> at a directory with completed outputs. The
+<a class="reference internal" href="usage.html"><span class="doc">hydrogen example</span></a> stops at input generation, so its files
+contain no energies.</p></li>
+<li><p>Keep the units attached until you select the unit for display. The <code class="docutils literal notranslate"><span class="pre">deci</span></code>
+argument sets the number of decimal places in the table.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">full=True</span></code> to keep the file paths and final coordinates. The geometry
+angle uses the first three atoms, so use a system with at least three atoms
+for this table.</p></li>
+<li><p>If the reader reports a state mismatch, compare the charge and multiplicity
+on the coordinate line with the folder name. Check the input before grouping
+results across runs.</p></li>
+</ul>
+</section>
+</section>
+
+
+    </main>
+    <nav class="related bottom" role="navigation">
+  <a class="prev" href="usage.html" title="Previous">
+    &larr; Generate two ORCA inputs
+  </a>
+  <a class="next" href="source/modules.html" title="Next">
+    wailord &rarr;
+  </a>
+  <div class="clear"></div>
+    </nav>
+    
+
+  </div>
+
+  <div class="clear"></div>
+</div>
+
+<p style="text-align:center"><a href="https://github.com/HaoZeke/wailord/blob/main/docs/orgmode/results.org">View the Org source</a></p>
+
+
+<footer class="footer" role="contentinfo">
+    &copy; Copyright 2020, Rohit Goswami.
+  
+  Created using <a href="http://sphinx-doc.org/">Sphinx</a> with
+  <a href="https://github.com/vsalvino/sphinx-library">Library</a> theme.
+  
+  <a href="_sources/results.rst.txt" rel="nofollow">Page source</a>
+</footer>
+<div style="text-align:center;padding:0.75rem 0 1.25rem;font-size:0.85em;opacity:0.85;">
+  <span>Analytics by <a href="https://antics.turtletech.us/" target="_blank" rel="noopener noreferrer">Antics</a> provided by <a href="https://turtletech.us/" target="_blank" rel="noopener noreferrer">TurtleTech ehf</a></span>
+</div>
+
+  </body>
+</html>

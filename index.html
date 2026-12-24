@@ -106,23 +106,14 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Install Wailord</a></li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Generate two ORCA inputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Read the energy of each state</a></li>
 <li class="toctree-l1"><a class="reference internal" href="source/modules.html">wailord</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="readme.html">Wailord</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html">Unreleased</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id1">0.3.0 (2026-12-23)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id2">0.2.0 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id3">0.1.5 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id4">0.1.4 (2026-07-18)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id5">0.1.3 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id6">0.1.2 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id7">0.1.1 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id8">0.1.0 (2023-11-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id9">0.0.2 (2020-12-27)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id10">0.0.1 (2020-12-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">Release history</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing to Wailord</a></li>
 <li class="toctree-l1"><a class="reference internal" href="authors.html">Credits</a></li>
 </ul>
 <script>
@@ -161,7 +152,11 @@
 <p>Prepare a set of ORCA calculations from one geometry or a directory of XYZ
 files. Wailord writes an input and a copy of your job template for each
 combination of method, charge, multiplicity, calculation and basis set.</p>
-<p>Start with <a class="reference internal" href="installation.html"><span class="doc">Install Wailord</span></a>, then <a class="reference internal" href="usage.html"><span class="doc">generate two inputs for hydrogen</span></a>. The example checks both files before you submit a calculation.</p>
+<p><a class="reference internal" href="installation.html"><span class="doc">Install Wailord</span></a> and
+<a class="reference internal" href="usage.html"><span class="doc">generate two inputs for hydrogen</span></a>. Then
+<a class="reference internal" href="results.html"><span class="doc">read the energies of 14 water calculations</span></a> from the sample
+outputs. You can work through both examples without running ORCA or submitting
+a job.</p>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Using Wailord</span></p>
 <ul>
@@ -177,6 +172,11 @@ combination of method, charge, multiplicity, calculation and basis set.</p>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#change-one-thing-at-a-time">Change one thing at a time</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Read the energy of each state</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="results.html#read-the-sample-tree">Read the sample tree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results.html#check-a-table-from-your-own-runs">Check a table from your own runs</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="source/modules.html">wailord</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="source/wailord.html">wailord package</a></li>
 </ul>
@@ -187,18 +187,8 @@ combination of method, charge, multiplicity, calculation and basis set.</p>
 <p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="readme.html">Wailord</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html">Unreleased</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id1">0.3.0 (2026-12-23)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id2">0.2.0 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id3">0.1.5 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id4">0.1.4 (2026-07-18)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id5">0.1.3 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id6">0.1.2 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id7">0.1.1 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id8">0.1.0 (2023-11-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id9">0.0.2 (2020-12-27)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id10">0.0.1 (2020-12-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">Release history</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing to Wailord</a></li>
 <li class="toctree-l1"><a class="reference internal" href="authors.html">Credits</a></li>
 </ul>
 </div>
@@ -220,6 +210,9 @@ or <a class="reference internal" href="search.html"><span class="std std-ref">Se
 
   <div class="clear"></div>
 </div>
+
+<p style="text-align:center"><a href="https://github.com/HaoZeke/wailord/blob/main/docs/orgmode/index.org">View the Org source</a></p>
+
 
 <footer class="footer" role="contentinfo">
     &copy; Copyright 2020, Rohit Goswami.

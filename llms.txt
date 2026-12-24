@@ -8,9 +8,10 @@ PyPI: wailord
 
 ## Documentation
 
-- [Installation](https://wailord.xyz/installation.html)
-- [Generate two ORCA inputs](https://wailord.xyz/usage.html)
-- [API Reference](https://wailord.xyz/source/wailord.html)
+- [Installation](https://wailord.xyz/installation)
+- [Generate two ORCA inputs](https://wailord.xyz/usage)
+- [Read the energy of each state](https://wailord.xyz/results)
+- [API Reference](https://wailord.xyz/source/wailord)
 - [Full Reference](https://wailord.xyz/llms-full.txt)
 
 ## Ecosystem Siblings

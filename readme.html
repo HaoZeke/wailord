@@ -23,7 +23,7 @@
     <link rel="canonical" href="https://wailord.xyz/readme.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Unreleased" href="history.html" />
+    <link rel="next" title="Release history" href="history.html" />
     <link rel="prev" title="wailord.suite module" href="source/wailord.suite.html" />
 
  
@@ -107,33 +107,23 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Install Wailord</a></li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Generate two ORCA inputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Read the energy of each state</a></li>
 <li class="toctree-l1"><a class="reference internal" href="source/modules.html">wailord</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Wailord</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html">Unreleased</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id1">0.3.0 (2026-12-23)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id2">0.2.0 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id3">0.1.5 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id4">0.1.4 (2026-07-18)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id5">0.1.3 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id6">0.1.2 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id7">0.1.1 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id8">0.1.0 (2023-11-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id9">0.0.2 (2020-12-27)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id10">0.0.1 (2020-12-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">Release history</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing to Wailord</a></li>
 <li class="toctree-l1"><a class="reference internal" href="authors.html">Credits</a></li>
 </ul>
 
 <h3>Page Contents</h3>
 <ul>
 <li><a class="reference internal" href="#">Wailord</a><ul>
-<li><a class="reference internal" href="#features">Features</a></li>
-<li><a class="reference internal" href="#credits">Credits</a></li>
-<li><a class="reference internal" href="#install-rgpkgs-suite">Install (rgpkgs suite)</a></li>
-<li><a class="reference internal" href="#role-split-rgpkgs-suite">Role split (rgpkgs suite)</a></li>
+<li><a class="reference internal" href="#prepare-and-read-a-batch">Prepare and read a batch</a></li>
+<li><a class="reference internal" href="#choose-a-reader-or-a-single-input-writer">Choose a reader or a single input writer</a></li>
+<li><a class="reference internal" href="#credits-and-license">Credits and license</a></li>
 </ul>
 </li>
 </ul>
@@ -170,8 +160,8 @@
       
   <section id="wailord">
 <h1>Wailord<a class="headerlink" href="#wailord" title="Link to this heading">¶</a></h1>
-<img alt="Logo of sorts from wallhaven" src="https://raw.githubusercontent.com/HaoZeke/wailord/main/docs/img/cover.jpeg" />
-<a class="reference external image-reference" href="https://pypi.python.org/pypi/wailord"><img alt="https://img.shields.io/pypi/v/wailord.svg" src="https://img.shields.io/pypi/v/wailord.svg" />
+<img alt="Wailord cover" src="https://raw.githubusercontent.com/HaoZeke/wailord/main/docs/img/cover.jpeg" />
+<a class="reference external image-reference" href="https://pypi.org/project/wailord/"><img alt="https://img.shields.io/pypi/v/wailord.svg" src="https://img.shields.io/pypi/v/wailord.svg" />
 </a>
 <a class="reference external image-reference" href="https://zenodo.org/badge/latestdoi/303189277"><img alt="Zenodo Status" src="https://zenodo.org/badge/303189277.svg" />
 </a>
@@ -179,81 +169,58 @@
 </a>
 <a class="reference external image-reference" href="https://app.netlify.com/sites/wailord/deploys"><img alt="Documentation Status" src="https://api.netlify.com/api/v1/badges/2209e709-8d41-46ee-bf4d-0b116f9243b1/deploy-status" />
 </a>
-<a class="reference external image-reference" href="https://pyup.io/repos/github/HaoZeke/wailord/"><img alt="Updates" src="https://pyup.io/repos/github/HaoZeke/wailord/shield.svg" />
-</a>
-<p>Wailord writes <a class="reference external" href="https://orcaforum.kofo.mpg.de/">ORCA</a> inputs and job scripts for a set of calculations.
-The <a class="reference external" href="https://wailord.xyz/usage">first example</a> varies the basis set of a
-hydrogen molecule and checks the charge, multiplicity and method in both
-files. It runs without ORCA or a scheduler.</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>wailord
+<p>Wailord writes <a class="reference external" href="https://orcaforum.kofo.mpg.de/">ORCA</a> inputs and job
+scripts for a set of calculations. The <a class="reference external" href="https://wailord.xyz/usage">first
+example</a> varies the basis set of a hydrogen
+molecule and checks the charge, multiplicity and method in both files. It runs
+without ORCA or a scheduler.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>wailord
 </pre></div>
 </div>
-<p>Read the <a class="reference external" href="https://wailord.xyz/installation">installation guide</a> for the
-optional readers and the <a class="reference external" href="https://wailord.xyz/">manual</a> for the API.
-Cite the software through <a class="reference external" href="https://zenodo.org/badge/latestdoi/303189277">ZenodoDOI</a>. Wailord is distributed under the GNU
-General Public License v3.</p>
-<section id="features">
-<h2>Features<a class="headerlink" href="#features" title="Link to this heading">¶</a></h2>
+<p>Read the <a class="reference external" href="https://wailord.xyz/installation">installation guide</a> for
+optional readers, <a class="reference external" href="https://wailord.xyz/results">compare results for different
+charges</a> or look up a function in the <a class="reference external" href="https://wailord.xyz/source/wailord">API
+reference</a>.</p>
+<section id="prepare-and-read-a-batch">
+<h2>Prepare and read a batch<a class="headerlink" href="#prepare-and-read-a-batch" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Generate a directory tree from XYZ files, a YAML calculation matrix and
-a job template. Each calculation has its own input file.</p></li>
-<li><p>Check the generated scripts before submission. The harness uses
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">wailord.io.inp.inpGenerator</span></code> to combine XYZ files, a YAML matrix and
+a job template. Each calculation has its own input. Split-job syntax is
+unsupported.</p></li>
+<li><p>Check the generated scripts before submission. Running <code class="docutils literal notranslate"><span class="pre">harness.sh</span></code> calls
 <code class="docutils literal notranslate"><span class="pre">qsub</span></code> when available and falls back to Bash.</p></li>
-<li><p>Read completed calculations with <a class="reference external" href="https://chemparseplot.rgoswami.me/">chemparseplot</a>.
-For a single input, use <a class="reference external" href="https://pychum.rgoswami.me/">pychum</a>.</p></li>
-</ul>
-<p>Wailord shares the <code class="docutils literal notranslate"><span class="pre">rgpkgs</span></code> configuration through <code class="docutils literal notranslate"><span class="pre">rgpycrumbs</span></code>. See
-<code class="docutils literal notranslate"><span class="pre">wailord.suite</span></code> for the package settings. Each ORCA calculation has a
-separate input. Split-job syntax is unsupported.</p>
-</section>
-<section id="credits">
-<h2>Credits<a class="headerlink" href="#credits" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>Initially conceived during <a class="reference external" href="https://notendur.hi.is/~hj/reikniefnafr/">EFN115F</a></p></li>
-<li><p>This package was based off the <a class="reference external" href="https://github.com/audreyr/cookiecutter-pypackage">audreyr/cookiecutter-pypackage</a> <a class="reference external" href="https://github.com/audreyr/cookiecutter">Cookiecutter</a> template</p></li>
-<li><p>The image is from <a class="reference external" href="https://wallhaven.cc/w/4xgw53">wallhaven.cc</a></p></li>
-<li><p>The favicon is from <a class="reference external" href="https://archives.bulbagarden.net/wiki/File:321Wailord_AG_anime.png">Bulbagarden</a></p></li>
+<li><p>Assemble results with <code class="docutils literal notranslate"><span class="pre">wailord.io.orca.orcaExp</span></code>. Use <code class="docutils literal notranslate"><span class="pre">genEBASet</span></code> for
+energies and angles or <code class="docutils literal notranslate"><span class="pre">calc_htst</span></code> for rates.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">wailord.exp.cookies</span></code> for an experiment template and
+<code class="docutils literal notranslate"><span class="pre">wailord.io.xyz.coord_block</span></code> to embed coordinates.</p></li>
 </ul>
 </section>
-<section id="install-rgpkgs-suite">
-<h2>Install (rgpkgs suite)<a class="headerlink" href="#install-rgpkgs-suite" title="Link to this heading">¶</a></h2>
-<p>Recommended one-shot for the full suite peers (chemparseplot grammar track +
-pychum inputs):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="s1">&#39;wailord[suite]&#39;</span>
+<section id="choose-a-reader-or-a-single-input-writer">
+<h2>Choose a reader or a single input writer<a class="headerlink" href="#choose-a-reader-or-a-single-input-writer" title="Link to this heading">¶</a></h2>
+<p><a class="reference external" href="https://chemparseplot.rgoswami.me/">chemparseplot</a> reads XYZ files, ORCA
+energies, geometry scans, spectra and populations. Use
+<a class="reference external" href="https://pychum.rgoswami.me/">pychum</a> to write an individual input with
+<code class="docutils literal notranslate"><span class="pre">pychum.render_orca</span></code>. Wailord shares the <code class="docutils literal notranslate"><span class="pre">rgpkgs</span></code> configuration through
+<code class="docutils literal notranslate"><span class="pre">rgpycrumbs</span></code>. See <code class="docutils literal notranslate"><span class="pre">wailord.suite</span></code> for the package settings.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;wailord[suite]&#39;</span>
 </pre></div>
 </div>
-<p>That expands to <code class="docutils literal notranslate"><span class="pre">wailord[grammar,pychum]</span></code>: grammar-backed XYZ/ORCA text
-parsing and modern ORCA input generation. Hard deps already pull
-<code class="docutils literal notranslate"><span class="pre">rgpycrumbs</span></code> and <code class="docutils literal notranslate"><span class="pre">chemparseplot</span></code>; the suite extra adds the optional
-grammar stack and pychum.</p>
-<p>Manual peer list (secondary; prefer the suite extra above):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="s1">&#39;chemparseplot[grammar]&#39;</span> <span class="n">pychum</span> <span class="n">rgpycrumbs</span>
-</pre></div>
-</div>
+<p>The suite adds the grammar readers and single-input tools. For eOn CON and
+outcome files use chemparseplot and
+<a class="reference external" href="https://github.com/lode-org/readcon-core">readcon-core</a> (the
+<a class="reference external" href="https://pypi.org/project/readcon/">readcon</a> package on PyPI).</p>
 </section>
-<section id="role-split-rgpkgs-suite">
-<h2>Role split (rgpkgs suite)<a class="headerlink" href="#role-split-rgpkgs-suite" title="Link to this heading">¶</a></h2>
-<p>Wailord is a <strong>batch / experiment shell</strong> for ORCA workflows.</p>
-<ul class="simple">
-<li><p><strong>Parse / plot (single file):</strong> <code class="docutils literal notranslate"><span class="pre">chemparseplot</span></code> —
-<code class="docutils literal notranslate"><span class="pre">api.parse_xyz</span></code>, <code class="docutils literal notranslate"><span class="pre">api.parse_orca_final_energy</span></code>,
-<code class="docutils literal notranslate"><span class="pre">api.extract_orca_geomscan_energy</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">chemparseplot.parse.orca</span></code> (IR / VPT2 / populations / geomscan).</p></li>
-<li><p><strong>Single-run ORCA inputs:</strong> <code class="docutils literal notranslate"><span class="pre">pychum.render_orca</span></code> (TOML + dataclasses).</p></li>
-<li><p><strong>Batch shell (this package):</strong></p>
-<ul>
-<li><p>multi-job YAML harness generation (<code class="docutils literal notranslate"><span class="pre">wailord.io.inp.inpGenerator</span></code>)</p></li>
-<li><p>experiment table assembly (<code class="docutils literal notranslate"><span class="pre">wailord.io.orca.orcaExp</span></code>)</p></li>
-<li><p>HTST rates (<code class="docutils literal notranslate"><span class="pre">calc_htst</span></code>) and bond/angle table helpers (<code class="docutils literal notranslate"><span class="pre">genEBASet</span></code>)</p></li>
-<li><p>cookiecutter experiment scaffolding (<code class="docutils literal notranslate"><span class="pre">wailord.exp.cookies</span></code>)</p></li>
-<li><p>thin XYZ embed helpers (<code class="docutils literal notranslate"><span class="pre">wailord.io.xyz.coord_block</span></code>, <code class="docutils literal notranslate"><span class="pre">atom_symbols</span></code>)</p></li>
-</ul>
-</li>
-</ul>
-<p>eOn CON/outcome I/O never lives in wailord — use chemparseplot and
-<a class="reference external" href="https://github.com/lode-org/readcon-core">readcon-core</a> (PyPI:
-<a class="reference external" href="https://pypi.org/project/readcon/">readcon</a>). siuba experiment APIs are
-not part of the suite.</p>
+<section id="credits-and-license">
+<h2>Credits and license<a class="headerlink" href="#credits-and-license" title="Link to this heading">¶</a></h2>
+<p>Wailord began during <a class="reference external" href="https://notendur.hi.is/~hj/reikniefnafr/">EFN115F</a>
+with the <a class="reference external" href="https://github.com/audreyr/cookiecutter-pypackage">Python package
+template</a> for
+<a class="reference external" href="https://github.com/audreyr/cookiecutter">Cookiecutter</a>. The
+<a class="reference external" href="https://wallhaven.cc/w/4xgw53">cover</a> comes from wallhaven and the
+<a class="reference external" href="https://archives.bulbagarden.net/wiki/File:321Wailord_AG_anime.png">favicon</a>
+from Bulbagarden. Cite Wailord through
+<a class="reference external" href="https://zenodo.org/badge/latestdoi/303189277">Zenodo</a>. Wailord is
+distributed under the GNU General Public License v3.</p>
 </section>
 </section>
 
@@ -264,7 +231,7 @@ not part of the suite.</p>
     &larr; wailord.suite module
   </a>
   <a class="next" href="history.html" title="Next">
-    Unreleased &rarr;
+    Release history &rarr;
   </a>
   <div class="clear"></div>
     </nav>
@@ -274,6 +241,9 @@ not part of the suite.</p>
 
   <div class="clear"></div>
 </div>
+
+<p style="text-align:center"><a href="https://github.com/HaoZeke/wailord/blob/main/docs/orgmode/readme.org">View the Org source</a></p>
+
 
 <footer class="footer" role="contentinfo">
     &copy; Copyright 2020, Rohit Goswami.

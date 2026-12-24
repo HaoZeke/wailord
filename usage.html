@@ -23,7 +23,7 @@
     <link rel="canonical" href="https://wailord.xyz/usage.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="wailord" href="source/modules.html" />
+    <link rel="next" title="Read the energy of each state" href="results.html" />
     <link rel="prev" title="Install Wailord" href="installation.html" />
 
  
@@ -112,23 +112,14 @@
 <li class="toctree-l2"><a class="reference internal" href="#change-one-thing-at-a-time">Change one thing at a time</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Read the energy of each state</a></li>
 <li class="toctree-l1"><a class="reference internal" href="source/modules.html">wailord</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="readme.html">Wailord</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html">Unreleased</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id1">0.3.0 (2026-12-23)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id2">0.2.0 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id3">0.1.5 (2026-07-19)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id4">0.1.4 (2026-07-18)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id5">0.1.3 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id6">0.1.2 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id7">0.1.1 (2026-07-09)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id8">0.1.0 (2023-11-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id9">0.0.2 (2020-12-27)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html#id10">0.0.1 (2020-12-15)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">Release history</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing to Wailord</a></li>
 <li class="toctree-l1"><a class="reference internal" href="authors.html">Credits</a></li>
 </ul>
 
@@ -174,10 +165,11 @@
       
   <section id="generate-two-orca-inputs">
 <h1>Generate two ORCA inputs<a class="headerlink" href="#generate-two-orca-inputs" title="Link to this heading">¶</a></h1>
-<p>How does changing the basis set affect the energy of a hydrogen molecule?
-Keep the geometry, method, charge and multiplicity fixed and prepare one
-single-point calculation for each basis. You only need <a class="reference internal" href="installation.html"><span class="doc">Wailord</span></a> to prepare the files. The example runs no calculation and
-submits no job.</p>
+<p>How does changing the basis set affect the energy of a hydrogen molecule? Keep
+the geometry, method, charge and multiplicity fixed and prepare one
+single-point calculation for each basis. You only need
+<a class="reference internal" href="installation.html"><span class="doc">Wailord</span></a> to prepare the files. The example runs no
+calculation and submits no job.</p>
 <section id="build-the-directory-tree">
 <h2>Build the directory tree<a class="headerlink" href="#build-the-directory-tree" title="Link to this heading">¶</a></h2>
 <p>In an empty directory, save the following example as
@@ -221,36 +213,37 @@ because the script writes those files on every run.</p>
 </section>
 <section id="check-the-result">
 <h2>Check the result<a class="headerlink" href="#check-the-result" title="Link to this heading">¶</a></h2>
-<p>You should see two paths. The last part of each line is the first line
-of the corresponding ORCA input.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>wailordFold/H2_h2/RHF/spin_01/SP/3-21G/orca.inp !RHF 3-21G SP
+<p>You should see two paths. The last part of each line is the first line of the
+corresponding ORCA input.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>wailordFold/H2_h2/RHF/spin_01/SP/3-21G/orca.inp !RHF 3-21G SP
 wailordFold/H2_h2/RHF/spin_01/SP/6-31G/orca.inp !RHF 6-31G SP
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">*xyz</span> <span class="pre">0</span> <span class="pre">1</span></code> line gives the total charge and multiplicity. Both inputs
 describe neutral hydrogen in a singlet state. Inspect the two coordinate
 blocks before using your own job template.</p>
-<p>The template here contains a comment only. For a calculation, put the
-ORCA command appropriate to your installation in <code class="docutils literal notranslate"><span class="pre">basejob.sh</span></code> and generate
-the tree again. Inspect <code class="docutils literal notranslate"><span class="pre">harness.sh</span></code> first. Running it submits the job
-scripts with <code class="docutils literal notranslate"><span class="pre">qsub</span></code> when available and executes them with Bash otherwise.</p>
+<p>The template here contains a comment only. For a calculation, put the ORCA
+command appropriate to your installation in <code class="docutils literal notranslate"><span class="pre">basejob.sh</span></code> and generate the
+tree again. Inspect <code class="docutils literal notranslate"><span class="pre">harness.sh</span></code> first. Running it submits the job scripts
+with <code class="docutils literal notranslate"><span class="pre">qsub</span></code> when available and executes them with Bash otherwise.</p>
 </section>
 <section id="change-one-thing-at-a-time">
 <h2>Change one thing at a time<a class="headerlink" href="#change-one-thing-at-a-time" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>More geometries.</strong> Point <code class="docutils literal notranslate"><span class="pre">xyz</span></code> at a directory of XYZ files. Run from
-the directory containing the YAML file and give each geometry a unique
-filename. Two geometries and two bases produce four inputs.</p></li>
+<li><p><strong>More geometries.</strong> Point <code class="docutils literal notranslate"><span class="pre">xyz</span></code> at a directory of XYZ files. Run from the
+directory containing the YAML file and give each geometry a unique filename.
+Two geometries and two bases produce four inputs.</p></li>
 <li><p><strong>Different spin states.</strong> Write each pair as a quoted string such as
-<code class="docutils literal notranslate"><span class="pre">&quot;1</span> <span class="pre">2&quot;</span></code> for a doublet cation. If two states share the same directory
-name, split them across experiments. The coordinate line records both
-numbers even when the directory name is ambiguous.</p></li>
+<code class="docutils literal notranslate"><span class="pre">&quot;1</span> <span class="pre">2&quot;</span></code> for a doublet cation. Two states can share a folder name, for
+example <code class="docutils literal notranslate"><span class="pre">&quot;1</span> <span class="pre">12&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;11</span> <span class="pre">2&quot;</span></code>. Wailord rejects that pair. Split the
+states across experiments.</p></li>
 <li><p><strong>Missing scripts.</strong> Check that <code class="docutils literal notranslate"><span class="pre">jobscript</span></code> names a file beside the YAML
 file. Wailord copies that template into each calculation directory.</p></li>
 </ul>
-<p>Use <a class="reference external" href="https://pychum.rgoswami.me/">pychum</a> for an individual input.
-For completed runs, <a class="reference external" href="https://chemparseplot.rgoswami.me/">chemparseplot</a>
-provides output readers and plots.</p>
+<p>Use <a class="reference external" href="https://pychum.rgoswami.me/">pychum</a> for an individual input. For
+completed runs, <a class="reference external" href="https://chemparseplot.rgoswami.me/">chemparseplot</a>
+provides output readers and plots. The <a class="reference internal" href="results.html"><span class="doc">water example</span></a> shows
+how Wailord joins the results for several states.</p>
 </section>
 </section>
 
@@ -260,8 +253,8 @@ provides output readers and plots.</p>
   <a class="prev" href="installation.html" title="Previous">
     &larr; Install Wailord
   </a>
-  <a class="next" href="source/modules.html" title="Next">
-    wailord &rarr;
+  <a class="next" href="results.html" title="Next">
+    Read the energy of each state &rarr;
   </a>
   <div class="clear"></div>
     </nav>
@@ -271,6 +264,9 @@ provides output readers and plots.</p>
 
   <div class="clear"></div>
 </div>
+
+<p style="text-align:center"><a href="https://github.com/HaoZeke/wailord/blob/main/docs/orgmode/usage.org">View the Org source</a></p>
+
 
 <footer class="footer" role="contentinfo">
     &copy; Copyright 2020, Rohit Goswami.
