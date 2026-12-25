@@ -2,7 +2,7 @@
 name = "wailord"
 version = "0.3.0"
 description = "Wailord is a python library to interact with ORCA"
-readme = "README.rst"
+readme = "README.md"
 # LICENSE is GPLv3; keep packaging metadata aligned for pip check / conda-forge.
 license = {text = "GPL-3.0-only"}
 authors = [
@@ -19,8 +19,7 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 requires-python = ">=3.11"
-# Runtime-only deps (docs/lint stay in optional/pdm groups). All of these are on
-# conda-forge so `pip check` can pass in a conda env without workarounds.
+# conda-forge has each of these, so `pip check` passes in a conda environment.
 dependencies = [
     "rgpycrumbs>=1.10.10",
     "chemparseplot>=1.16.0",
@@ -46,14 +45,6 @@ test = [
   "pytest-datadir>=1.5.0",
   "chemparseplot[grammar]>=1.16.0",
 ]
-docs = [
-  "sphinx>=7.1.2",
-  "sphinxcontrib-apidoc>=0.4.0",
-  "sphinx-copybutton>=0.5.2",
-  "sphinx-sitemap>=2.5.1",
-  "sphinx-togglebutton>=0.3.2",
-  "sphinx-library>=1.1.3",
-]
 
 [project.urls]
 Homepage = "https://wailord.xyz"
@@ -68,10 +59,9 @@ build-backend = "hatchling.build"
 include = [
   "wailord/**",
   "/tests",
-  "/README.rst",
+  "/README.md",
   "/LICENSE",
-  "/HISTORY.rst",
-  "/AUTHORS.rst",
+  "/CHANGELOG.md",
   "/pyproject.toml",
 ]
 
@@ -84,7 +74,6 @@ exclude = [
   "/.venv-*",
   "/.github",
   "/docs",
-  "/pdm.lock",
   "/pixi.lock",
   "/pixi.toml",
   "/uv.lock",
@@ -104,27 +93,3 @@ select = [
     "I",
     "RUF",
 ]
-
-[tool.pdm]
-[tool.pdm.dev-dependencies]
-lint = [
-    "ruff>=0.0.17",
-]
-docs = [
-    "sphinx>=7.1.2",
-    "sphinxcontrib-apidoc>=0.4.0",
-    "sphinx-copybutton>=0.5.2",
-    "sphinx-sitemap>=2.5.1",
-    "sphinx-togglebutton>=0.3.2",
-]
-test = [
-    "pytest>=7.4.3",
-    "pytest-datadir>=1.5.0",
-]
-
-[tool.pdm.scripts]
-lint = "ruff check wailord"
-all = {composite = ["lint"]}
-
-
-

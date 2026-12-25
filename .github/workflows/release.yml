@@ -1,92 +1,50 @@
-name: Release to PyPI
-permissions:
-  contents: read
+name: release
+
 on:
   push:
-    tags: ["v*"]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: true
-      matrix:
-        python: ["3.11", "3.12"]
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 0
-      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
-        with:
-          python-version: ${{ matrix.python }}
-      - run: uv sync --locked --extra test
-      - run: uv run --no-sync pytest -v
+  wheels:
+    uses: stackhands/.github/.github/workflows/wheels.yml@5f32bbaf32c05f02b53ee0672ddd13ac9c021e3d # main
+    with:
+      pure: true
 
-  build:
-    needs: [test]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 0
-      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
-        with:
-          python-version: "3.12"
-      - name: Assert release version matches tag and pixi.toml
-        env:
-          GITHUB_REF_NAME: ${{ github.ref_name }}
-        run: |
-          python - <<'PY'
-          import os, tomllib
-          from pathlib import Path
-          py_ver = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
-          px_ver = tomllib.loads(Path("pixi.toml").read_text())["project"]["version"]
-          tag_ver = os.environ["GITHUB_REF_NAME"].lstrip("v")
-          assert py_ver == px_ver == tag_ver, f"version mismatch: pyproject={py_ver} pixi={px_ver} tag={tag_ver}"
-          PY
-      - run: uv build
-      - name: Assert clean dist
-        run: |
-          set -euo pipefail
-          ls -la dist/
-          for f in dist/*.tar.gz; do
-            if tar tzf "$f" | grep -E '/\.venv|/\.git/|__pycache__' ; then
-              echo "contaminated sdist: $f" >&2
-              exit 1
-            fi
-          done
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: dist
-          path: dist/
-
+  # PyPI knows no trusted publisher for this project.
   publish:
-    needs: build
+    needs: wheels
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: pypi
     permissions:
+      contents: read
       id-token: write
-      contents: write
     steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: dist
-          path: dist/
-      # Token auth: PyPI trusted publisher not configured for this repo yet.
-      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
           skip-existing: true
-      - name: Create GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_name }}
-          RELEASE_REPO: ${{ github.repository }}
-        run: |
-          if gh release view "$RELEASE_TAG" --repo "$RELEASE_REPO" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" dist/* --repo "$RELEASE_REPO" --clobber
-          else
-            gh release create "$RELEASE_TAG" dist/* \
-              --repo "$RELEASE_REPO" \
-              --title "$RELEASE_TAG" \
-              --generate-notes
-          fi
+
+  release:
+    needs: wheels
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: stackhands/.github/.github/actions/release@5f32bbaf32c05f02b53ee0672ddd13ac9c021e3d # main
+        with:
+          artifacts: dist-*
