@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "wailord"
+message: If you use this software, please cite it with the metadata from this file.
+type: software
+abstract: "An ORCA helper in python."
+authors:
+  - family-names: Goswami
+    given-names: Rohit
+    email: rgoswami@ieee.org
+    orcid: "https://orcid.org/0000-0002-2393-8056"
+repository-code: "https://github.com/HaoZeke/wailord"
+url: "https://wailord.xyz"
+license: GPL-3.0-only
+version: "0.3.0"
+date-released: "2026-12-23"
