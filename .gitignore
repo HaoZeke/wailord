@@ -178,7 +178,6 @@ dmypy.json
 .pyre/
 
 # Docs
-docs/source
 # Created by https://www.toptal.com/developers/gitignore/api/tex
 # Edit at https://www.toptal.com/developers/gitignore?templates=tex
 
@@ -497,4 +496,3 @@ TSWLatexianTemp*
 
 # End of https://www.toptal.com/developers/gitignore/api/tex
 
-/.pdm-python

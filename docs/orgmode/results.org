@@ -16,7 +16,7 @@ uv run --no-sync python docs/examples/read_water.py
 #+end_src
 
 #+begin_export rst
-.. literalinclude:: examples/read_water.py
+.. literalinclude:: ../examples/read_water.py
    :language: python
 #+end_export
 

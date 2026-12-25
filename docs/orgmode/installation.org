@@ -34,10 +34,6 @@ locked dependencies.
 #+begin_src sh
 git clone https://github.com/HaoZeke/wailord.git
 cd wailord
-uv sync --locked --extra test --extra docs
+uv sync --locked --extra test
 uv run --no-sync pytest -v
-uv run --script docs/export.py --check
-uv run --no-sync sphinx-build -b html -W --keep-going docs genDocs
 #+end_src
-
-Start at ~genDocs/index.html~ to read the local manual.

@@ -10,12 +10,12 @@ the files. The example runs no calculation and submits no job.
 
 #+begin_export rst
 In an empty directory, save the following example as
-:download:`two_bases.py <examples/two_bases.py>` and run
+:download:`two_bases.py <../examples/two_bases.py>` and run
 ``python two_bases.py``. It writes the geometry, a job template and a YAML
 configuration in the current directory. Use a fresh directory each time
 because the script writes those files on every run.
 
-.. literalinclude:: examples/two_bases.py
+.. literalinclude:: ../examples/two_bases.py
    :language: python
 #+end_export
 

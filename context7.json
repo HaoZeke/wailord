@@ -2,10 +2,9 @@
   "projectTitle": "wailord",
   "description": "Python library and CLI for reproducible computational chemistry input generation, ORCA/NWChem workflows, and output parsing.",
   "folders": [
-    "docs",
-    "wailord",
-    "src",
-    "examples"
+    "docs/orgmode",
+    "docs/examples",
+    "wailord"
   ],
   "excludeFolders": [
     ".git",

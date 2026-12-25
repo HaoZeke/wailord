@@ -1,8 +1,0 @@
-#+title: Credits
-#+options: toc:nil num:nil
-
-* Development lead
-
-Rohit Goswami <rog32@hi.is>
-
-See the [[https://github.com/HaoZeke/wailord/graphs/contributors][contributor list]] for the people who have worked on Wailord.

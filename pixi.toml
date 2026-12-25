@@ -1,14 +1,26 @@
-[project]
+[workspace]
 name = "wailord"
 version = "0.3.0"
-description = "An ORCA helper"
-authors = ["Rohit Goswami <rog32@hi.is>"]
+description = "Inputs and results of ORCA for a set of calculations"
 channels = ["conda-forge"]
 platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
 
-[tasks]
-
 [dependencies]
-pip = "23.3.1.*"
-python = ">=3.12.*"
-pdm = "2.10.1.*"
+python = ">=3.12"
+
+[feature.docs]
+platforms = ["linux-64", "osx-64", "osx-arm64"]
+
+[feature.docs.dependencies]
+emacs = ">=30"
+python = ">=3.12"
+
+[feature.docs.pypi-dependencies]
+meerkat-stats = { git = "https://github.com/TurtleTech-ehf/meerkat", tag = "v0.10.0", extras = ["site"] }
+wailord = { path = ".", editable = true, extras = ["grammar"] }
+
+[feature.docs.tasks]
+docbld = "sphinx-build -W --keep-going docs/source docs/build"
+
+[environments]
+docs = { features = ["docs"], no-default-feature = true }
