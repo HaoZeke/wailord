@@ -4,7 +4,7 @@
 from_latest_tag = true
 ignore_merge_commits = true
 ignore_fixup_commits = true
-# HISTORY.rst is written by hand
+# CHANGELOG.md is written by hand
 disable_changelog = true
 disable_bump_commit = false
 generate_mono_repository_global_tag = true
@@ -12,9 +12,8 @@ branch_whitelist = ["main"]
 tag_prefix = "v"
 
 pre_bump_hooks = [
-    "bash scripts/set-version.sh {{version}}",
+  "uv run -q https://raw.githubusercontent.com/stackhands/.github/5f32bbaf32c05f02b53ee0672ddd13ac9c021e3d/tools/release/prepare.py {{version}}",
 ]
-post_bump_hooks = []
 
 [git_hooks]
 
@@ -31,3 +30,13 @@ build = { changelog_title = "Build & Packaging" }
 ci = { changelog_title = "CI & Automation" }
 style = { changelog_title = "Code Style", omit_from_changelog = true }
 chore = { changelog_title = "Maintenance", omit_from_changelog = true }
+
+[changelog]
+path = "CHANGELOG.md"
+template = "remote"
+remote = "github.com"
+repository = "wailord"
+owner = "HaoZeke"
+authors = [
+    { signature = "Rohit Goswami", username = "HaoZeke" },
+]
