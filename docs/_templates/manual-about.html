@@ -1,0 +1,4 @@
+<p class="logo"><a href="{{ pathto(master_doc)|e }}">{{ project|e }}</a></p>
+{% if theme_show_version|tobool and version %}
+<p class="description">{{ _('Version') }} {{ version|e }}</p>
+{% endif %}

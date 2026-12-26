@@ -53,6 +53,7 @@ extensions = [
 
 # Sitemap Config
 html_baseurl = "https://wailord.xyz/"
+sitemap_url_scheme = "{link}"
 html_context = {
     "org_pages": sorted(p.stem for p in Path(__file__).with_name("orgmode").glob("*.org")),
 }
@@ -134,7 +135,7 @@ html_theme = "library"
 # Sidebars
 html_sidebars = {
     "**": [
-        "about.html",  # Project name, description, etc.
+        "manual-about.html",
         "searchbox.html",  # Search.
         "extralinks.html",  # Links specified in theme options.
         "globaltoc.html",  # Global table of contents.
@@ -226,5 +227,29 @@ texinfo_documents = [
 
 intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
 
-# sphinx-autobuild docs docs/_build/html
-# replace makefile
+
+def _page_metadata(app, pagename, templatename, context, doctree):
+    """Use a page summary or a named manual entry for reference pages."""
+    from docutils import nodes
+
+    meta = dict(context.get("meta") or {})
+    if not meta.get("image") and not meta.get("cover"):
+        meta["cover"] = html_baseurl + "_static/preview.png"
+    if not meta.get("description"):
+        summary = (
+            "Prepare ORCA inputs with Wailord. Start with an XYZ file, select "
+            "methods and basis sets, and use the water example to check your "
+            "calculations."
+        )
+        if pagename != "index" and doctree is not None:
+            for node in doctree.findall(nodes.paragraph):
+                text = " ".join(node.astext().split())
+                if len(text) >= 45:
+                    summary = text if len(text) <= 170 else text[:167].rsplit(" ", 1)[0] + "..."
+                    break
+        meta["description"] = summary
+    context["meta"] = meta
+
+
+def setup(app):
+    app.connect("html-page-context", _page_metadata, priority=450)
