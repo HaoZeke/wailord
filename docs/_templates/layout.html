@@ -2,6 +2,29 @@
 
 {% block extrahead %}
 {{ super() }}
+{% set card = meta.cover %}
+<meta name="description" content="{{ meta.description|e }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title|striptags|e }}">
+<meta property="og:description" content="{{ meta.description|e }}">
+<meta property="og:url" content="{{ pageurl|e }}">
+<meta property="og:image" content="{{ card|e }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ card|e }}">
+{% if pagename == "index" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Wailord",
+  "description": "Prepare ORCA inputs with Wailord. Start with an XYZ file, select methods and basis sets, and use the water example to check your calculations.",
+  "url": "https://wailord.xyz/",
+  "codeRepository": "https://github.com/HaoZeke/wailord",
+  "programmingLanguage": "Python",
+  "image": "https://wailord.xyz/_static/preview.png"
+}
+</script>
+{% endif %}
 <!-- Antics analytics -->
 <script defer src="https://antics-api.turtletech.us/antics.js" data-token="ab18a2348dc94c0b81d0b606b8c51234" data-errors="true"></script>
 <script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var t=e.target;if(!t||typeof t.closest!=='function')return;var a=t.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>

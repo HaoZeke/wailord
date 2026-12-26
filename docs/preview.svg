@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">Wailord</title>
+  <desc id="desc">Prepare ORCA inputs with Wailord. Start with an XYZ file, select methods and basis sets, and use the water example to check your calculations.</desc>
+  <rect width="1200" height="630" fill="#132137"/>
+  <path d="M712 0h488v630H712z" fill="#9fdcea"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#faf7ed">
+    <text x="62" y="90" fill="#9fdcea" font-size="22" font-weight="bold" letter-spacing="4">COMPUTATIONAL CHEMISTRY</text>
+    <text x="56" y="285" font-weight="bold" font-size="99" letter-spacing="-3">Wailord</text>
+    <text x="61" y="407" font-size="35">Build ORCA input files</text>
+    <text x="61" y="455" font-size="35">from XYZ geometries.</text>
+    <path d="M62 533h585" stroke="#6b7889"/>
+    <text x="62" y="579" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#9fdcea">wailord.xyz</text>
+  </g>
+  <g transform="translate(780 140)">
+    <path d="M175 133L39 238" stroke="#132137" stroke-width="16"/>
+    <path d="M175 133L311 238" stroke="#132137" stroke-width="16"/>
+    <circle cx="175" cy="133" r="78" fill="#132137"/>
+    <circle cx="39" cy="238" r="45" fill="#faf7ed"/>
+    <circle cx="311" cy="238" r="45" fill="#faf7ed"/>
+    <circle cx="154" cy="112" r="15" fill="#9fdcea"/>
+  </g>
+</svg>
