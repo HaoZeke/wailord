@@ -14,6 +14,8 @@ Unreleased
   outside the preferred sort order.
 - Check the two-basis example in the manual against the generated files. The
   example needs neither ORCA nor a batch scheduler.
+- Require ``rgpycrumbs>=1.14`` and take package pins from
+  ``rgpycrumbs.api.suite_pins``. Environment pins win over config pins.
 
 0.3.0 (2026-12-23)
 ==================

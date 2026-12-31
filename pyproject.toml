@@ -22,7 +22,7 @@ requires-python = ">=3.11"
 # Runtime-only deps (docs/lint stay in optional/pdm groups). All of these are on
 # conda-forge so `pip check` can pass in a conda env without workarounds.
 dependencies = [
-    "rgpycrumbs>=1.10.10",
+    "rgpycrumbs>=1.14",
     "chemparseplot>=1.16.0",
     "pint>=0.22",
     "pint-pandas>=0.5",
