@@ -233,6 +233,8 @@ def _page_metadata(app, pagename, templatename, context, doctree):
     from docutils import nodes
 
     meta = dict(context.get("meta") or {})
+    if pagename == "index":
+        context["pageurl"] = html_baseurl
     if not meta.get("image") and not meta.get("cover"):
         meta["cover"] = html_baseurl + "_static/preview.png"
     if not meta.get("description"):
