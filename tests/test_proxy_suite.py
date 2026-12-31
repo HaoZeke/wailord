@@ -41,8 +41,7 @@ def test_orca_final_energy_via_chemparseplot():
     if not sp.is_file():
         pytest.skip("missing orca_qcisdt.out")
     text = sp.read_text()
-    e = waio.orca._final_energy_via_chemparseplot(text)
-    assert e is not None
+    e = waio.orca._resolved_final_energy(text)
     assert e == pytest.approx(-1.01010039, rel=1e-6)
 
 

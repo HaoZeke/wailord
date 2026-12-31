@@ -198,8 +198,7 @@ def test_trailing_junk_energy_is_not_truncated(tmp_path):
         waio.orca._OrcaRun(path)
 
 
-def test_scientific_energy_fallback(tmp_path, monkeypatch):
-    monkeypatch.setattr(waio.orca, "_final_energy_via_chemparseplot", lambda text: None)
+def test_scientific_energy(tmp_path):
     path = _out(tmp_path, "FINAL SINGLE POINT ENERGY     -1.25E-02\n")
     run = waio.orca._OrcaRun(path)
     np.testing.assert_almost_equal(run.fin_sp_e.magnitude, -0.0125)
@@ -219,6 +218,59 @@ FINAL SINGLE POINT ENERGY       -1.0
     parsed = waio.orca._parse_out(_out(tmp_path, text))
     assert len(parsed.fGeom) == 1
     assert parsed.basis == "STO-3G"
+
+
+_HEAD = """Number of atoms .... 2
+Orbital basis set information
+STO-3G
+FINAL SINGLE POINT ENERGY       -1.0
+"""
+_CART = "CARTESIAN COORDINATES (ANGSTROEM)\n---------------------------------\n"
+_PAIR = _CART + "H 0.0 0.0 0.0\nH 0.0 0.0 0.7\n"
+
+
+@pytest.mark.parametrize(
+    "block",
+    [
+        _CART + "H 0.0 0.0 0.0\n",
+        _CART + "H 0.0 0.0 0.0\nH 0.0 0.0\n",
+        _CART + "H 0.0 0.0 x\nH 0.0 0.0 0.7\n",
+        _CART + "H 0.0 0.0 0.0\nH 0.0 0.0 0.7\nH 0.0 0.0 1.4\n",
+        _CART + "H 0.0 0.0 0.0\nH 0.0 0.0 1e999\n",
+    ],
+)
+def test_broken_coordinate_block_raises(tmp_path, block):
+    path = _out(tmp_path, _HEAD + _PAIR + "\n" + block)
+    with pytest.raises(ValueError, match="coordinate"):
+        waio.orca._parse_out(path)
+
+
+def _reader_keeps_special_labels() -> bool:
+    """Whether the installed chemparseplot keeps `-` and `Mg>`."""
+    from chemparseplot.parse.grammar.orca_text import (
+        extract_cartesian_angstrom_blocks,
+    )
+
+    sample = (
+        "CARTESIAN COORDINATES (ANGSTROEM)\n"
+        "---------------------------------\n"
+        "- 0.0 0.0 0.0\n"
+        "Mg> 0.0 0.0 2.0\n"
+    )
+    blocks = extract_cartesian_angstrom_blocks(sample)
+    if len(blocks) != 1:
+        return False
+    return [atom.symbol for atom in blocks[0]] == ["-", "Mg>"]
+
+
+def test_special_atom_labels(tmp_path):
+    path = _out(tmp_path, _HEAD + _CART + "- 0.0 0.0 0.0\nMg> 0.0 0.0 2.0\n")
+    if _reader_keeps_special_labels():
+        parsed = waio.orca._parse_out(path)
+        assert [atom.atype for atom in parsed.fGeom] == ["-", "Mg>"]
+    else:
+        with pytest.raises(ValueError):
+            waio.orca._parse_out(path)
 
 
 def test_missing_blocks_raise_value_error(tmp_path):

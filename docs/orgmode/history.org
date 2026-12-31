@@ -3,6 +3,13 @@
 
 * Unreleased
 
+- Read final energies, the atom count and Cartesian coordinates through
+  chemparseplot.
+  The last ~Number of atoms~ line is kept.
+  An unreadable coordinate block raises ~ValueError~.
+  A block whose atom count differs also raises ~ValueError~.
+  A dummy label ~-~ and an embedding label such as ~Mg>~ are read once
+  chemparseplot supports them and are refused with an error before that.
 - Read the two singlet energies in the water example and check the charge.
 - Keep the manual and package documents in Org and verify their exports.
 - Keep basis names such as ~def2-SVP~ intact in ORCA input files and use

@@ -21,7 +21,6 @@ import pint_pandas
 from pathlib import Path
 from functools import reduce
 from collections import namedtuple, OrderedDict
-from operator import itemgetter
 from pandas.api.types import CategoricalDtype
 import yaml
 
@@ -31,6 +30,11 @@ from chemparseplot.api import (
     parse_orca_populations,
     parse_orca_vibrational_frequencies,
     parse_orca_vpt2_fundamentals,
+)
+from chemparseplot.parse.grammar.orca_text import (
+    extract_cartesian_angstrom_blocks,
+    extract_final_energies_hartree,
+    extract_n_atoms,
 )
 from wailord.io.spin import directory_name, directory_states, multiplicity_name
 
@@ -65,11 +69,6 @@ ORDERED_BASIS = [
 ]
 
 OUT_REGEX = {
-    "cartesian_coord": re.compile(r"CARTESIAN\s*COORDINATES\s*\(ANGSTROEM\)\s*"),
-    "final_single_point_e": re.compile(
-        r"(?m)^[^\n]*FINAL SINGLE POINT ENERGY[ \t]+"
-        r"([+-]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?)[ \t]*$"
-    ),
     "basis_set": re.compile(r"Orbital\s*basis\s*set\s*information"),
     # A %paras scan evaluates energies, a %geom scan relaxes each point
     "energy_evals": re.compile(
@@ -90,10 +89,8 @@ SURFACES = {
     "MRCC": "MRCC energy",
 }
 
-# Anchored so a later integer on the same line cannot replace the atom count.
-_NATOMS_RE = re.compile(
-    r"(?m)^[ \t]*Number of atoms[ \t]+(?:\.{2,}[ \t]*)?(\d+)[ \t]*$"
-)
+# Counted to notice a block that chemparseplot left out.
+_CARTESIAN_HEADING = "CARTESIAN COORDINATES (ANGSTROEM)"
 
 # The coordinate line ("|  3> *xyz 1 2") of the input that ORCA repeats at the
 # top of its output. The multiplicity of the SCF settings is no substitute: a
@@ -116,32 +113,54 @@ def _finite_float(value, what: str) -> float:
 
 def _final_energies(text: str) -> list[float]:
     """Every full-line final single-point energy, in document order."""
-    found = []
-    for raw in OUT_REGEX["final_single_point_e"].findall(text):
-        found.append(_finite_float(raw, "final single point energy"))
-    return found
+    return [
+        _finite_float(e, "final single point energy")
+        for e in extract_final_energies_hartree(text)
+    ]
 
 
 def _resolved_final_energy(text: str) -> float:
-    """Last final energy, preferring the grammar track and rejecting non-finite values."""
-    suite_e = _final_energy_via_chemparseplot(text)
-    if suite_e is not None:
-        return _finite_float(suite_e, "final single point energy")
-    found = _final_energies(text)
+    """Last final energy, rejecting non-finite values."""
+    found = extract_final_energies_hartree(text)
     if not found:
         raise ValueError("final single point energy not found")
-    return found[-1]
+    return _finite_float(found[-1], "final single point energy")
 
 
 def _n_atoms(text: str) -> int:
-    """Atom count from the first well-formed ``Number of atoms`` line."""
-    found = _NATOMS_RE.findall(text)
-    if not found:
+    """Atom count from the last ``Number of atoms`` line."""
+    count = extract_n_atoms(text)
+    if count is None:
         raise ValueError("Number of atoms block not found")
-    count = int(found[0])
     if count <= 0:
         raise ValueError("Number of atoms must be positive")
     return count
+
+
+def _last_geometry(text: str, n_atoms: int, filename) -> list[inpcart]:
+    """Atoms of the last coordinate block, once every block is complete."""
+    blocks = extract_cartesian_angstrom_blocks(text)
+    if text.count(_CARTESIAN_HEADING) > len(blocks):
+        raise ValueError(f"malformed cartesian coordinate block in {filename}")
+    if not blocks:
+        raise ValueError(f"cartesian coordinates not found in {filename}")
+    geometry = []
+    for block in blocks:
+        if len(block) != n_atoms:
+            raise ValueError(
+                f"cartesian coordinate block has {len(block)} atoms, "
+                f"expected {n_atoms}, in {filename}"
+            )
+        geometry = [
+            inpcart(
+                atype=atom.symbol,
+                x=_finite_float(atom.x, "coordinate") * ureg.angstrom,
+                y=_finite_float(atom.y, "coordinate") * ureg.angstrom,
+                z=_finite_float(atom.z, "coordinate") * ureg.angstrom,
+            )
+            for atom in block
+        ]
+    return geometry
 
 
 def _spin_state(text: str, directory: str) -> tuple[int, int]:
@@ -199,62 +218,32 @@ def _population_rows(text: str, poptype: str) -> list[dict]:
 
 # ------------ Refactor
 
-def _final_energy_via_chemparseplot(text: str):
-    """Return last final single-point energy (hartree Magnitude) or None."""
-    try:
-        from chemparseplot.parse.grammar.orca_text import parse_orca_text_summary
-    except ImportError:
-        return None
-    summary = parse_orca_text_summary(text)
-    return summary.final_energy_hartree
-
-
 def _parse_out(filename, plotter=False):
     """Batch helper: one ORCA out-file → energy/geometry row for tables.
 
     Application single-file parse: ``chemparseplot.api.parse_orca_final_energy``
     / grammar track. Experiment multi-file assembly: ``orcaExp``.
     """
-    intcreg, get_basis = itemgetter("cartesian_coord", "basis_set")(OUT_REGEX)
+    get_basis = OUT_REGEX["basis_set"]
     text = Path(filename).read_text(encoding="utf-8", errors="replace")
     fin_energ = _resolved_final_energy(text) * ureg.hartree
     energ = _final_energies(text) if plotter is True else None
     num_species = _n_atoms(text)
     flines = text.splitlines(keepends=True)
-    allAtoms = []
     basis = None
     for linum, line in enumerate(flines):
         if get_basis.search(line):
             if linum + 1 >= len(flines):
                 raise ValueError(f"basis set block is truncated in {filename}")
             basis = flines[linum + 1].split()[-1]
-        if intcreg.search(line):
-            offset = linum + 2
-            if offset + num_species > len(flines):
-                raise ValueError(f"cartesian coordinate block is truncated in {filename}")
-            for i in range(num_species):
-                p = flines[offset + i].split()
-                if len(p) < 4:
-                    raise ValueError("malformed cartesian coordinate line")
-                myAtom = inpcart(
-                    atype=p[0],
-                    x=_finite_float(p[1], "coordinate") * ureg.angstrom,
-                    y=_finite_float(p[2], "coordinate") * ureg.angstrom,
-                    z=_finite_float(p[3], "coordinate") * ureg.angstrom,
-                )
-                allAtoms.append(myAtom)
     if basis is None:
         raise ValueError(f"basis set not found in {filename}")
-    if len(allAtoms) < num_species:
-        raise ValueError(f"cartesian coordinates not found in {filename}")
+    finGeom = _last_geometry(text, num_species, filename)
     runinfo = getRunInfo(Path(filename).parent)
     try:
         charge, mult = _spin_state(text, runinfo["spin"])
     except ValueError as exc:
         raise ValueError(f"{exc} for {filename}") from exc
-    finGeom = []
-    for i in reversed(range(1, num_species + 1)):
-        finGeom.append(allAtoms[-i])
     #  Creates a dictionary of the system H num O num
     systr = pd.DataFrame(finGeom).atype.value_counts().to_dict()
     # Flattens the dictionary to a list
@@ -694,7 +683,6 @@ class orcaExp:
         self.coord_block = "\n".join(cb)
         # Could have also just returned and assigned node.text
         return node.text
-
 
 
 class _OrcaRun:

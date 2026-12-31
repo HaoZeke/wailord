@@ -5,6 +5,13 @@ detailed release history generated from `docs/orgmode/history.org`.
 
 ## [Unreleased]
 
+- Read final energies, the atom count and Cartesian coordinates through
+  chemparseplot.
+  The last atom count is kept.
+  An unreadable coordinate block raises `ValueError`.
+  A block whose atom count differs also raises `ValueError`.
+  A dummy label `-` and an embedding label such as `Mg>` are read once
+  chemparseplot supports them and are refused with an error before that.
 - Normalize the homepage canonical and `og:url` links to `https://wailord.xyz/`.
 - Read the two singlet energies in the water example and verify the charge.
 - Keep the manual and package documents in Org and verify their exports.
