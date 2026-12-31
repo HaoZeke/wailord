@@ -26,33 +26,13 @@ def load_suite_config():
 
 
 def load_suite_pins() -> dict[str, str]:
-    """Package pins from suite config + ``RGPKGS_LOCK_PINS`` env.
+    """Return package pins from ``rgpycrumbs.api.suite_pins``.
 
-    Prefer the hub ``rgpycrumbs.api.suite_pins``; soft-fallbacks for older hubs.
+    rgpycrumbs 1.14.0 and newer let environment pins win over config pins.
     """
-    try:
-        from rgpycrumbs.api import suite_pins
+    from rgpycrumbs.api import suite_pins
 
-        return suite_pins()
-    except ImportError:
-        pass
-    try:
-        from chemparseplot.api import suite_pins
-
-        return suite_pins()
-    except ImportError:
-        pass
-    try:
-        from rgpycrumbs.api import load_config, pins_from_env
-
-        pins = dict(pins_from_env())
-        try:
-            pins.update(load_config().merged_package_pins_normalized())
-        except Exception:  # noqa: BLE001
-            pass
-        return pins
-    except ImportError:
-        return {}
+    return suite_pins()
 
 
 def ensure_import(module_name: str):

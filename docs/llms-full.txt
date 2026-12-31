@@ -37,7 +37,7 @@ rows by charge and keep the units with the energies.
 
 ## Key Runtime Dependencies
 
-- `rgpycrumbs>=1.10.10`
+- `rgpycrumbs>=1.14`
 - `chemparseplot>=1.16.0`
 - `pint>=0.22`, `pint-pandas>=0.5`, `numpy>=1.26`, `pandas>=2.2.0`
 - `parsimonious>=0.10.0`, `cookiecutter>=2.4.0`, `click>=8.1.7`, `pyyaml>=6.0.1`
