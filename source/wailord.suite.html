@@ -226,8 +226,8 @@ not reimplement them here.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="wailord.suite.load_suite_pins">
 <span class="sig-prename descclassname"><span class="pre">wailord.suite.</span></span><span class="sig-name descname"><span class="pre">load_suite_pins</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/wailord/suite.html#load_suite_pins"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wailord.suite.load_suite_pins" title="Link to this definition">¶</a></dt>
-<dd><p>Package pins from suite config + <code class="docutils literal notranslate"><span class="pre">RGPKGS_LOCK_PINS</span></code> env.</p>
-<p>Prefer the hub <code class="docutils literal notranslate"><span class="pre">rgpycrumbs.api.suite_pins</span></code>; soft-fallbacks for older hubs.</p>
+<dd><p>Return package pins from <code class="docutils literal notranslate"><span class="pre">rgpycrumbs.api.suite_pins</span></code>.</p>
+<p>rgpycrumbs 1.14.0 and newer let environment pins win over config pins.</p>
 </dd></dl>
 
 </section>

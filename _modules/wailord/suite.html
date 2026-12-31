@@ -199,33 +199,13 @@ html:not([data-sembr]) .manual-services .sembr-toggle{display:none}
 <div class="viewcode-block" id="load_suite_pins">
 <a class="viewcode-back" href="../../source/wailord.suite.html#wailord.suite.load_suite_pins">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">load_suite_pins</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Package pins from suite config + ``RGPKGS_LOCK_PINS`` env.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return package pins from ``rgpycrumbs.api.suite_pins``.</span>
 
-<span class="sd">    Prefer the hub ``rgpycrumbs.api.suite_pins``; soft-fallbacks for older hubs.</span>
+<span class="sd">    rgpycrumbs 1.14.0 and newer let environment pins win over config pins.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">rgpycrumbs.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">suite_pins</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">rgpycrumbs.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">suite_pins</span>
 
-        <span class="k">return</span> <span class="n">suite_pins</span><span class="p">()</span>
-    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-        <span class="k">pass</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">chemparseplot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">suite_pins</span>
-
-        <span class="k">return</span> <span class="n">suite_pins</span><span class="p">()</span>
-    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-        <span class="k">pass</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">rgpycrumbs.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_config</span><span class="p">,</span> <span class="n">pins_from_env</span>
-
-        <span class="n">pins</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">pins_from_env</span><span class="p">())</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">pins</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">load_config</span><span class="p">()</span><span class="o">.</span><span class="n">merged_package_pins_normalized</span><span class="p">())</span>
-        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>  <span class="c1"># noqa: BLE001</span>
-            <span class="k">pass</span>
-        <span class="k">return</span> <span class="n">pins</span>
-    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">{}</span></div>
+    <span class="k">return</span> <span class="n">suite_pins</span><span class="p">()</span></div>
 
 
 
