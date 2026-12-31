@@ -1,5 +1,6 @@
 """Regression tests for parser and harness safety defects."""
 
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -241,7 +242,16 @@ The Calculated Surface using the SCF energy
 0.50 nan
 """
     run = waio.orca._OrcaRun(_out(tmp_path, text))
-    with pytest.raises(ValueError, match="non-finite"):
+    with pytest.raises(
+        ValueError,
+        match=re.escape(
+            "Cannot read '0.50 nan' as a row of the surface table"
+        )
+        + "|"
+        + re.escape(
+            "0 of 1 points: the table is cut off or holds a non-finite value"
+        ),
+    ):
         run.single_energy_surface("SCF Energy", npoints=1)
 
 

@@ -789,8 +789,9 @@ class _OrcaRun:
         """Single energy surface dataframe generator.
 
         chemparseplot reads the numbers. It takes the first table whose heading
-        begins with the name it is given and stops at the first row that it
-        cannot read, so it gets one table here and its result is counted.
+        begins with the name it is given. An unreadable row either raises
+        ``ValueError`` there or ends that table. This method counts the rows
+        of that one table.
 
         Args:
             etype (str,optional): Surface type label, one of `SURFACES`.
@@ -804,7 +805,8 @@ class _OrcaRun:
         Raises:
             NotImplementedError: For an unknown *etype*.
             ValueError: Unless there is one such table, for one coordinate and
-                with the expected number of points.
+                with the expected number of points. An unreadable row also
+                raises ``ValueError``, from chemparseplot or from this count.
         """
         if etype not in SURFACES:
             raise NotImplementedError(f"{etype} has not been implemented yet")

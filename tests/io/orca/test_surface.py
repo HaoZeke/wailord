@@ -1,5 +1,6 @@
 """Energy surfaces: the tables that ORCA prints for one scanned coordinate."""
 
+import re
 from pathlib import Path
 
 import numpy as np
@@ -114,23 +115,47 @@ The Calculated Surface using the MDCI energy minus triple correction
 
 """
     run = _write(tmp_path, text)
-    with pytest.raises(ValueError, match="0 of 1 points"):
+    with pytest.raises(
+        ValueError,
+        match=re.escape(
+            "Cannot read '0.70000000   nan' as a row of the surface table"
+        )
+        + "|"
+        + re.escape(
+            "0 of 1 points: the table is cut off or holds a non-finite value"
+        ),
+    ):
         run.single_energy_surface("MDCI")
 
 
 @pytest.mark.parametrize(
-    "row, instead, count",
+    "row, instead, pattern",
     [
-        ("   1.50000000 -2560.61381915\n", "", 2),
-        ("   1.40000000 -2560.61504461\n", "   1.40000000           nan\n", 1),
+        ("   1.50000000 -2560.61381915\n", "", "2 of 3 points"),
+        (
+            "   1.40000000 -2560.61504461\n",
+            "   1.40000000           nan\n",
+            "nan",
+        ),
     ],
 )
-def test_incomplete_table_is_refused(datadir, row, instead, count):
+def test_incomplete_table_is_refused(datadir, row, instead, pattern):
     run = _run(datadir / "bond")
     text = run.ofile.read_text()
     assert text.count(row) == 2
     run.ofile.write_text(text.replace(row, instead))
-    with pytest.raises(ValueError, match=f"{count} of 3 points"):
+    if pattern == "nan":
+        pattern = (
+            re.escape(
+                f"Cannot read '{instead.strip()}' as a row of the surface table"
+            )
+            + "|"
+            + re.escape(
+                "1 of 3 points: the table is cut off "
+                "or holds a non-finite value"
+            )
+        )
+    with pytest.raises(ValueError, match=pattern):
         run.single_energy_surface()
 
 
