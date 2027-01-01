@@ -26,6 +26,7 @@ jobs:
         with:
           name: html-docs
           path: genDocs
+          include-hidden-files: true
           if-no-files-found: error
 
   deploy:

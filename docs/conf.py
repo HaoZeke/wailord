@@ -166,6 +166,8 @@ html_theme_options = {
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ["_static"]
+html_css_files = ["sota-fonts.css"]
+html_js_files = [("sota-agent.js", {"defer": "defer"})]
 
 # More Extras
 html_extra_path = ["_extras", "robots.txt", "llms.txt", "llms-full.txt"]
@@ -253,5 +255,26 @@ def _page_metadata(app, pagename, templatename, context, doctree):
     context["meta"] = meta
 
 
+def _copy_sota_assets(app, exception):
+    """Ensure Netlify _headers and /.well-known discovery assets reach outdir."""
+    if exception is not None:
+        return
+    import shutil
+
+    extras = Path(app.srcdir) / "_extras"
+    outdir = Path(app.outdir)
+    headers = extras / "_headers"
+    if headers.is_file():
+        shutil.copy2(headers, outdir / "_headers")
+    well_known = extras / ".well-known"
+    if well_known.is_dir():
+        for src in well_known.rglob("*"):
+            if src.is_file():
+                dst = outdir / ".well-known" / src.relative_to(well_known)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+
+
 def setup(app):
     app.connect("html-page-context", _page_metadata, priority=450)
+    app.connect("build-finished", _copy_sota_assets)
