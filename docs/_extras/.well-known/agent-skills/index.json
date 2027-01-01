@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "wailord",
+      "type": "skill-md",
+      "description": "Prepare ORCA quantum chemistry inputs and parse outputs with Wailord.",
+      "url": "/.well-known/agent-skills/wailord/SKILL.md",
+      "digest": "sha256:0563031cce10ebb8d9bf90c3562673fd312adc4e339ed85eb11feedfeb5e44a6"
+    }
+  ]
+}
