@@ -3,6 +3,10 @@
 {% block extrahead %}
 {{ super() }}
 {% set card = meta.cover %}
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="text/markdown" title="LLMs Index" href="https://wailord.xyz/llms.txt">
+<link rel="describedby" type="text/markdown" href="https://wailord.xyz/llms.txt">
+<link rel="https://agentskills.io/rel/index" type="application/json" href="https://wailord.xyz/.well-known/agent-skills/index.json">
 <meta name="description" content="{{ meta.description|e }}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ title|striptags|e }}">
@@ -27,7 +31,6 @@
 {% endif %}
 <!-- Antics analytics -->
 <script defer src="https://antics-api.turtletech.us/antics.js" data-token="ab18a2348dc94c0b81d0b606b8c51234" data-errors="true"></script>
-<script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var t=e.target;if(!t||typeof t.closest!=='function')return;var a=t.closest('a');if(a&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href})});</script>
 <script defer src="https://snapper.turtletech.us/sembr.js" data-sembr-engine="wasm"></script>
 <style>
 .manual-services{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;padding:1rem 0;max-width:100%;box-sizing:border-box}
